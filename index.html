@@ -4,1758 +4,2683 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#ffffff">
-<meta name="description" content="PRISOFT Agency — Software Engineering, Digital Products and IT Solutions by Eng. Tamer Jomaa.">
-<title>PRISOFT AGENCY | The Work Speaks</title>
+<meta name="theme-color" content="#090911">
+<meta name="description" content="Tamer Jomaa — Software Engineer, Full-Stack Developer and Founder of PRISOFT Agency.">
+<title>Tamer Jomaa | PRISOFT Digital Workspace</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
 :root {
-  --red:#d9273d;
-  --red-dark:#b91f32;
-  --ink:#171719;
-  --muted:#77777e;
-  --line:#e9e9ec;
-  --soft:#f7f7f8;
-  --pink:#fff0f2;
-  --white:#fff;
-  --max:1180px;
+  --bg:#090911;
+  --bg2:#0e0e19;
+  --panel:#121220;
+  --panel2:#181829;
+  --border:rgba(190,180,255,.12);
+  --text:#f5f3ff;
+  --muted:#9290a8;
+  --violet:#a78bfa;
+  --violet2:#7956e8;
+  --cyan:#56e5d2;
+  --pink:#ed9bdc;
+  --red:#ff7189;
+  --mono:"DM Mono",monospace;
+  --sans:"Manrope",sans-serif;
+  --max:1200px;
 }
 
 * {box-sizing:border-box}
-html {scroll-behavior:smooth}
+html {scroll-behavior:smooth;scroll-padding-top:90px}
 body {
   margin:0;
-  background:#fff;
-  color:var(--ink);
-  font-family:"Manrope",Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--sans);
+  overflow-x:hidden;
   -webkit-font-smoothing:antialiased;
 }
-body.ar {font-family:"Cairo",Arial,sans-serif}
+body.ar {font-family:"Cairo",sans-serif}
+body.ar .mono,
+body.ar .eyebrow,
+body.ar .section-index,
+body.ar .status,
+body.ar .tag,
+body.ar .project-label {font-family:var(--mono)}
 a {color:inherit;text-decoration:none}
-button {font:inherit}
+button,input {font:inherit}
+button {color:inherit}
+::selection {background:#a78bfa55;color:white}
 .wrap {width:min(var(--max),calc(100% - 48px));margin:auto}
-
-.topline {
-  height:4px;
-  background:linear-gradient(90deg,var(--red),#ff8994);
+.mono {font-family:var(--mono)}
+.muted {color:var(--muted)}
+.accent {color:var(--violet)}
+.cyan {color:var(--cyan)}
+.gradient-text {
+  background:linear-gradient(110deg,#fff 10%,#c5aaff 55%,#62e7d5);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+button:focus-visible,a:focus-visible,input:focus-visible {
+  outline:2px solid var(--cyan);
+  outline-offset:4px;
 }
 
-/* NAVIGATION */
+/* BACKGROUND */
+
+.ambient {
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:-2;
+  overflow:hidden;
+}
+.ambient:before,.ambient:after {
+  content:"";
+  position:absolute;
+  width:600px;
+  height:600px;
+  border-radius:50%;
+  filter:blur(130px);
+  opacity:.13;
+}
+.ambient:before {
+  background:#7848e9;
+  top:-320px;
+  left:15%;
+}
+.ambient:after {
+  background:#20b9a9;
+  right:-350px;
+  top:45%;
+  opacity:.08;
+}
+.grid-bg {
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:-1;
+  opacity:.15;
+  background-image:
+    linear-gradient(rgba(180,170,255,.07) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(180,170,255,.07) 1px,transparent 1px);
+  background-size:60px 60px;
+  mask-image:linear-gradient(to bottom,black,transparent 85%);
+}
+
+/* CURSOR */
+
+.cursor-dot,.cursor-ring {
+  position:fixed;
+  left:0;
+  top:0;
+  pointer-events:none;
+  z-index:1000;
+  border-radius:50%;
+  transform:translate(-50%,-50%);
+  opacity:0;
+}
+.cursor-dot {
+  width:6px;
+  height:6px;
+  background:var(--cyan);
+}
+.cursor-ring {
+  width:34px;
+  height:34px;
+  border:1px solid #a78bfa88;
+  transition:width .2s,height .2s,border-color .2s,background .2s;
+}
+.cursor-ring.hover {
+  width:55px;
+  height:55px;
+  border-color:var(--cyan);
+  background:#56e5d20b;
+}
+@media(pointer:coarse) {
+  .cursor-dot,.cursor-ring {display:none}
+}
+
+/* HEADER */
 
 header {
+  height:76px;
   position:sticky;
   top:0;
-  z-index:30;
-  background:rgba(255,255,255,.93);
-  backdrop-filter:blur(18px);
-  border-bottom:1px solid rgba(0,0,0,.06);
+  z-index:100;
+  background:rgba(9,9,17,.78);
+  backdrop-filter:blur(22px);
+  border-bottom:1px solid var(--border);
 }
-
 .nav {
-  height:78px;
+  height:100%;
   display:flex;
-  align-items:center;
   justify-content:space-between;
-  gap:24px;
+  align-items:center;
+  gap:25px;
 }
-
 .brand {
   display:flex;
   align-items:center;
   gap:11px;
-  font-weight:900;
-  letter-spacing:-1px;
-  font-family:"Space Grotesk",sans-serif;
+  flex-shrink:0;
 }
-
-.brandmark {
-  width:38px;
-  height:38px;
-  border-radius:12px;
-  background:var(--red);
-  color:#fff;
+.brand-icon {
+  width:39px;
+  height:39px;
   display:grid;
   place-items:center;
-  font-weight:900;
-  font-size:18px;
-  box-shadow:0 7px 18px #d9273d35;
-}
-
-.brand small {
-  display:block;
-  font:700 9px "Manrope",sans-serif;
-  letter-spacing:2px;
-  color:#888;
-  margin-top:2px;
-}
-
-.navlinks {
-  display:flex;
-  align-items:center;
-  gap:29px;
-  font-size:12px;
-  font-weight:800;
-  color:#555;
-}
-
-.navlinks a:hover {color:var(--red)}
-
-.navright {
-  display:flex;
-  align-items:center;
-  gap:12px;
-}
-
-.lang {
-  border:1px solid var(--line);
-  background:#fff;
-  border-radius:30px;
-  padding:9px 13px;
-  font-size:11px;
-  font-weight:900;
-  cursor:pointer;
-}
-
-.contact-pill {
-  background:var(--ink);
+  border-radius:12px;
+  background:linear-gradient(140deg,#a78bfa,#6945d5);
   color:white;
-  padding:12px 18px;
-  border-radius:30px;
+  font:800 19px var(--sans);
+  box-shadow:0 0 28px #9066ed35;
+}
+.brand-name {
+  font:800 14px var(--sans);
+  letter-spacing:1.3px;
+}
+.brand-sub {
+  display:block;
+  font:9px var(--mono);
+  color:var(--muted);
+  letter-spacing:1.4px;
+  margin-top:3px;
+}
+.nav-links {
+  display:flex;
+  gap:27px;
+  align-items:center;
+}
+.nav-links a {
+  color:#aaa7bd;
   font-size:11px;
-  font-weight:800;
+  font-weight:700;
   transition:.2s;
 }
-
-.contact-pill:hover {
-  background:var(--red);
-  transform:translateY(-2px);
+.nav-links a:hover {color:var(--cyan)}
+.nav-actions {display:flex;align-items:center;gap:10px}
+.icon-btn {
+  width:37px;
+  height:37px;
+  border:1px solid var(--border);
+  border-radius:10px;
+  background:#ffffff06;
+  cursor:pointer;
+  color:#c7c2da;
+  transition:.2s;
 }
-
-.menu-btn {
-  display:none;
-  border:0;
-  background:none;
-  font-size:24px;
+.icon-btn:hover {
+  border-color:var(--violet);
+  color:white;
+  background:#a78bfa15;
+}
+.lang-btn {
+  padding:10px 13px;
+  border:1px solid var(--border);
+  border-radius:9px;
+  background:#ffffff06;
+  font:11px var(--mono);
   cursor:pointer;
 }
+.menu-btn {display:none}
 
 /* HERO */
 
 .hero {
-  padding:100px 0 80px;
+  min-height:calc(100vh - 76px);
+  display:flex;
+  align-items:center;
+  padding:65px 0 90px;
   position:relative;
-  overflow:hidden;
 }
-
-.hero:before {
-  content:"";
-  position:absolute;
-  width:570px;
-  height:570px;
-  border:1px solid #f4d9dd;
-  border-radius:50%;
-  right:-230px;
-  top:-210px;
-  box-shadow:
-    0 0 0 55px #fff8f9,
-    0 0 0 56px #f7e8ea,
-    0 0 0 115px #fffafb,
-    0 0 0 116px #f8edef;
-  pointer-events:none;
-}
-
 .hero-grid {
   display:grid;
-  grid-template-columns:1.25fr .75fr;
+  grid-template-columns:.9fr 1.1fr;
+  gap:35px;
   align-items:center;
-  gap:55px;
-  position:relative;
 }
-
 .eyebrow {
   display:flex;
   align-items:center;
   gap:10px;
-  color:var(--red);
-  font-size:11px;
-  font-weight:900;
-  letter-spacing:2px;
+  color:var(--cyan);
+  font:10px var(--mono);
+  letter-spacing:1.5px;
   text-transform:uppercase;
 }
-
-.eyebrow:before {
-  content:"";
-  width:26px;
-  height:2px;
-  background:var(--red);
+.live-dot {
+  width:7px;
+  height:7px;
+  background:var(--cyan);
+  border-radius:50%;
+  box-shadow:0 0 12px var(--cyan);
+  animation:pulse 1.8s infinite;
 }
-
-h1 {
-  font:700 clamp(56px,8vw,105px)/.98 "Space Grotesk",sans-serif;
-  letter-spacing:-7px;
-  margin:26px 0 24px;
-  max-width:780px;
+@keyframes pulse {
+  50% {opacity:.35;box-shadow:0 0 3px var(--cyan)}
 }
-
-h1 span {color:var(--red)}
-
-.hero-copy {
-  font-size:16px;
-  line-height:1.9;
-  color:#666;
-  max-width:560px;
-}
-
-.hero-actions {
-  display:flex;
-  align-items:center;
-  gap:14px;
-  margin-top:32px;
-  flex-wrap:wrap;
-}
-
-.btn {
-  display:inline-flex;
-  align-items:center;
-  gap:12px;
-  padding:16px 22px;
-  border-radius:5px;
-  font-size:12px;
-  font-weight:900;
-  transition:.25s;
-  border:1px solid var(--ink);
-}
-
-.btn.primary {
-  background:var(--red);
-  border-color:var(--red);
-  color:#fff;
-  box-shadow:0 12px 24px #d9273d26;
-}
-
-.btn.primary:hover {
-  background:var(--red-dark);
-  transform:translateY(-3px);
-}
-
-.btn.secondary:hover {
-  border-color:var(--red);
-  color:var(--red);
-}
-
-.hero-note {
-  font-size:10px;
-  color:#999;
-  letter-spacing:1px;
-  margin-top:34px;
+.hero h1 {
+  font-size:clamp(49px,6vw,82px);
+  letter-spacing:-5px;
+  line-height:1.04;
+  margin:27px 0 20px;
   font-weight:800;
 }
-
-.hero-art {
-  min-height:390px;
-  display:grid;
-  place-items:center;
-  position:relative;
+.hero h1 .line2 {display:block}
+.hero-description {
+  max-width:490px;
+  color:#a4a1b7;
+  font-size:14px;
+  line-height:2;
 }
-
-.orbit {
-  width:320px;
-  height:320px;
-  border:1px solid #f0cbd0;
-  border-radius:50%;
-  position:relative;
-  display:grid;
-  place-items:center;
+.hero-buttons {
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:30px;
 }
-
-.orbit:before,.orbit:after {
+.btn {
+  min-height:47px;
+  padding:0 19px;
+  border:1px solid var(--border);
+  border-radius:10px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  font-size:11px;
+  font-weight:800;
+  cursor:pointer;
+  transition:transform .25s,border-color .25s,background .25s;
+}
+.btn:hover {transform:translateY(-3px)}
+.btn-primary {
+  background:linear-gradient(110deg,#9068ed,#7550d5);
+  border-color:transparent;
+  box-shadow:0 9px 30px #8059df30;
+}
+.btn-primary:hover {box-shadow:0 12px 35px #8059df55}
+.btn-ghost {background:#ffffff06;color:#e6e2f5}
+.btn-ghost:hover {border-color:var(--cyan)}
+.hero-meta {
+  display:flex;
+  gap:22px;
+  flex-wrap:wrap;
+  margin-top:36px;
+}
+.meta-item {
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+.meta-item small {
+  color:#77758d;
+  font:9px var(--mono);
+  letter-spacing:1px;
+}
+.meta-item strong {
+  font-size:11px;
+  font-weight:700;
+}
+.hero-visual {
+  position:relative;
+  min-width:0;
+  perspective:1100px;
+}
+.workspace-frame {
+  position:relative;
+  height:485px;
+  border:1px solid #a78bfa2b;
+  border-radius:22px;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 50% 65%,#7552bd24,transparent 55%),
+    linear-gradient(145deg,#171525,#0b0b15 70%);
+  box-shadow:0 35px 100px #0008,0 0 70px #865be812;
+  transform-style:preserve-3d;
+  transition:transform .18s ease-out;
+}
+.workspace-frame:before {
   content:"";
   position:absolute;
-  border:1px dashed #edc4ca;
+  inset:0;
+  pointer-events:none;
+  z-index:2;
+  background:linear-gradient(120deg,#ffffff08,transparent 35%,transparent 70%,#a78bfa08);
+}
+.workspace-top {
+  height:43px;
+  border-bottom:1px solid #ffffff10;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 16px;
+  position:relative;
+  z-index:3;
+}
+.window-dots {display:flex;gap:6px}
+.window-dots i {
+  width:7px;height:7px;border-radius:50%;background:#6c687b;
+}
+.window-dots i:first-child {background:#ee718b}
+.window-dots i:nth-child(2) {background:#e9c47a}
+.window-dots i:nth-child(3) {background:#62d8bd}
+.workspace-label {
+  font:9px var(--mono);
+  color:#77758c;
+  letter-spacing:1px;
+}
+.workspace-status {
+  font:9px var(--mono);
+  color:var(--cyan);
+}
+#workspaceCanvas {
+  width:100%;
+  height:calc(100% - 43px);
+  display:block;
+}
+.float-window {
+  position:absolute;
+  z-index:4;
+  background:#141323d9;
+  backdrop-filter:blur(12px);
+  border:1px solid #a78bfa35;
+  border-radius:10px;
+  padding:12px 14px;
+  box-shadow:0 12px 35px #0005;
+  pointer-events:none;
+}
+.float-window.one {top:82px;left:18px}
+.float-window.two {right:16px;bottom:30px}
+.float-window small {
+  display:block;
+  color:#88849e;
+  font:8px var(--mono);
+  margin-bottom:8px;
+}
+.float-window strong {
+  font:11px var(--mono);
+  color:#c7b6ff;
+}
+.float-window .green {color:var(--cyan)}
+.hero-orb {
+  position:absolute;
+  width:160px;
+  height:160px;
   border-radius:50%;
-  inset:28px;
+  background:radial-gradient(circle at 35% 30%,#b7a0ff,#825de5 35%,#302052 70%,transparent 72%);
+  filter:blur(1px);
+  opacity:.14;
+  right:-60px;
+  top:-65px;
+  pointer-events:none;
 }
-
-.orbit:after {
-  inset:65px;
-  border-style:solid;
-}
-
-.core {
-  width:150px;
-  height:150px;
-  background:var(--red);
-  border-radius:38px;
-  transform:rotate(-9deg);
-  display:grid;
-  place-items:center;
-  color:white;
-  font:700 58px "Space Grotesk";
-  box-shadow:0 25px 55px #d9273d40;
-}
-
-.float-tag {
+.hero-bottom-note {
   position:absolute;
-  background:#fff;
-  border:1px solid var(--line);
-  box-shadow:0 12px 35px #1616160c;
-  padding:12px 15px;
-  border-radius:8px;
-  font-size:10px;
-  font-weight:900;
-  letter-spacing:.5px;
-}
-
-.tag-a {top:43px;right:-12px}
-.tag-b {bottom:45px;left:-22px}
-.tag-c {top:50%;left:-38px;color:var(--red)}
-
-.scroll-cue {
-  position:absolute;
-  bottom:20px;
+  bottom:24px;
   left:50%;
-  font-size:9px;
-  letter-spacing:2px;
-  color:#aaa;
-  font-weight:900;
   transform:translateX(-50%);
-}
-
-/* MARQUEE */
-
-.marquee {
-  background:var(--ink);
-  color:white;
-  overflow:hidden;
-  padding:17px 0;
+  color:#66647a;
+  font:9px var(--mono);
+  letter-spacing:2px;
   white-space:nowrap;
 }
 
-.marquee-track {
-  display:flex;
-  gap:38px;
-  width:max-content;
-  animation:marquee 28s linear infinite;
-  font:700 12px "Space Grotesk";
-  letter-spacing:2px;
-}
+/* SECTION COMMON */
 
-.marquee b {color:#ff6878}
-
-@keyframes marquee {
-  to {transform:translateX(-50%)}
-}
-
-/* GENERAL SECTIONS */
-
-section {padding:105px 0}
-
+section {padding:110px 0}
 .section-head {
   display:flex;
   justify-content:space-between;
   align-items:end;
-  gap:25px;
-  margin-bottom:48px;
+  gap:30px;
+  margin-bottom:42px;
 }
-
-.kicker {
-  font-size:10px;
-  color:var(--red);
-  font-weight:900;
-  letter-spacing:2px;
-  text-transform:uppercase;
+.section-index {
+  color:var(--cyan);
+  font:10px var(--mono);
+  letter-spacing:1.7px;
 }
-
 .section-title {
-  font:700 clamp(34px,5vw,58px)/1.08 "Space Grotesk";
-  letter-spacing:-3px;
+  font-size:clamp(34px,4.5vw,56px);
+  letter-spacing:-2.8px;
+  line-height:1.13;
   margin:13px 0 0;
+  font-weight:800;
 }
-
-.section-desc {
+.section-description {
   max-width:390px;
   color:var(--muted);
-  font-size:13px;
-  line-height:1.8;
+  font-size:12px;
+  line-height:1.9;
 }
+.panel {
+  background:linear-gradient(145deg,#ffffff09,#ffffff03);
+  border:1px solid var(--border);
+  border-radius:16px;
+}
+.reveal {
+  opacity:0;
+  transform:translateY(24px);
+  transition:opacity .7s ease,transform .7s ease;
+}
+.reveal.visible {opacity:1;transform:translateY(0)}
 
 /* ABOUT */
 
 .about-grid {
   display:grid;
-  grid-template-columns:.85fr 1.15fr;
-  gap:80px;
-  align-items:start;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
 }
-
-.about-card {
-  background:var(--pink);
-  padding:34px;
-  border-radius:10px;
-  position:relative;
-  overflow:hidden;
-  min-height:330px;
-}
-
-.about-card:after {
-  content:"P";
-  position:absolute;
-  font:900 270px "Space Grotesk";
-  color:#d9273d0b;
-  right:0;
-  bottom:-95px;
-}
-
-.profile {
+.about-main {padding:32px}
+.about-profile {
   display:flex;
-  align-items:center;
   gap:17px;
-  position:relative;
-  z-index:1;
+  align-items:center;
 }
-
 .avatar {
-  width:68px;
-  height:68px;
-  border-radius:50%;
+  width:64px;
+  height:64px;
+  border-radius:18px;
   object-fit:cover;
-  border:3px solid white;
+  border:1px solid #a78bfa55;
 }
-
-.profile strong {display:block;font-size:15px}
-.profile small {display:block;color:#888;font-size:10px;margin-top:5px}
-
-.quote {
-  font:600 25px/1.5 "Space Grotesk";
+.about-profile strong {font-size:15px}
+.about-profile small {
+  display:block;
+  color:var(--muted);
+  font:9px var(--mono);
+  margin-top:6px;
+}
+.about-quote {
+  font-size:25px;
+  font-weight:700;
+  line-height:1.5;
   letter-spacing:-.7px;
-  margin:34px 0 18px;
-  position:relative;
-  z-index:1;
+  margin:30px 0 17px;
 }
-
-.quote span {color:var(--red)}
-
-.about-text {
-  color:#666;
-  font-size:14px;
+.about-quote span {color:var(--violet)}
+.about-copy {
+  color:var(--muted);
+  font-size:12px;
   line-height:2;
 }
-
+.about-side {
+  display:grid;
+  grid-template-rows:1fr 1fr;
+  gap:15px;
+}
+.info-card {padding:24px}
+.info-card small {
+  font:9px var(--mono);
+  color:var(--cyan);
+  letter-spacing:1px;
+}
+.info-card h3 {
+  font-size:20px;
+  margin:13px 0 8px;
+}
+.info-card p {
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.8;
+  margin:0;
+}
 .stats {
   display:grid;
   grid-template-columns:repeat(3,1fr);
-  gap:15px;
-  margin-top:34px;
+  gap:10px;
+  margin-top:25px;
 }
-
 .stat {
-  border-top:2px solid var(--red);
-  padding-top:14px;
+  border-top:1px solid var(--border);
+  padding-top:13px;
 }
-
 .stat strong {
   display:block;
-  font:700 30px "Space Grotesk";
+  font:700 24px var(--mono);
+  color:var(--violet);
 }
-
 .stat span {
-  font-size:10px;
-  color:#888;
-  font-weight:800;
+  color:var(--muted);
+  font-size:9px;
 }
 
-/* EXPERTISE */
+/* PROJECT BENTO */
 
-.chapters {background:var(--soft)}
-
-.chapter-layout {
+.projects-section {background:linear-gradient(180deg,transparent,#11101d 40%,#11101d 80%,transparent)}
+.bento {
   display:grid;
-  grid-template-columns:.7fr 1.3fr;
-  gap:55px;
+  grid-template-columns:1.2fr .8fr 1fr;
+  grid-template-rows:235px 225px;
+  gap:14px;
 }
-
-.chapter-tabs {
+.project-card {
+  position:relative;
+  overflow:hidden;
+  padding:23px;
+  border:1px solid var(--border);
+  border-radius:16px;
+  background:linear-gradient(145deg,#19172a,#10101a);
+  cursor:pointer;
+  text-align:left;
   display:flex;
   flex-direction:column;
-  border-top:1px solid #ddd;
+  justify-content:space-between;
+  transition:transform .35s,border-color .35s,box-shadow .35s;
+  min-width:0;
 }
-
-.chapter-tab {
-  padding:20px 5px;
-  border:0;
-  border-bottom:1px solid #ddd;
-  background:transparent;
-  text-align:left;
+.project-card:hover {
+  transform:translateY(-6px);
+  border-color:#a78bfa77;
+  box-shadow:0 18px 55px #0005,0 0 30px #9c78f516;
+}
+.project-card:before {
+  content:"";
+  position:absolute;
+  width:190px;
+  height:190px;
+  border-radius:50%;
+  filter:blur(60px);
+  opacity:.22;
+  right:-65px;
+  top:-75px;
+  background:var(--glow,#956bfa);
+  transition:opacity .3s,transform .5s;
+}
+.project-card:hover:before {opacity:.4;transform:scale(1.3)}
+.project-card.rahal {grid-column:span 2;--glow:#8c65f4}
+.project-card.hub {--glow:#4ad9c3}
+.project-card.air {--glow:#66a9fa}
+.project-card.stars {--glow:#dc9cda}
+.project-card.sudad {--glow:#d6b26c}
+.project-top {
   display:flex;
   justify-content:space-between;
   align-items:center;
-  color:#999;
-  font-weight:800;
-  cursor:pointer;
+  position:relative;
+  z-index:1;
 }
-
-.chapter-tab.active {color:var(--red)}
-.chapter-tab span:last-child {font-size:10px}
-
-.chapter-panel {
-  background:#fff;
-  border:1px solid var(--line);
-  padding:40px;
-  border-radius:8px;
-  min-height:260px;
+.project-label {
+  color:#a49eb9;
+  font:9px var(--mono);
+  letter-spacing:1px;
 }
-
-.chapter-panel .number {
-  font:700 12px "Space Grotesk";
-  color:var(--red);
-}
-
-.chapter-panel h3 {
-  font:700 30px "Space Grotesk";
-  margin:18px 0;
-}
-
-.chapter-panel p {
-  font-size:13px;
-  line-height:1.9;
-  color:#777;
-  max-width:650px;
-}
-
-/* TECHNOLOGY */
-
-.tech-grid {
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:12px;
-}
-
-.tech {
-  border:1px solid var(--line);
-  padding:22px 20px;
-  min-height:105px;
-  transition:.25s;
-  border-radius:5px;
-}
-
-.tech:hover {
-  border-color:var(--red);
-  transform:translateY(-4px);
-  box-shadow:0 15px 30px #11110a;
-}
-
-.tech .symbol {
-  font:700 20px "Space Grotesk";
-  color:var(--red);
-}
-
-.tech strong {
-  display:block;
-  margin-top:13px;
-  font-size:12px;
-}
-
-.tech small {
-  color:#999;
-  font-size:10px;
-}
-
-/* PROJECTS */
-
-.projects {
-  background:#171719;
-  color:#fff;
-}
-
-.projects .section-desc {color:#aaa}
-.projects .section-title {color:#fff}
-
-.project-list {border-top:1px solid #39393d}
-
-.project {
-  display:grid;
-  grid-template-columns:70px 1fr 1.1fr 45px;
-  gap:20px;
-  align-items:center;
-  padding:26px 8px;
-  border-bottom:1px solid #39393d;
-  cursor:pointer;
-  transition:.25s;
-}
-
-.project:hover {
-  background:#222225;
-  padding-left:18px;
-  padding-right:18px;
-}
-
-.project-no {
-  font:700 12px "Space Grotesk";
-  color:#777;
-}
-
-.project h3 {
-  font:600 23px "Space Grotesk";
-  margin:0;
-}
-
-.project p {
-  font-size:11px;
-  color:#999;
-  line-height:1.7;
-  margin:0;
-}
-
-.project .arrow {
-  width:38px;
-  height:38px;
-  border:1px solid #555;
+.project-open {
+  width:31px;height:31px;
+  border:1px solid #ffffff22;
   border-radius:50%;
   display:grid;
   place-items:center;
-  color:#fff;
-}
-
-.project:hover .arrow {
-  background:var(--red);
-  border-color:var(--red);
-}
-
-.project-tags {
-  font-size:9px;
-  color:#ff8793;
-  letter-spacing:1px;
-  margin-top:7px;
-  font-weight:900;
-}
-
-/* SERVICES */
-
-.services-grid {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:14px;
-}
-
-.service {
-  border:1px solid var(--line);
-  padding:29px;
-  min-height:205px;
-  position:relative;
+  color:#d4c7ff;
   transition:.25s;
 }
-
-.service:hover {
-  border-color:var(--red);
-  background:#fffafb;
-  transform:translateY(-4px);
+.project-card:hover .project-open {
+  background:var(--violet);
+  color:#090911;
+  transform:rotate(45deg);
 }
-
-.service .ico {
-  width:42px;
-  height:42px;
-  background:var(--pink);
-  color:var(--red);
-  display:grid;
-  place-items:center;
-  border-radius:10px;
-  font-size:19px;
+.project-bottom {position:relative;z-index:1}
+.project-bottom h3 {
+  font-size:25px;
+  letter-spacing:-1px;
+  margin:0 0 8px;
 }
-
-.service h3 {
-  font:700 18px "Space Grotesk";
-  margin:22px 0 10px;
-}
-
-.service p {
-  font-size:11px;
+.project-bottom p {
+  max-width:430px;
+  font-size:10px;
   line-height:1.8;
-  color:#888;
+  color:#a19db2;
   margin:0;
 }
-
-/* TIMELINE */
-
-.timeline {background:var(--soft)}
-
-.timeline-grid {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:60px;
+.project-visual {
+  position:absolute;
+  right:22px;
+  top:55px;
+  width:43%;
+  height:105px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  opacity:.9;
+  pointer-events:none;
+}
+.visual-screen {
+  width:150px;
+  height:90px;
+  border:1px solid #a78bfa55;
+  border-radius:9px;
+  background:#090911d9;
+  padding:10px;
+  transform:perspective(350px) rotateY(-12deg) rotateX(4deg);
+  box-shadow:0 15px 35px #0006;
+}
+.code-line {
+  height:4px;
+  border-radius:3px;
+  margin:7px 0;
+  background:linear-gradient(90deg,#a78bfa,#56e5d2);
+  opacity:.6;
+}
+.code-line:nth-child(2) {width:70%}
+.code-line:nth-child(3) {width:85%}
+.code-line:nth-child(4) {width:45%}
+.rahal-symbol {
+  width:100px;height:100px;
+  border:1px solid #a78bfa66;
+  border-radius:30px;
+  display:grid;place-items:center;
+  color:#c7b1ff;
+  font-size:45px;
+  transform:rotate(-12deg);
+  box-shadow:0 0 40px #8e68e533;
+  animation:float 5s ease-in-out infinite;
+}
+@keyframes float {50%{transform:translateY(-9px) rotate(-7deg)}}
+.project-card.hub,.project-card.air,.project-card.stars,.project-card.sudad {min-height:200px}
+.mini-chart {
+  width:130px;height:75px;
+  border-bottom:1px solid #56e5d244;
+  display:flex;
+  align-items:end;
+  gap:7px;
+  padding:8px;
+}
+.mini-chart i {
+  flex:1;
+  border-radius:4px 4px 0 0;
+  background:linear-gradient(#56e5d2,#56e5d222);
+  animation:chart 2.5s ease-in-out infinite alternate;
+}
+.mini-chart i:nth-child(1){height:30%}
+.mini-chart i:nth-child(2){height:65%;animation-delay:.2s}
+.mini-chart i:nth-child(3){height:45%;animation-delay:.4s}
+.mini-chart i:nth-child(4){height:85%;animation-delay:.6s}
+.mini-chart i:nth-child(5){height:55%;animation-delay:.8s}
+@keyframes chart {to{height:25%}}
+.project-tech {
+  font:8px var(--mono);
+  color:var(--cyan);
+  letter-spacing:1px;
+  margin-top:11px;
 }
 
-.timeline h3 {
-  font:700 22px "Space Grotesk";
-  margin:0 0 25px;
-}
+/* PROJECT MODAL */
 
-.time-item {
-  padding:0 0 26px 22px;
-  border-left:1px solid #ddd;
+.modal {
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:300;
+  background:#05050bdc;
+  backdrop-filter:blur(15px);
+  padding:20px;
+  place-items:center;
+}
+.modal.open {display:grid}
+.modal-box {
+  width:min(650px,100%);
+  background:#141322;
+  border:1px solid #a78bfa44;
+  border-radius:18px;
+  padding:35px;
   position:relative;
+  box-shadow:0 25px 100px #0009;
+  animation:modalIn .25s ease;
+}
+@keyframes modalIn {
+  from{opacity:0;transform:translateY(15px) scale(.98)}
+  to{opacity:1;transform:none}
+}
+.modal-close {
+  position:absolute;
+  right:17px;
+  top:17px;
+  width:35px;height:35px;
+  border:1px solid var(--border);
+  background:#ffffff08;
+  border-radius:10px;
+  cursor:pointer;
+}
+.modal-box h2 {
+  font-size:34px;
+  margin:15px 0 10px;
+}
+.modal-box p {
+  color:var(--muted);
+  font-size:12px;
+  line-height:2;
+}
+.modal-tech {
+  color:var(--cyan);
+  font:10px var(--mono);
+  letter-spacing:1px;
+}
+.modal-foot {
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  flex-wrap:wrap;
+  padding-top:20px;
+  margin-top:20px;
+  border-top:1px solid var(--border);
+  color:#8f8ba4;
+  font:9px var(--mono);
 }
 
-.time-item:before {
+/* SKILLS PLAYGROUND */
+
+.skills-area {
+  position:relative;
+  height:390px;
+  overflow:hidden;
+  border:1px solid var(--border);
+  border-radius:18px;
+  background:
+    radial-gradient(ellipse at center,#8d6bea13,transparent 65%),
+    #10101a;
+  touch-action:pan-y;
+}
+.skills-area:before {
   content:"";
   position:absolute;
-  left:-5px;
-  top:4px;
-  width:9px;
-  height:9px;
-  background:var(--red);
-  border-radius:50%;
+  inset:0;
+  background-image:radial-gradient(#a78bfa40 .7px,transparent .7px);
+  background-size:24px 24px;
+  opacity:.25;
+  pointer-events:none;
 }
+.skills-hint {
+  position:absolute;
+  left:20px;
+  top:18px;
+  color:#77748c;
+  font:9px var(--mono);
+  z-index:2;
+  pointer-events:none;
+}
+.skill-node {
+  position:absolute;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%);
+  border:1px solid #a78bfa55;
+  background:linear-gradient(140deg,#29223e,#171525);
+  color:#e7dfff;
+  padding:11px 17px;
+  border-radius:30px;
+  font:11px var(--mono);
+  box-shadow:0 7px 22px #0005,0 0 15px #9a73f522;
+  cursor:grab;
+  user-select:none;
+  white-space:nowrap;
+  touch-action:none;
+  z-index:2;
+}
+.skill-node:active {cursor:grabbing}
+.skill-node:nth-of-type(3n) {
+  border-color:#56e5d255;
+  color:#9af0e1;
+}
+.skill-node:nth-of-type(4n) {
+  border-color:#ed9bdc55;
+  color:#f2c2e9;
+}
+.skill-node.dragging {z-index:5;box-shadow:0 12px 30px #0008,0 0 25px #a78bfa66}
 
-.time-item small {
-  font-size:10px;
-  color:var(--red);
-  font-weight:900;
+/* JOURNEY */
+
+.journey {background:linear-gradient(180deg,transparent,#10101b 20%,#10101b 80%,transparent)}
+.journey-track {
+  max-width:850px;
+  margin:0 auto;
+  position:relative;
+  padding:10px 0;
+}
+.journey-line {
+  position:absolute;
+  top:0;bottom:0;
+  left:21px;
+  width:1px;
+  background:#ffffff12;
+}
+.journey-progress {
+  position:absolute;
+  top:0;left:21px;
+  width:2px;
+  height:0;
+  background:linear-gradient(var(--violet),var(--cyan));
+  box-shadow:0 0 15px var(--violet);
+}
+.journey-item {
+  position:relative;
+  padding:0 0 52px 65px;
+  opacity:.35;
+  transform:translateX(15px);
+  transition:opacity .5s,transform .5s;
+}
+.journey-item.active {
+  opacity:1;
+  transform:none;
+}
+.journey-dot {
+  position:absolute;
+  left:13px;
+  top:3px;
+  width:17px;height:17px;
+  border-radius:50%;
+  background:#171525;
+  border:1px solid #77708d;
+  transition:.3s;
+}
+.journey-item.active .journey-dot {
+  background:var(--violet);
+  border-color:var(--cyan);
+  box-shadow:0 0 20px #a78bfa99;
+}
+.journey-date {
+  color:var(--cyan);
+  font:10px var(--mono);
   letter-spacing:1px;
 }
-
-.time-item strong {
-  display:block;
-  font-size:14px;
-  margin:8px 0 5px;
+.journey-item h3 {
+  font-size:21px;
+  margin:10px 0;
+}
+.journey-item p {
+  max-width:610px;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.9;
+  margin:0;
 }
 
-.time-item p {
+/* AI ASSISTANT */
+
+.ai-section {padding-top:80px}
+.ai-layout {
+  display:grid;
+  grid-template-columns:.8fr 1.2fr;
+  gap:25px;
+  align-items:stretch;
+}
+.ai-intro {padding:30px 10px 30px 0}
+.ai-avatar {
+  width:64px;height:64px;
+  border-radius:20px;
+  display:grid;
+  place-items:center;
+  font-size:28px;
+  color:#fff;
+  background:linear-gradient(145deg,#9670ec,#403078);
+  box-shadow:0 0 40px #9871e944;
+  margin-bottom:22px;
+}
+.ai-intro h3 {
+  font-size:27px;
+  margin:10px 0;
+}
+.ai-intro p {
+  color:var(--muted);
+  font-size:12px;
+  line-height:2;
+}
+.ai-disclaimer {
+  color:#7d7991;
+  font-size:9px;
+  line-height:1.8;
+  margin-top:20px;
+}
+.chat-panel {
+  display:flex;
+  flex-direction:column;
+  min-height:410px;
+  overflow:hidden;
+}
+.chat-head {
+  padding:16px 19px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid var(--border);
+}
+.chat-head strong {font-size:11px}
+.chat-head small {
+  display:block;
+  color:var(--cyan);
+  font:9px var(--mono);
+  margin-top:5px;
+}
+.chat-messages {
+  flex:1;
+  padding:20px;
+  display:flex;
+  flex-direction:column;
+  gap:13px;
+  overflow-y:auto;
+  max-height:300px;
+}
+.message {
+  max-width:88%;
+  padding:12px 14px;
+  border-radius:12px;
   font-size:11px;
-  color:#888;
-  line-height:1.7;
-  margin:0;
+  line-height:1.8;
+}
+.message.bot {
+  align-self:flex-start;
+  background:#ffffff09;
+  border:1px solid var(--border);
+  color:#d4d0e3;
+}
+.message.user {
+  align-self:flex-end;
+  background:#7958c8;
+  color:white;
+}
+.quick-questions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+  padding:0 18px 13px;
+}
+.quick-q {
+  border:1px solid var(--border);
+  border-radius:20px;
+  background:#ffffff06;
+  padding:7px 10px;
+  font-size:9px;
+  color:#c5b9e7;
+  cursor:pointer;
+}
+.quick-q:hover {border-color:var(--violet)}
+.chat-form {
+  display:flex;
+  gap:8px;
+  padding:14px;
+  border-top:1px solid var(--border);
+}
+.chat-form input {
+  min-width:0;
+  flex:1;
+  border:1px solid var(--border);
+  border-radius:10px;
+  background:#080811;
+  padding:12px;
+  color:white;
+  font-size:11px;
+}
+.chat-form button {
+  width:43px;
+  border:0;
+  border-radius:10px;
+  background:var(--violet2);
+  cursor:pointer;
 }
 
 /* CONTACT */
 
-.contact {padding:100px 0}
-
 .contact-box {
-  background:var(--red);
-  color:#fff;
-  padding:65px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:30px;
   position:relative;
   overflow:hidden;
-  border-radius:8px;
+  padding:55px;
+  border:1px solid #a78bfa35;
+  border-radius:20px;
+  background:
+    radial-gradient(ellipse at 90% 10%,#8761e52b,transparent 45%),
+    linear-gradient(130deg,#19162a,#10101a);
 }
-
 .contact-box:after {
-  content:"LET'S";
+  content:"";
   position:absolute;
-  font:900 190px "Space Grotesk";
-  color:#ffffff0d;
-  right:20%;
-  bottom:-70px;
+  width:260px;height:260px;
+  right:-90px;bottom:-150px;
+  border:1px solid #a78bfa44;
+  border-radius:50%;
+  box-shadow:0 0 0 35px #a78bfa09,0 0 0 70px #a78bfa06;
 }
-
 .contact-box h2 {
-  font:700 clamp(36px,5vw,62px)/1.05 "Space Grotesk";
-  letter-spacing:-3px;
-  margin:13px 0;
+  font-size:clamp(36px,5vw,58px);
+  letter-spacing:-2px;
+  margin:15px 0;
+  max-width:700px;
 }
-
 .contact-box p {
+  color:var(--muted);
   font-size:12px;
-  color:#ffe2e5;
+  line-height:1.9;
 }
-
-.contact-box .btn {
-  background:#fff;
-  color:var(--red);
-  border-color:#fff;
+.contact-actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:26px;
   position:relative;
-  z-index:1;
-  white-space:nowrap;
+  z-index:2;
 }
-
-.contact-box .btn:hover {
-  background:var(--ink);
-  color:white;
-  border-color:var(--ink);
+.contact-email {
+  color:var(--cyan);
+  font:12px var(--mono);
+  margin-top:23px;
 }
 
 /* FOOTER */
 
 footer {
-  padding:28px 0;
-  border-top:1px solid var(--line);
+  border-top:1px solid var(--border);
+  padding:25px 0;
 }
-
 .footer-row {
   display:flex;
-  justify-content:space-between;
   align-items:center;
+  justify-content:space-between;
   gap:20px;
+  flex-wrap:wrap;
 }
-
-.footer-note {
-  font-size:10px;
-  color:#999;
+.footer-copy {
+  color:#77748c;
+  font:9px var(--mono);
 }
-
-.socials {
-  display:flex;
-  gap:18px;
-  font-size:11px;
-  font-weight:800;
+.footer-links {display:flex;gap:18px}
+.footer-links a {
+  color:#aaa6bb;
+  font:10px var(--mono);
 }
+.footer-links a:hover {color:var(--cyan)}
 
-.socials a:hover {color:var(--red)}
+/* COMMAND PALETTE */
 
-/* PROJECT MODAL */
-
-.modal {
+.command-overlay {
   position:fixed;
   inset:0;
-  background:#101014b8;
-  z-index:60;
+  z-index:400;
   display:none;
-  place-items:center;
-  padding:20px;
+  place-items:start center;
+  padding:17vh 18px 20px;
+  background:#05050bdc;
+  backdrop-filter:blur(12px);
 }
-
-.modal.open {display:grid}
-
-.modal-card {
-  background:white;
-  color:var(--ink);
-  width:min(620px,100%);
-  padding:38px;
-  border-radius:10px;
-  position:relative;
+.command-overlay.open {display:grid}
+.command-box {
+  width:min(520px,100%);
+  border:1px solid #a78bfa55;
+  border-radius:15px;
+  background:#151422;
+  box-shadow:0 25px 100px #0009;
+  overflow:hidden;
 }
-
-.modal-close {
-  position:absolute;
-  right:18px;
-  top:15px;
+.command-search {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:17px;
+  border-bottom:1px solid var(--border);
+}
+.command-search input {
+  flex:1;
+  min-width:0;
+  background:transparent;
   border:0;
-  background:none;
-  font-size:25px;
+  outline:0;
+  color:white;
+  font-size:12px;
+}
+.command-results {padding:9px}
+.command-item {
+  width:100%;
+  padding:12px;
+  display:flex;
+  justify-content:space-between;
+  border:0;
+  background:transparent;
+  border-radius:8px;
+  color:#c9c4d9;
   cursor:pointer;
+  text-align:left;
+  font-size:11px;
+}
+.command-item:hover {background:#a78bfa1c;color:white}
+.command-item small {color:#77748c;font:9px var(--mono)}
+.command-foot {
+  padding:11px 15px;
+  border-top:1px solid var(--border);
+  color:#77748c;
+  font:9px var(--mono);
 }
 
-.modal-card .kicker {margin-top:12px}
+/* SOUND TOGGLE */
 
-.modal-card h2 {
-  font:700 34px "Space Grotesk";
-  margin:12px 0;
-}
-
-.modal-card p {
-  font-size:13px;
-  line-height:1.9;
-  color:#777;
-}
-
-.modal-tech {
-  font-size:10px;
-  color:var(--red);
-  font-weight:900;
-  letter-spacing:1px;
-}
-
-/* ANIMATION */
-
-.reveal {
+.sound-note {
+  position:fixed;
+  bottom:20px;
+  left:20px;
+  z-index:80;
+  padding:9px 12px;
+  border:1px solid var(--border);
+  background:#11111de8;
+  border-radius:10px;
+  color:#9995ac;
+  font:9px var(--mono);
   opacity:0;
-  transform:translateY(22px);
-  transition:opacity .7s,transform .7s;
+  transform:translateY(8px);
+  pointer-events:none;
+  transition:.3s;
 }
+.sound-note.show {opacity:1;transform:none}
 
-.reveal.visible {
-  opacity:1;
-  transform:none;
-}
+/* RTL */
 
-/* ARABIC */
-
-.ar {direction:rtl}
-
-.ar h1,
-.ar .section-title,
-.ar .quote,
-.ar .chapter-panel h3,
-.ar .project h3,
-.ar .service h3,
-.ar .timeline h3,
-.ar .contact-box h2 {
-  font-family:"Cairo",sans-serif;
+body.ar {direction:rtl}
+body.ar .hero h1,
+body.ar .section-title,
+body.ar .about-quote,
+body.ar .contact-box h2,
+body.ar .project-bottom h3,
+body.ar .journey-item h3,
+body.ar .ai-intro h3 {
   letter-spacing:0;
 }
-
-.ar .brand,
-.ar .eyebrow,
-.ar .kicker,
-.ar .btn,
-.ar .navlinks,
-.ar .contact-pill {
-  font-family:"Cairo",sans-serif;
-  letter-spacing:0;
-}
-
-.ar .eyebrow:before {display:none}
-
-.ar .eyebrow:after {
-  content:"";
-  width:26px;
-  height:2px;
-  background:var(--red);
-}
-
-.ar .hero:before {
-  right:auto;
-  left:-230px;
-}
-
-.ar .float-tag.tag-a {
-  right:auto;
-  left:-12px;
-}
-
-.ar .float-tag.tag-b {
+body.ar .hero-description,
+body.ar .section-description,
+body.ar .about-copy,
+body.ar .info-card p,
+body.ar .project-bottom p,
+body.ar .journey-item p,
+body.ar .ai-intro p,
+body.ar .contact-box p {line-height:2.1}
+body.ar .eyebrow {letter-spacing:0}
+body.ar .journey-line,body.ar .journey-progress {
   left:auto;
-  right:-22px;
+  right:21px;
 }
-
-.ar .float-tag.tag-c {
-  left:auto;
-  right:-38px;
+body.ar .journey-item {
+  padding:0 65px 52px 0;
+  transform:translateX(-15px);
 }
-
-.ar .chapter-tab {text-align:right}
-
-.ar .time-item {
-  padding:0 22px 26px 0;
-  border-left:0;
-  border-right:1px solid #ddd;
-}
-
-.ar .time-item:before {
-  left:auto;
-  right:-5px;
-}
-
-.ar .contact-box:after {
-  right:auto;
-  left:20%;
-}
-
-.ar .project:hover {
-  padding-left:8px;
-  padding-right:18px;
-}
+body.ar .journey-item.active {transform:none}
+body.ar .journey-dot {left:auto;right:13px}
+body.ar .float-window.one {left:auto;right:18px}
+body.ar .float-window.two {right:auto;left:16px}
+body.ar .project-card {text-align:right}
+body.ar .project-card:before {right:auto;left:-65px}
+body.ar .project-visual {right:auto;left:22px}
+body.ar .contact-box:after {right:auto;left:-90px}
+body.ar .chat-messages .bot {align-self:flex-start}
+body.ar .chat-messages .user {align-self:flex-end}
+body.ar .chat-form {direction:rtl}
+body.ar .command-item {text-align:right}
+body.ar .command-item small {direction:ltr}
+body.ar .about-quote {font-family:"Cairo",sans-serif}
+body.ar .hero h1 {font-family:"Cairo",sans-serif}
+body.ar .section-title {font-family:"Cairo",sans-serif}
+body.ar .contact-box h2 {font-family:"Cairo",sans-serif}
 
 /* RESPONSIVE */
 
-@media(max-width:850px) {
-  .navlinks {
+@media(max-width:950px) {
+  .nav-links {gap:14px}
+  .nav-links a {font-size:10px}
+  .hero-grid {grid-template-columns:1fr 1fr;gap:20px}
+  .workspace-frame {height:410px}
+  .bento {grid-template-columns:1fr 1fr;grid-template-rows:220px 210px 210px}
+  .project-card.rahal {grid-column:span 2}
+  .project-card.hub,.project-card.air,.project-card.stars,.project-card.sudad {grid-column:span 1}
+}
+@media(max-width:720px) {
+  header {height:68px}
+  .nav-links {
     display:none;
     position:absolute;
-    top:78px;
-    left:0;
-    right:0;
-    background:#fff;
-    padding:20px 24px;
-    border-bottom:1px solid var(--line);
+    top:68px;
+    left:0;right:0;
+    background:#10101bed;
+    padding:20px 25px;
+    border-bottom:1px solid var(--border);
     flex-direction:column;
-    align-items:flex-start;
+    align-items:stretch;
+    gap:0;
   }
-
-  .navlinks.show {display:flex}
+  .nav-links.show {display:flex}
+  .nav-links a {
+    padding:13px 0;
+    font-size:12px;
+    border-bottom:1px solid #ffffff0d;
+  }
   .menu-btn {display:block}
-  .contact-pill {display:none}
-
-  .hero {padding:75px 0 65px}
-
-  .hero-grid {
-    grid-template-columns:1fr;
-  }
-
-  .hero-art {min-height:290px}
-  .orbit {width:250px;height:250px}
-  .core {width:120px;height:120px;font-size:45px}
-
+  .hero {padding:65px 0 75px}
+  .hero-grid {grid-template-columns:1fr}
+  .hero-visual {margin-top:25px}
+  .workspace-frame {height:390px}
+  .hero h1 {font-size:clamp(48px,11vw,70px)}
+  .hero-bottom-note {bottom:17px}
+  section {padding:80px 0}
   .section-head {display:block}
-  .section-desc {margin-top:18px}
-
-  .about-grid,
-  .chapter-layout,
-  .timeline-grid {
+  .section-description {margin-top:15px}
+  .about-grid,.ai-layout {grid-template-columns:1fr}
+  .about-side {grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .ai-intro {padding:0}
+  .bento {grid-template-columns:1fr 1fr;grid-template-rows:230px 205px 205px}
+  .skills-area {height:370px}
+  .contact-box {padding:35px}
+}
+@media(max-width:500px) {
+  .wrap {width:calc(100% - 32px)}
+  .brand-name {font-size:12px}
+  .brand-sub {font-size:8px}
+  .brand-icon {width:35px;height:35px}
+  .nav-actions {gap:6px}
+  .icon-btn {width:34px;height:34px}
+  .lang-btn {padding:9px 10px}
+  .hero h1 {letter-spacing:-3px}
+  .hero-description {font-size:12px}
+  .hero-meta {gap:15px}
+  .workspace-frame {height:320px}
+  .float-window {padding:9px 10px}
+  .float-window.one {top:65px}
+  .float-window.two {bottom:18px}
+  .about-side {grid-template-columns:1fr}
+  .about-main {padding:23px}
+  .about-quote {font-size:21px}
+  .stats {gap:7px}
+  .stat strong {font-size:20px}
+  .stat span {font-size:8px}
+  .bento {
     grid-template-columns:1fr;
-    gap:30px;
+    grid-template-rows:225px 190px 190px 190px 190px;
   }
-
-  .tech-grid {grid-template-columns:repeat(2,1fr)}
-  .services-grid {grid-template-columns:repeat(2,1fr)}
-
-  .project {
-    grid-template-columns:35px 1fr 35px;
-  }
-
-  .project p {
-    grid-column:2;
-    grid-row:2;
-  }
-
-  .project .arrow {
-    grid-column:3;
-    grid-row:1/3;
-  }
-
-  .contact-box {
-    padding:40px;
-    display:block;
-  }
-
-  .contact-box .btn {margin-top:18px}
-
-  .ar .project:hover {
-    padding-left:18px;
-    padding-right:8px;
-  }
+  .project-card.rahal {grid-column:span 1}
+  .project-card.hub,.project-card.air,.project-card.stars,.project-card.sudad {grid-column:span 1}
+  .project-visual {opacity:.65;transform:scale(.8);transform-origin:top right}
+  .skills-area {height:430px}
+  .journey-item {padding-left:50px}
+  body.ar .journey-item {padding-right:50px}
+  .journey-line,.journey-progress {left:16px}
+  body.ar .journey-line,body.ar .journey-progress {left:auto;right:16px}
+  .journey-dot {left:8px}
+  body.ar .journey-dot {left:auto;right:8px}
+  .journey-item h3 {font-size:18px}
+  .modal-box {padding:27px 22px}
+  .modal-box h2 {font-size:27px}
+  .contact-box {padding:28px 22px}
+  .contact-box h2 {font-size:37px}
+  .footer-row {align-items:flex-start;flex-direction:column}
+  .chat-panel {min-height:440px}
+  .hero-bottom-note {font-size:7px}
 }
-
-@media(max-width:520px) {
-  .wrap {width:min(var(--max),calc(100% - 32px))}
-  .nav {height:68px}
-  .brand {font-size:13px}
-  .navlinks {top:68px}
-
-  h1 {
-    font-size:59px;
-    letter-spacing:-4px;
-  }
-
-  .hero-copy {font-size:14px}
-  .hero-art {min-height:250px}
-  .orbit {width:215px;height:215px}
-  .core {width:100px;height:100px;font-size:38px}
-
-  .tag-a {right:-20px}
-  .tag-b {left:-18px}
-  .tag-c {left:-20px}
-
-  .ar .tag-a {right:auto;left:-20px}
-  .ar .tag-b {left:auto;right:-18px}
-  .ar .tag-c {left:auto;right:-20px}
-
-  section {padding:75px 0}
-  .section-title {letter-spacing:-2px}
-
-  .stats {gap:8px}
-  .stat strong {font-size:24px}
-
-  .about-card {padding:25px}
-  .quote {font-size:21px}
-  .chapter-panel {padding:25px}
-
-  .tech-grid {gap:8px}
-  .tech {
-    padding:16px;
-    min-height:95px;
-  }
-
-  .services-grid {grid-template-columns:1fr}
-  .service {min-height:170px}
-
-  .project {
-    gap:10px;
-    padding:22px 0;
-  }
-
-  .project h3 {font-size:18px}
-
-  .contact-box {padding:30px 24px}
-
-  .footer-row {
-    align-items:flex-start;
-    flex-direction:column;
-  }
-
-  .modal-card {padding:28px 22px}
-  .ar h1 {font-size:54px}
-}
-
 @media(prefers-reduced-motion:reduce) {
   *,*:before,*:after {
-    scroll-behavior:auto!important;
     animation:none!important;
     transition:none!important;
+    scroll-behavior:auto!important;
   }
-
-  .reveal {
-    opacity:1;
-    transform:none;
-  }
+  .reveal {opacity:1;transform:none}
 }
 </style>
 </head>
 
 <body>
 
-<div class="topline"></div>
+<div class="ambient"></div>
+<div class="grid-bg"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<div class="sound-note" id="soundNote">SOUND ENABLED</div>
 
 <header>
-<div class="wrap nav">
+  <div class="wrap nav">
+    <a class="brand" href="#home" aria-label="PRISOFT Home">
+      <span class="brand-icon">P.</span>
+      <span>
+        <span class="brand-name">PRISOFT</span>
+        <span class="brand-sub">DIGITAL WORKSPACE</span>
+      </span>
+    </a>
 
-<a class="brand" href="#home">
-  <span class="brandmark">P</span>
-  <span>PRISOFT<small>AGENCY · IT SOLUTIONS</small></span>
-</a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#about" data-i="navAbout">ABOUT</a>
+      <a href="#projects" data-i="navProjects">PROJECTS</a>
+      <a href="#skills" data-i="navSkills">SKILLS</a>
+      <a href="#journey" data-i="navJourney">JOURNEY</a>
+      <a href="#assistant" data-i="navAssistant">AI PERSONA</a>
+      <a href="#contact" data-i="navContact">CONTACT</a>
+    </nav>
 
-<nav class="navlinks" id="navlinks">
-  <a href="#about" data-en="ABOUT" data-ar="من نحن">ABOUT</a>
-  <a href="#expertise" data-en="EXPERTISE" data-ar="الخبرات">EXPERTISE</a>
-  <a href="#work" data-en="SELECTED WORK" data-ar="أعمال مختارة">SELECTED WORK</a>
-  <a href="#services" data-en="SERVICES" data-ar="الخدمات">SERVICES</a>
-  <a href="#journey" data-en="JOURNEY" data-ar="المسيرة">JOURNEY</a>
-</nav>
-
-<div class="navright">
-  <button class="lang" id="langBtn">عربي</button>
-  <a class="contact-pill" href="#contact" data-en="LET'S TALK ↗" data-ar="لنتحدث ↗">LET'S TALK ↗</a>
-  <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
-</div>
-
-</div>
+    <div class="nav-actions">
+      <button class="icon-btn" id="soundToggle" title="Toggle sound" aria-label="Toggle sound">♪</button>
+      <button class="lang-btn" id="languageToggle">عربي</button>
+      <button class="icon-btn menu-btn" id="menuToggle" aria-label="Open navigation">☰</button>
+    </div>
+  </div>
 </header>
 
 <main>
 
-<!-- HERO -->
+<!-- HERO EXPERIENCE -->
 
 <section class="hero" id="home">
-<div class="wrap hero-grid">
+  <div class="wrap hero-grid">
 
-<div class="reveal">
+    <div class="hero-copy-block reveal">
+      <div class="eyebrow">
+        <span class="live-dot"></span>
+        <span data-i="heroStatus">AVAILABLE FOR COLLABORATION</span>
+      </div>
 
-<div class="eyebrow" data-en="INDEPENDENT DIGITAL AGENCY" data-ar="وكالة رقمية مستقلة">
-INDEPENDENT DIGITAL AGENCY
-</div>
+      <h1>
+        <span data-i="heroHi">Hello, I'm</span><br>
+        <span class="gradient-text">Tamer Jomaa.</span>
+        <span class="line2" data-i="heroTitle">I build digital worlds.</span>
+      </h1>
 
-<h1 data-en="The work<br><span>speaks.</span>" data-ar="الأعمال<br><span>تتحدث.</span>">
-The work<br><span>speaks.</span>
-</h1>
+      <p class="hero-description" data-i="heroDescription">
+        Software engineer, full-stack developer and digital creator.
+        I turn ideas into useful products through code, creativity and technology.
+      </p>
 
-<p class="hero-copy"
-data-en="We turn ideas into useful digital experiences. From software engineering and web platforms to automation and creative technology — thoughtful solutions, built to make a difference."
-data-ar="نحوّل الأفكار إلى تجارب رقمية مفيدة. من هندسة البرمجيات والمنصات الإلكترونية إلى الأتمتة والتقنيات الإبداعية؛ نصنع حلولاً مدروسة تُحدث فرقاً حقيقياً.">
-We turn ideas into useful digital experiences. From software engineering and web platforms to automation and creative technology — thoughtful solutions, built to make a difference.
-</p>
+      <div class="hero-buttons">
+        <a class="btn btn-primary magnetic" href="#projects">
+          <span data-i="exploreProjects">Explore my projects</span> ↗
+        </a>
+        <a class="btn btn-ghost magnetic" href="#contact">
+          <span data-i="startConversation">Let's collaborate</span>
+        </a>
+      </div>
 
-<div class="hero-actions">
-<a class="btn primary" href="#work" data-en="EXPLORE OUR WORK ↗" data-ar="اكتشف أعمالنا ↗">EXPLORE OUR WORK ↗</a>
-<a class="btn secondary" href="#contact" data-en="START A PROJECT" data-ar="ابدأ مشروعاً">START A PROJECT</a>
-</div>
+      <div class="hero-meta">
+        <div class="meta-item">
+          <small data-i="metaLocation">LOCATION</small>
+          <strong>Gaza, Palestine</strong>
+        </div>
+        <div class="meta-item">
+          <small data-i="metaRole">ROLE</small>
+          <strong data-i="metaRoleValue">Software Engineer</strong>
+        </div>
+        <div class="meta-item">
+          <small data-i="metaWorkspace">WORKSPACE</small>
+          <strong class="cyan">PRISOFT / 01</strong>
+        </div>
+      </div>
+    </div>
 
-<div class="hero-note"
-data-en="DESIGN WITH PURPOSE. ENGINEERED WITH CARE."
-data-ar="تصميم بهدف. وهندسة بعناية.">
-DESIGN WITH PURPOSE. ENGINEERED WITH CARE.
-</div>
+    <div class="hero-visual reveal">
+      <div class="hero-orb"></div>
 
-</div>
+      <div class="workspace-frame" id="workspaceFrame">
+        <div class="workspace-top">
+          <div class="window-dots"><i></i><i></i><i></i></div>
+          <div class="workspace-label">TAMER_OS / MAIN_WORKSPACE</div>
+          <div class="workspace-status">● ONLINE</div>
+        </div>
 
-<div class="hero-art reveal">
-<div class="orbit">
-  <div class="core">P.</div>
-  <div class="float-tag tag-a">SOFTWARE / DIGITAL</div>
-  <div class="float-tag tag-b">IDEAS → IMPACT</div>
-  <div class="float-tag tag-c">EST. WITH PURPOSE</div>
-</div>
-</div>
+        <canvas id="workspaceCanvas" aria-label="Interactive illustrated digital workspace"></canvas>
 
-</div>
-<div class="scroll-cue" data-en="SCROLL TO EXPLORE ↓" data-ar="مرر للاستكشاف ↓">SCROLL TO EXPLORE ↓</div>
+        <div class="float-window one">
+          <small>DEVELOPER_STATUS</small>
+          <strong class="green">BUILDING / CREATING</strong>
+        </div>
+
+        <div class="float-window two">
+          <small>CORE_STACK</small>
+          <strong>PYTHON · JS · AI</strong>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <div class="hero-bottom-note">SCROLL TO EXPLORE &nbsp; ↓</div>
 </section>
-
-<!-- MARQUEE -->
-
-<div class="marquee">
-<div class="marquee-track">
-<span>SOFTWARE ENGINEERING <b>✳</b> DIGITAL PRODUCTS <b>✳</b> WEB DEVELOPMENT <b>✳</b> AUTOMATION <b>✳</b> CREATIVE TECHNOLOGY <b>✳</b></span>
-<span>SOFTWARE ENGINEERING <b>✳</b> DIGITAL PRODUCTS <b>✳</b> WEB DEVELOPMENT <b>✳</b> AUTOMATION <b>✳</b> CREATIVE TECHNOLOGY <b>✳</b></span>
-</div>
-</div>
 
 <!-- ABOUT -->
 
 <section id="about">
-<div class="wrap">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="section-index">01 / <span data-i="aboutIndex">THE PERSON BEHIND THE CODE</span></div>
+        <h2 class="section-title" data-i="aboutTitle">Curiosity is my<br><span class="gradient-text">starting point.</span></h2>
+      </div>
+      <p class="section-description" data-i="aboutLead">
+        A practical approach to technology, built around understanding problems and creating solutions that matter.
+      </p>
+    </div>
 
-<div class="section-head reveal">
-<div>
-<div class="kicker" data-en="01 / THE PEOPLE BEHIND THE WORK" data-ar="01 / من يقف خلف العمل">01 / THE PEOPLE BEHIND THE WORK</div>
-<h2 class="section-title" data-en="Built on curiosity.<br>Driven by purpose." data-ar="نبدأ بالفضول.<br>ويقودنا الهدف.">Built on curiosity.<br>Driven by purpose.</h2>
-</div>
+    <div class="about-grid">
+      <article class="panel about-main reveal">
+        <div class="about-profile">
+          <img class="avatar" src="https://avatars.githubusercontent.com/u/30762258?v=4" alt="Tamer Jomaa">
+          <div>
+            <strong>Eng. Tamer Jomaa</strong>
+            <small>FOUNDER · PRISOFT AGENCY</small>
+          </div>
+        </div>
 
-<p class="section-desc"
-data-en="A hands-on approach to technology: understand the problem, build the right solution, and keep improving it."
-data-ar="نهج عملي في التعامل مع التقنية: نفهم المشكلة، ونبني الحل المناسب، ثم نواصل تطويره.">
-A hands-on approach to technology: understand the problem, build the right solution, and keep improving it.
-</p>
-</div>
+        <div class="about-quote" data-i="aboutQuote">
+          "I believe technology should solve <span>real problems</span>, not just look impressive."
+        </div>
 
-<div class="about-grid">
+        <p class="about-copy" data-i="aboutText">
+          I'm Tamer, a software developer and IT professional based in Gaza, Palestine.
+          My work spans full-stack development, desktop applications, business systems,
+          networking and emerging AI-powered tools. I enjoy turning early ideas into practical,
+          thoughtful digital experiences.
+        </p>
 
-<div class="about-card reveal">
+        <div class="stats">
+          <div class="stat"><strong>10+</strong><span data-i="statExperience">Years in IT</span></div>
+          <div class="stat"><strong>5+</strong><span data-i="statProjects">Digital projects</span></div>
+          <div class="stat"><strong>∞</strong><span data-i="statCuriosity">Ideas to explore</span></div>
+        </div>
+      </article>
 
-<div class="profile">
-<img class="avatar" src="https://avatars.githubusercontent.com/u/30762258?v=4" alt="Tamer Jomaa">
-
-<div>
-<strong>Eng. Tamer Jomaa</strong>
-<small data-en="FOUNDER · FULL-STACK DEVELOPER" data-ar="المؤسس · مطور برمجيات متكامل">FOUNDER · FULL-STACK DEVELOPER</small>
-</div>
-</div>
-
-<div class="quote"
-data-en="“Technology should solve <span>real problems</span> — not just look impressive.”"
-data-ar="«يجب أن تحل التقنية <span>مشكلات حقيقية</span>، لا أن تبدو مبهرة فحسب.»">
-“Technology should solve <span>real problems</span> — not just look impressive.”
-</div>
-
-</div>
-
-<div class="reveal">
-
-<p class="about-text"
-data-en="I'm Tamer, a software developer and IT professional based in Gaza, Palestine. My work moves between full-stack development, desktop applications, digital operations, networking, and emerging AI-powered tools. I enjoy taking an idea from its rough first shape to a practical product people can use."
-data-ar="أنا تامر، مطور برمجيات ومتخصص في تقنية المعلومات من غزة، فلسطين. تتنوع خبرتي بين تطوير الويب، وتطبيقات سطح المكتب، والعمليات الرقمية، والشبكات، والأدوات الحديثة المدعومة بالذكاء الاصطناعي. أستمتع بتحويل الفكرة من تصور أولي إلى منتج عملي يمكن للناس استخدامه.">
-I'm Tamer, a software developer and IT professional based in Gaza, Palestine. My work moves between full-stack development, desktop applications, digital operations, networking, and emerging AI-powered tools. I enjoy taking an idea from its rough first shape to a practical product people can use.
-</p>
-
-<div class="stats">
-<div class="stat"><strong>10+</strong><span data-en="YEARS IN IT & TECHNOLOGY" data-ar="سنوات في التقنية">YEARS IN IT & TECHNOLOGY</span></div>
-<div class="stat"><strong>5+</strong><span data-en="DIGITAL PROJECTS" data-ar="مشاريع رقمية">DIGITAL PROJECTS</span></div>
-<div class="stat"><strong>∞</strong><span data-en="CURIOSITY TO BUILD" data-ar="شغف مستمر بالبناء">CURIOSITY TO BUILD</span></div>
-</div>
-
-</div>
-</div>
-</div>
-</section>
-
-<!-- EXPERTISE -->
-
-<section class="chapters" id="expertise">
-<div class="wrap">
-
-<div class="section-head reveal">
-<div>
-<div class="kicker" data-en="02 / THE APPROACH" data-ar="02 / منهجية العمل">02 / THE APPROACH</div>
-<h2 class="section-title" data-en="Different disciplines.<br>One connected mindset." data-ar="مجالات متنوعة.<br>وعقلية واحدة مترابطة.">Different disciplines.<br>One connected mindset.</h2>
-</div>
-
-<p class="section-desc"
-data-en="Technology is connected. Strong products emerge when engineering, user needs and real-world operations meet."
-data-ar="التقنية مترابطة؛ فالمنتجات القوية تولد عندما تلتقي الهندسة باحتياجات المستخدم والواقع العملي.">
-Technology is connected. Strong products emerge when engineering, user needs and real-world operations meet.
-</p>
-</div>
-
-<div class="chapter-layout reveal">
-
-<div class="chapter-tabs">
-<button class="chapter-tab active" data-chapter="0"><span data-en="Software & Web" data-ar="البرمجيات والويب">Software & Web</span><span>01 ↗</span></button>
-<button class="chapter-tab" data-chapter="1"><span data-en="Digital Operations" data-ar="العمليات الرقمية">Digital Operations</span><span>02 ↗</span></button>
-<button class="chapter-tab" data-chapter="2"><span data-en="IT Infrastructure" data-ar="البنية التحتية التقنية">IT Infrastructure</span><span>03 ↗</span></button>
-<button class="chapter-tab" data-chapter="3"><span data-en="AI & Creative Tech" data-ar="الذكاء الاصطناعي والتقنيات الإبداعية">AI & Creative Tech</span><span>04 ↗</span></button>
-</div>
-
-<div class="chapter-panel">
-<div class="number" id="chapterNo">01 — CAPABILITY</div>
-<h3 id="chapterTitle">Software that works for people.</h3>
-<p id="chapterText">Building responsive websites, practical business systems, desktop tools and mobile experiences. The focus is clean architecture, useful features and a smooth experience from the first click.</p>
-</div>
-
-</div>
-</div>
-</section>
-
-<!-- TECHNOLOGY -->
-
-<section>
-<div class="wrap">
-
-<div class="section-head reveal">
-<div>
-<div class="kicker" data-en="03 / TOOLS OF THE TRADE" data-ar="03 / أدواتنا">03 / TOOLS OF THE TRADE</div>
-<h2 class="section-title" data-en="A versatile toolkit." data-ar="مجموعة أدوات متعددة.">A versatile toolkit.</h2>
-</div>
-
-<p class="section-desc"
-data-en="Choosing the right tool for the job — not forcing every problem into the same technology."
-data-ar="نختار الأداة المناسبة لكل مهمة، بدلاً من فرض التقنية نفسها على جميع المشكلات.">
-Choosing the right tool for the job — not forcing every problem into the same technology.
-</p>
-</div>
-
-<div class="tech-grid reveal">
-
-<div class="tech"><div class="symbol">01 / WEB</div><strong>HTML · CSS · JavaScript</strong><small data-en="Modern web interfaces" data-ar="واجهات ويب حديثة">Modern web interfaces</small></div>
-<div class="tech"><div class="symbol">02 / BACKEND</div><strong>PHP · Laravel · Python</strong><small data-en="Applications & APIs" data-ar="التطبيقات وواجهات البرمجة">Applications & APIs</small></div>
-<div class="tech"><div class="symbol">03 / DATA</div><strong>MySQL · PostgreSQL · SQLite</strong><small data-en="Data & database systems" data-ar="البيانات وأنظمة قواعدها">Data & database systems</small></div>
-<div class="tech"><div class="symbol">04 / MOBILE</div><strong>Flutter · Dart</strong><small data-en="Cross-platform apps" data-ar="تطبيقات متعددة المنصات">Cross-platform apps</small></div>
-<div class="tech"><div class="symbol">05 / DESKTOP</div><strong>Python · PySide6</strong><small data-en="Desktop applications" data-ar="تطبيقات سطح المكتب">Desktop applications</small></div>
-<div class="tech"><div class="symbol">06 / GAME</div><strong>Godot · GDScript</strong><small data-en="Interactive experiences" data-ar="تجارب تفاعلية">Interactive experiences</small></div>
-<div class="tech"><div class="symbol">07 / AI</div><strong>AI · ML · Automation</strong><small data-en="Intelligent workflows" data-ar="سير عمل ذكي">Intelligent workflows</small></div>
-<div class="tech"><div class="symbol">08 / IT</div><strong>Networks · SEO · Support</strong><small data-en="Infrastructure & visibility" data-ar="البنية التحتية والظهور الرقمي">Infrastructure & visibility</small></div>
-
-</div>
-</div>
+      <div class="about-side reveal">
+        <article class="panel info-card">
+          <small>01 / MINDSET</small>
+          <h3 data-i="mindsetTitle">Think. Build. Improve.</h3>
+          <p data-i="mindsetText">Understand the need, choose the right tools, build with care and keep learning.</p>
+        </article>
+        <article class="panel info-card">
+          <small>02 / MISSION</small>
+          <h3 data-i="missionTitle">Technology with purpose.</h3>
+          <p data-i="missionText">Creating useful software and digital experiences for people, teams and organizations.</p>
+        </article>
+      </div>
+    </div>
+  </div>
 </section>
 
 <!-- PROJECTS -->
 
-<section class="projects" id="work">
-<div class="wrap">
+<section class="projects-section" id="projects">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="section-index">02 / <span data-i="projectsIndex">SELECTED PROJECTS</span></div>
+        <h2 class="section-title" data-i="projectsTitle">Things I've been<br><span class="gradient-text">bringing to life.</span></h2>
+      </div>
+      <p class="section-description" data-i="projectsLead">
+        A collection of software, digital products and experiments. Select a project to open its details.
+      </p>
+    </div>
 
-<div class="section-head reveal">
-<div>
-<div class="kicker" data-en="04 / SELECTED WORK" data-ar="04 / أعمال مختارة">04 / SELECTED WORK</div>
-<h2 class="section-title" data-en="Ideas, made tangible." data-ar="أفكار تحولت إلى واقع.">Ideas, made tangible.</h2>
-</div>
+    <div class="bento reveal">
 
-<p class="section-desc"
-data-en="A selection of products and initiatives across software, education, business operations and emerging technology. Select a project to learn more."
-data-ar="مجموعة من المنتجات والمبادرات في البرمجيات والتعليم وإدارة الأعمال والتقنيات الناشئة. اختر مشروعاً لمعرفة المزيد.">
-A selection of products and initiatives across software, education, business operations and emerging technology. Select a project to learn more.
-</p>
-</div>
+      <button class="project-card rahal" data-project="rahal">
+        <div class="project-top">
+          <span class="project-label">01 / GAME DEVELOPMENT</span>
+          <span class="project-open">↗</span>
+        </div>
+        <div class="project-visual">
+          <div class="rahal-symbol">R.</div>
+        </div>
+        <div class="project-bottom">
+          <h3>Rahal</h3>
+          <p data-i="rahalShort">An educational adventure game combining discovery, culture and interactive learning.</p>
+          <div class="project-tech">GODOT · GDSCRIPT · GAME DESIGN</div>
+        </div>
+      </button>
 
-<div class="project-list reveal">
+      <button class="project-card hub" data-project="hub">
+        <div class="project-top">
+          <span class="project-label">02 / DESKTOP SOFTWARE</span>
+          <span class="project-open">↗</span>
+        </div>
+        <div class="project-visual">
+          <div class="visual-screen">
+            <div class="code-line"></div><div class="code-line"></div>
+            <div class="code-line"></div><div class="code-line"></div>
+          </div>
+        </div>
+        <div class="project-bottom">
+          <h3>PRISOFT Hub</h3>
+          <p data-i="hubShort">A desktop workspace and POS solution for everyday business operations.</p>
+          <div class="project-tech">PYTHON · PYSIDE6 · SQLITE</div>
+        </div>
+      </button>
 
-<div class="project" data-project="rahal">
-<div class="project-no">01</div>
-<div><h3>Rahal</h3><div class="project-tags">GODOT · EDUCATIONAL GAME</div></div>
-<p data-en="An educational adventure experience designed to bring discovery, culture and interactive learning together." data-ar="تجربة مغامرات تعليمية تجمع بين الاستكشاف والثقافة والتعلم التفاعلي.">An educational adventure experience designed to bring discovery, culture and interactive learning together.</p>
-<div class="arrow">↗</div>
-</div>
+      <button class="project-card air" data-project="airaware">
+        <div class="project-top">
+          <span class="project-label">03 / AI & ML</span>
+          <span class="project-open">↗</span>
+        </div>
+        <div class="project-visual">
+          <div class="mini-chart"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="project-bottom">
+          <h3>AirAware</h3>
+          <p data-i="airShort">An environmental awareness initiative exploring AI and data-driven insights.</p>
+          <div class="project-tech">AI · MACHINE LEARNING · DATA</div>
+        </div>
+      </button>
 
-<div class="project" data-project="hub">
-<div class="project-no">02</div>
-<div><h3>PRISOFT Hub</h3><div class="project-tags">PYTHON · PYSIDE6 · SQLITE</div></div>
-<p data-en="A desktop workspace and point-of-sale solution built around practical daily operations and simple workflows." data-ar="حل مكتبي لمساحة عمل ونقطة بيع، يركز على العمليات اليومية وسهولة الاستخدام.">A desktop workspace and point-of-sale solution built around practical daily operations and simple workflows.</p>
-<div class="arrow">↗</div>
-</div>
+      <button class="project-card stars" data-project="stars">
+        <div class="project-top">
+          <span class="project-label">04 / MANAGEMENT SYSTEM</span>
+          <span class="project-open">↗</span>
+        </div>
+        <div class="project-visual">
+          <div class="visual-screen">
+            <div class="code-line"></div><div class="code-line"></div>
+            <div class="code-line"></div><div class="code-line"></div>
+          </div>
+        </div>
+        <div class="project-bottom">
+          <h3>Stars of Hope ERP</h3>
+          <p data-i="starsShort">An ERP-oriented initiative for organized information and operational workflows.</p>
+          <div class="project-tech">ERP · DATABASE · WEB</div>
+        </div>
+      </button>
 
-<div class="project" data-project="airaware">
-<div class="project-no">03</div>
-<div><h3>AirAware</h3><div class="project-tags">AI · MACHINE LEARNING</div></div>
-<p data-en="An AI/ML environmental awareness initiative exploring data-driven insights and accessible information." data-ar="مبادرة للتوعية البيئية تستكشف استخدام الذكاء الاصطناعي والتعلم الآلي وتقديم المعلومات بصورة ميسرة.">An AI/ML environmental awareness initiative exploring data-driven insights and accessible information.</p>
-<div class="arrow">↗</div>
-</div>
+      <button class="project-card sudad" data-project="sudad">
+        <div class="project-top">
+          <span class="project-label">05 / BUSINESS SOFTWARE</span>
+          <span class="project-open">↗</span>
+        </div>
+        <div class="project-visual">
+          <div class="mini-chart"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="project-bottom">
+          <h3>Sudad Cashier</h3>
+          <p data-i="sudadShort">A cashier and sales-management solution concept for business users.</p>
+          <div class="project-tech">POS · SALES · BUSINESS</div>
+        </div>
+      </button>
 
-<div class="project" data-project="stars">
-<div class="project-no">04</div>
-<div><h3>Stars of Hope ERP</h3><div class="project-tags">ERP · DATABASE · WEB</div></div>
-<p data-en="A tailored management system initiative supporting organized information and operational workflows." data-ar="مبادرة نظام إداري مخصص لدعم تنظيم المعلومات وسير العمليات التشغيلية.">A tailored management system initiative supporting organized information and operational workflows.</p>
-<div class="arrow">↗</div>
-</div>
-
-<div class="project" data-project="sudad">
-<div class="project-no">05</div>
-<div><h3>Sudad Cashier</h3><div class="project-tags">POS · BUSINESS SOFTWARE</div></div>
-<p data-en="A cashier and sales-management solution concept focused on efficient transactions and business needs." data-ar="حل لإدارة نقاط البيع والمبيعات، يركز على كفاءة المعاملات واحتياجات الأعمال.">A cashier and sales-management solution concept focused on efficient transactions and business needs.</p>
-<div class="arrow">↗</div>
-</div>
-
-</div>
-</div>
+    </div>
+  </div>
 </section>
 
-<!-- SERVICES -->
+<!-- SKILLS -->
 
-<section id="services">
-<div class="wrap">
+<section id="skills">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="section-index">03 / <span data-i="skillsIndex">THE SKILLS PLAYGROUND</span></div>
+        <h2 class="section-title" data-i="skillsTitle">A little bit of<br><span class="gradient-text">organized chaos.</span></h2>
+      </div>
+      <p class="section-description" data-i="skillsLead">
+        My toolkit is always evolving. Drag the floating skills around and explore the technologies I work with.
+      </p>
+    </div>
 
-<div class="section-head reveal">
-<div>
-<div class="kicker" data-en="05 / WHAT WE DO" data-ar="05 / ماذا نقدم">05 / WHAT WE DO</div>
-<h2 class="section-title" data-en="From first thought<br>to final product." data-ar="من الفكرة الأولى<br>إلى المنتج النهائي.">From first thought<br>to final product.</h2>
-</div>
-
-<p class="section-desc"
-data-en="Flexible technical support for businesses, teams and people with a problem worth solving."
-data-ar="دعم تقني مرن للشركات والفرق والأفراد الذين لديهم مشكلة تستحق الحل.">
-Flexible technical support for businesses, teams and people with a problem worth solving.
-</p>
-</div>
-
-<div class="services-grid reveal">
-
-<article class="service">
-<div class="ico">⌘</div>
-<h3 data-en="Web Development" data-ar="تطوير الويب">Web Development</h3>
-<p data-en="Responsive websites, dashboards, portals and custom web applications." data-ar="مواقع متجاوبة ولوحات تحكم وبوابات وتطبيقات ويب مخصصة.">Responsive websites, dashboards, portals and custom web applications.</p>
-</article>
-
-<article class="service">
-<div class="ico">▣</div>
-<h3 data-en="Business Systems" data-ar="أنظمة الأعمال">Business Systems</h3>
-<p data-en="POS, ERP, inventory and workflow tools designed around real operations." data-ar="أنظمة نقاط البيع وتخطيط الموارد والمخزون وسير العمل وفق احتياجات التشغيل الفعلية.">POS, ERP, inventory and workflow tools designed around real operations.</p>
-</article>
-
-<article class="service">
-<div class="ico">⌁</div>
-<h3 data-en="Mobile & Desktop Apps" data-ar="تطبيقات الهاتف وسطح المكتب">Mobile & Desktop Apps</h3>
-<p data-en="Practical applications that make everyday tasks easier and more reliable." data-ar="تطبيقات عملية تجعل المهام اليومية أسهل وأكثر موثوقية.">Practical applications that make everyday tasks easier and more reliable.</p>
-</article>
-
-<article class="service">
-<div class="ico">✳</div>
-<h3 data-en="Automation & AI" data-ar="الأتمتة والذكاء الاصطناعي">Automation & AI</h3>
-<p data-en="Scripts, integrations and intelligent workflows that reduce repetitive work." data-ar="برمجيات نصية وتكاملات وسير عمل ذكي يقلل الأعمال المتكررة.">Scripts, integrations and intelligent workflows that reduce repetitive work.</p>
-</article>
-
-<article class="service">
-<div class="ico">⌘</div>
-<h3 data-en="IT & Networking" data-ar="تقنية المعلومات والشبكات">IT & Networking</h3>
-<p data-en="Network setup, troubleshooting, technical support and infrastructure care." data-ar="إعداد الشبكات واستكشاف الأعطال والدعم الفني والعناية بالبنية التحتية.">Network setup, troubleshooting, technical support and infrastructure care.</p>
-</article>
-
-<article class="service">
-<div class="ico">◉</div>
-<h3 data-en="SEO & Digital Content" data-ar="تحسين محركات البحث والمحتوى">SEO & Digital Content</h3>
-<p data-en="Search visibility, digital content and creative technology for stronger communication." data-ar="تحسين الظهور في محركات البحث وصناعة المحتوى والتقنيات الإبداعية لتعزيز التواصل.">Search visibility, digital content and creative technology for stronger communication.</p>
-</article>
-
-</div>
-</div>
+    <div class="skills-area reveal" id="skillsArea">
+      <div class="skills-hint" data-i="skillsHint">DRAG / MOVE / EXPLORE</div>
+      <div class="skill-node">Python</div>
+      <div class="skill-node">Laravel</div>
+      <div class="skill-node">JavaScript</div>
+      <div class="skill-node">Flutter</div>
+      <div class="skill-node">Godot</div>
+      <div class="skill-node">HTML / CSS</div>
+      <div class="skill-node">MySQL</div>
+      <div class="skill-node">PostgreSQL</div>
+      <div class="skill-node">PySide6</div>
+      <div class="skill-node">AI / ML</div>
+      <div class="skill-node">Networking</div>
+      <div class="skill-node">SEO</div>
+    </div>
+  </div>
 </section>
 
-<!-- EXPERIENCE & EDUCATION -->
+<!-- JOURNEY -->
 
-<section class="timeline" id="journey">
-<div class="wrap">
+<section class="journey" id="journey">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="section-index">04 / <span data-i="journeyIndex">THE JOURNEY SO FAR</span></div>
+        <h2 class="section-title" data-i="journeyTitle">Built through<br><span class="gradient-text">experience.</span></h2>
+      </div>
+      <p class="section-description" data-i="journeyLead">
+        Every chapter added a new perspective — from computer systems and networks to building software and exploring new technology.
+      </p>
+    </div>
 
-<div class="section-head reveal">
-<div>
-<div class="kicker" data-en="06 / THE JOURNEY" data-ar="06 / المسيرة">06 / THE JOURNEY</div>
-<h2 class="section-title" data-en="Experience that<br>keeps evolving." data-ar="خبرة تتطور<br>باستمرار.">Experience that<br>keeps evolving.</h2>
-</div>
+    <div class="journey-track" id="journeyTrack">
+      <div class="journey-line"></div>
+      <div class="journey-progress" id="journeyProgress"></div>
 
-<p class="section-desc"
-data-en="A path shaped by hands-on technical work, continuous learning and building solutions for real needs."
-data-ar="مسيرة صاغها العمل التقني العملي والتعلم المستمر وبناء حلول لاحتياجات واقعية.">
-A path shaped by hands-on technical work, continuous learning and building solutions for real needs.
-</p>
-</div>
+      <article class="journey-item">
+        <span class="journey-dot"></span>
+        <div class="journey-date">2010 — 2014</div>
+        <h3 data-i="journey1Title">The Foundation</h3>
+        <p data-i="journey1Text">BSc in Computer Information Systems at Al-Quds Open University. The beginning of a journey into software, systems and technology.</p>
+      </article>
 
-<div class="timeline-grid reveal">
+      <article class="journey-item">
+        <span class="journey-dot"></span>
+        <div class="journey-date">2015 — 2020</div>
+        <h3 data-i="journey2Title">Networks & Infrastructure</h3>
+        <p data-i="journey2Text">Technical Support and Network Technician at Mada Internet Company. Working with routers, switches, servers, fiber optics, connectivity and troubleshooting.</p>
+      </article>
 
-<div>
-<h3 data-en="Experience" data-ar="الخبرة العملية">Experience</h3>
+      <article class="journey-item">
+        <span class="journey-dot"></span>
+        <div class="journey-date">2020 — PRESENT</div>
+        <h3 data-i="journey3Title">Building Digital Products</h3>
+        <p data-i="journey3Text">Independent software development across web platforms, desktop tools, business systems, mobile experiences and digital initiatives.</p>
+      </article>
 
-<div class="time-item">
-<small>2020 — PRESENT</small>
-<strong data-en="Full-Stack Developer · Independent Projects" data-ar="مطور برمجيات متكامل · مشاريع مستقلة">Full-Stack Developer · Independent Projects</strong>
-<p data-en="Developing web, desktop and mobile solutions, business systems and digital products." data-ar="تطوير حلول الويب وسطح المكتب والهاتف وأنظمة الأعمال والمنتجات الرقمية.">Developing web, desktop and mobile solutions, business systems and digital products.</p>
-</div>
+      <article class="journey-item">
+        <span class="journey-dot"></span>
+        <div class="journey-date">CONTINUOUS LEARNING</div>
+        <h3 data-i="journey4Title">Expanding the Horizon</h3>
+        <p data-i="journey4Text">Exploring AI, machine learning, automation and creative technology, alongside ongoing postgraduate studies.</p>
+      </article>
+    </div>
 
-<div class="time-item">
-<small>2015 — 2020</small>
-<strong data-en="Technical Support / Network Technician · Mada Internet" data-ar="دعم فني / فني شبكات · شركة مدى للإنترنت">Technical Support / Network Technician · Mada Internet</strong>
-<p data-en="Router and network setup, ISP troubleshooting, switches, access points, servers, fiber optics and monitoring." data-ar="إعداد أجهزة التوجيه والشبكات، ومعالجة أعطال مزود الإنترنت، والمبدلات ونقاط الوصول والخوادم والألياف الضوئية والمراقبة.">Router and network setup, ISP troubleshooting, switches, access points, servers, fiber optics and monitoring.</p>
-</div>
+    <div class="about-grid reveal" style="margin-top:30px">
+      <article class="panel info-card">
+        <small>EDUCATION / 01</small>
+        <h3 data-i="edu1Title">Diploma in Educational Qualification</h3>
+        <p data-i="edu1Text">Al-Quds Open University · 2020–2022</p>
+      </article>
+      <article class="panel info-card">
+        <small>EDUCATION / 02</small>
+        <h3 data-i="edu2Title">Professional SEO Course</h3>
+        <p data-i="edu2Text">BTI · Islamic University · 2021–2022</p>
+      </article>
+    </div>
+  </div>
+</section>
 
-<div class="time-item">
-<small>COMMUNITY & OPERATIONS</small>
-<strong data-en="Digital Operations & Data Support" data-ar="العمليات الرقمية ودعم البيانات">Digital Operations & Data Support</strong>
-<p data-en="Registration support for displaced people, daily operational reporting and statistics support in humanitarian settings." data-ar="دعم تسجيل النازحين وإعداد التقارير التشغيلية اليومية والمساندة الإحصائية في السياقات الإنسانية.">Registration support for displaced people, daily operational reporting and statistics support in humanitarian settings.</p>
-</div>
+<!-- AI PERSONA -->
 
-</div>
+<section class="ai-section" id="assistant">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="section-index">05 / <span data-i="aiIndex">YOUR DIGITAL CONVERSATION</span></div>
+        <h2 class="section-title" data-i="aiTitle">Meet my <span class="gradient-text">digital twin.</span></h2>
+      </div>
+      <p class="section-description" data-i="aiLead">
+        Curious about my work? Ask my portfolio assistant about projects, technologies, experience or collaboration.
+      </p>
+    </div>
 
-<div>
-<h3 data-en="Education" data-ar="التعليم">Education</h3>
+    <div class="ai-layout reveal">
+      <div class="ai-intro">
+        <div class="ai-avatar">✳</div>
+        <div class="eyebrow"><span class="live-dot"></span><span data-i="aiOnline">PORTFOLIO ASSISTANT ONLINE</span></div>
+        <h3>Tamer AI</h3>
+        <p data-i="aiDescription">
+          A small digital guide to Tamer's work. Ask a question or choose one of the suggested topics.
+        </p>
+        <div class="ai-disclaimer" data-i="aiDisclaimer">
+          This is a local demo assistant using predefined portfolio information. It is not connected to a live AI service.
+        </div>
+      </div>
 
-<div class="time-item">
-<small>2010 — 2014</small>
-<strong data-en="BSc · Computer Information Systems" data-ar="بكالوريوس · نظم المعلومات الحاسوبية">BSc · Computer Information Systems</strong>
-<p data-en="Al-Quds Open University" data-ar="جامعة القدس المفتوحة">Al-Quds Open University</p>
-</div>
+      <div class="panel chat-panel">
+        <div class="chat-head">
+          <div>
+            <strong>Tamer AI / Portfolio Guide</strong>
+            <small>● <span data-i="aiReady">READY TO HELP</span></small>
+          </div>
+          <span class="mono muted" style="font-size:9px">V1.0</span>
+        </div>
 
-<div class="time-item">
-<small>2020 — 2022</small>
-<strong data-en="Diploma · Educational Qualification" data-ar="دبلوم · التأهيل التربوي">Diploma · Educational Qualification</strong>
-<p data-en="Al-Quds Open University" data-ar="جامعة القدس المفتوحة">Al-Quds Open University</p>
-</div>
+        <div class="chat-messages" id="chatMessages" aria-live="polite">
+          <div class="message bot" data-i="chatWelcome">
+            Hello! I'm Tamer's portfolio assistant. Ask me about his projects, skills or experience.
+          </div>
+        </div>
 
-<div class="time-item">
-<small>2021 — 2022</small>
-<strong data-en="Professional Course · SEO" data-ar="دورة مهنية · تحسين محركات البحث">Professional Course · SEO</strong>
-<p data-en="BTI · Islamic University" data-ar="معهد BTI · الجامعة الإسلامية">BTI · Islamic University</p>
-</div>
+        <div class="quick-questions">
+          <button class="quick-q" data-question="projects" data-i="quickProjects">Projects</button>
+          <button class="quick-q" data-question="skills" data-i="quickSkills">Skills</button>
+          <button class="quick-q" data-question="experience" data-i="quickExperience">Experience</button>
+          <button class="quick-q" data-question="contact" data-i="quickContact">Contact</button>
+        </div>
 
-<div class="time-item">
-<small>IN PROGRESS</small>
-<strong data-en="Master's Studies" data-ar="دراسة الماجستير">Master's Studies</strong>
-<p data-en="Ongoing postgraduate studies." data-ar="دراسات عليا مستمرة.">Ongoing postgraduate studies.</p>
-</div>
-
-</div>
-</div>
-</div>
+        <form class="chat-form" id="chatForm">
+          <input id="chatInput" type="text" autocomplete="off" data-placeholder="chatPlaceholder" placeholder="Ask me something...">
+          <button type="submit" aria-label="Send message">➤</button>
+        </form>
+      </div>
+    </div>
+  </div>
 </section>
 
 <!-- CONTACT -->
 
-<section class="contact" id="contact">
-<div class="wrap">
-
-<div class="contact-box reveal">
-
-<div>
-<div class="kicker" style="color:#ffe0e4" data-en="HAVE A GOOD IDEA?" data-ar="لديك فكرة جيدة؟">HAVE A GOOD IDEA?</div>
-<h2 data-en="Let's build<br>something useful." data-ar="لنبنِ شيئاً<br>له قيمة.">Let's build<br>something useful.</h2>
-<p data-en="Tell me what you're working on. Let's make the next step happen." data-ar="أخبرني عما تعمل عليه، ولنبدأ معاً بالخطوة التالية.">Tell me what you're working on. Let's make the next step happen.</p>
-</div>
-
-<a class="btn" href="mailto:prisoft@live.com" data-en="START A CONVERSATION ↗" data-ar="ابدأ المحادثة ↗">START A CONVERSATION ↗</a>
-
-</div>
-</div>
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-box reveal">
+      <div class="section-index">06 / <span data-i="contactIndex">THE NEXT CHAPTER</span></div>
+      <h2 data-i="contactTitle">Have an idea?<br><span class="gradient-text">Let's build it.</span></h2>
+      <p data-i="contactText">
+        Have a project, a challenge or an interesting collaboration in mind? I'd love to hear about it.
+      </p>
+      <div class="contact-actions">
+        <a class="btn btn-primary" href="mailto:prisoft@live.com"><span data-i="emailMe">Email Tamer</span> ↗</a>
+        <a class="btn btn-ghost" href="https://linkedin.com/in/tamerjuma/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="btn btn-ghost" href="https://github.com/tamerjuma" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+      <div class="contact-email">prisoft@live.com</div>
+    </div>
+  </div>
 </section>
 
 </main>
 
-<!-- FOOTER -->
-
 <footer>
-<div class="wrap footer-row">
-
-<a class="brand" href="#home">
-<span class="brandmark">P</span>
-<span>PRISOFT<small>AGENCY · IT SOLUTIONS</small></span>
-</a>
-
-<div class="footer-note">
-© <span id="year"></span> PRISOFT AGENCY ·
-<span data-en="MADE WITH PURPOSE IN GAZA, PALESTINE." data-ar="صُنع بهدف في غزة، فلسطين.">MADE WITH PURPOSE IN GAZA, PALESTINE.</span>
-</div>
-
-<div class="socials">
-<a href="https://github.com/tamerjuma" target="_blank" rel="noopener">GITHUB ↗</a>
-<a href="https://linkedin.com/in/tamerjuma/" target="_blank" rel="noopener">LINKEDIN ↗</a>
-<a href="mailto:prisoft@live.com">EMAIL ↗</a>
-</div>
-
-</div>
+  <div class="wrap footer-row">
+    <a class="brand" href="#home">
+      <span class="brand-icon">P.</span>
+      <span><span class="brand-name">PRISOFT</span><span class="brand-sub">DIGITAL WORKSPACE</span></span>
+    </a>
+    <div class="footer-copy">© <span id="year"></span> PRISOFT · <span data-i="footerMade">MADE WITH PURPOSE IN GAZA.</span></div>
+    <div class="footer-links">
+      <a href="https://github.com/tamerjuma" target="_blank" rel="noopener">GITHUB ↗</a>
+      <a href="https://linkedin.com/in/tamerjuma/" target="_blank" rel="noopener">LINKEDIN ↗</a>
+      <a href="mailto:prisoft@live.com">EMAIL ↗</a>
+    </div>
+  </div>
 </footer>
 
-<!-- PROJECT DETAILS MODAL -->
+<!-- PROJECT MODAL -->
 
 <div class="modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-<div class="modal-card">
-<button class="modal-close" id="modalClose" aria-label="Close">×</button>
-<div class="kicker" data-en="PROJECT DETAILS" data-ar="تفاصيل المشروع">PROJECT DETAILS</div>
-<h2 id="modalTitle"></h2>
-<div class="modal-tech" id="modalTech"></div>
-<p id="modalText"></p>
+  <div class="modal-box">
+    <button class="modal-close" id="modalClose" aria-label="Close">×</button>
+    <div class="section-index" data-i="modalLabel">PROJECT / DETAILS</div>
+    <h2 id="modalTitle">Project</h2>
+    <div class="modal-tech" id="modalTech"></div>
+    <p id="modalDescription"></p>
+    <div class="modal-foot">
+      <span id="modalRole"></span>
+      <span>PRISOFT / PORTFOLIO</span>
+    </div>
+  </div>
 </div>
+
+<!-- COMMAND PALETTE -->
+
+<div class="command-overlay" id="commandOverlay">
+  <div class="command-box">
+    <div class="command-search">
+      <span class="accent">⌕</span>
+      <input id="commandInput" type="text" data-placeholder="commandPlaceholder" placeholder="Search or jump to...">
+      <span class="mono muted" style="font-size:9px">ESC</span>
+    </div>
+    <div class="command-results" id="commandResults"></div>
+    <div class="command-foot" data-i="commandFoot">↑ ↓ TO NAVIGATE · ENTER TO SELECT</div>
+  </div>
 </div>
 
 <script>
-const $ = s => document.querySelector(s);
-const $$ = s => [...document.querySelectorAll(s)];
+/* =====================================================
+   PRISOFT DIGITAL WORKSPACE
+   Single-file portfolio application
+===================================================== */
 
-let language = localStorage.getItem('prisoft-language') || 'en';
+const $ = (selector, root=document) => root.querySelector(selector);
+const $$ = (selector, root=document) => [...root.querySelectorAll(selector)];
 
-function setLanguage(lang) {
-  language = lang;
-  const ar = lang === 'ar';
-
-  document.documentElement.lang = lang;
-  document.documentElement.dir = ar ? 'rtl' : 'ltr';
-  document.body.classList.toggle('ar',ar);
-
-  $$('[data-en]').forEach(el => {
-    el.innerHTML = el.dataset[lang] || el.dataset.en;
-  });
-
-  $('#langBtn').textContent = ar ? 'EN' : 'عربي';
-
-  localStorage.setItem('prisoft-language',lang);
-  renderChapter(activeChapter);
-}
-
-$('#langBtn').addEventListener('click',() => {
-  setLanguage(language === 'en' ? 'ar' : 'en');
-});
-
-$('#menuBtn').addEventListener('click',() => {
-  $('#navlinks').classList.toggle('show');
-});
-
-$$('.navlinks a').forEach(a => {
-  a.addEventListener('click',() => {
-    $('#navlinks').classList.remove('show');
-  });
-});
-
-/* INTERACTIVE EXPERTISE */
-
-const chapters = [
-{
-en:[
-'Software that works for people.',
-'Building responsive websites, practical business systems, desktop tools and mobile experiences. The focus is clean architecture, useful features and a smooth experience from the first click.'
-],
-ar:[
-'برمجيات تخدم الناس.',
-'بناء مواقع متجاوبة وأنظمة أعمال عملية وأدوات مكتبية وتجارب للهاتف، مع التركيز على بنية واضحة وميزات مفيدة وتجربة سلسة.'
-]
+const translations = {
+en: {
+  navAbout:"ABOUT",navProjects:"PROJECTS",navSkills:"SKILLS",
+  navJourney:"JOURNEY",navAssistant:"AI PERSONA",navContact:"CONTACT",
+  heroStatus:"AVAILABLE FOR COLLABORATION",
+  heroHi:"Hello, I'm",heroTitle:"I build digital worlds.",
+  heroDescription:"Software engineer, full-stack developer and digital creator. I turn ideas into useful products through code, creativity and technology.",
+  exploreProjects:"Explore my projects",startConversation:"Let's collaborate",
+  metaLocation:"LOCATION",metaRole:"ROLE",metaRoleValue:"Software Engineer",metaWorkspace:"WORKSPACE",
+  aboutIndex:"THE PERSON BEHIND THE CODE",
+  aboutTitle:'Curiosity is my<br><span class="gradient-text">starting point.</span>',
+  aboutLead:"A practical approach to technology, built around understanding problems and creating solutions that matter.",
+  aboutQuote:'"I believe technology should solve <span>real problems</span>, not just look impressive."',
+  aboutText:"I'm Tamer, a software developer and IT professional based in Gaza, Palestine. My work spans full-stack development, desktop applications, business systems, networking and emerging AI-powered tools. I enjoy turning early ideas into practical, thoughtful digital experiences.",
+  statExperience:"Years in IT",statProjects:"Digital projects",statCuriosity:"Ideas to explore",
+  mindsetTitle:"Think. Build. Improve.",mindsetText:"Understand the need, choose the right tools, build with care and keep learning.",
+  missionTitle:"Technology with purpose.",missionText:"Creating useful software and digital experiences for people, teams and organizations.",
+  projectsIndex:"SELECTED PROJECTS",
+  projectsTitle:'Things I\'ve been<br><span class="gradient-text">bringing to life.</span>',
+  projectsLead:"A collection of software, digital products and experiments. Select a project to open its details.",
+  rahalShort:"An educational adventure game combining discovery, culture and interactive learning.",
+  hubShort:"A desktop workspace and POS solution for everyday business operations.",
+  airShort:"An environmental awareness initiative exploring AI and data-driven insights.",
+  starsShort:"An ERP-oriented initiative for organized information and operational workflows.",
+  sudadShort:"A cashier and sales-management solution concept for business users.",
+  skillsIndex:"THE SKILLS PLAYGROUND",
+  skillsTitle:'A little bit of<br><span class="gradient-text">organized chaos.</span>',
+  skillsLead:"My toolkit is always evolving. Drag the floating skills around and explore the technologies I work with.",
+  skillsHint:"DRAG / MOVE / EXPLORE",
+  journeyIndex:"THE JOURNEY SO FAR",
+  journeyTitle:'Built through<br><span class="gradient-text">experience.</span>',
+  journeyLead:"Every chapter added a new perspective — from computer systems and networks to building software and exploring new technology.",
+  journey1Title:"The Foundation",
+  journey1Text:"BSc in Computer Information Systems at Al-Quds Open University. The beginning of a journey into software, systems and technology.",
+  journey2Title:"Networks & Infrastructure",
+  journey2Text:"Technical Support and Network Technician at Mada Internet Company. Working with routers, switches, servers, fiber optics, connectivity and troubleshooting.",
+  journey3Title:"Building Digital Products",
+  journey3Text:"Independent software development across web platforms, desktop tools, business systems, mobile experiences and digital initiatives.",
+  journey4Title:"Expanding the Horizon",
+  journey4Text:"Exploring AI, machine learning, automation and creative technology, alongside ongoing postgraduate studies.",
+  edu1Title:"Diploma in Educational Qualification",edu1Text:"Al-Quds Open University · 2020–2022",
+  edu2Title:"Professional SEO Course",edu2Text:"BTI · Islamic University · 2021–2022",
+  aiIndex:"YOUR DIGITAL CONVERSATION",
+  aiTitle:'Meet my <span class="gradient-text">digital twin.</span>',
+  aiLead:"Curious about my work? Ask my portfolio assistant about projects, technologies, experience or collaboration.",
+  aiOnline:"PORTFOLIO ASSISTANT ONLINE",aiDescription:"A small digital guide to Tamer's work. Ask a question or choose one of the suggested topics.",
+  aiDisclaimer:"This is a local demo assistant using predefined portfolio information. It is not connected to a live AI service.",
+  aiReady:"READY TO HELP",
+  chatWelcome:"Hello! I'm Tamer's portfolio assistant. Ask me about his projects, skills or experience.",
+  quickProjects:"Projects",quickSkills:"Skills",quickExperience:"Experience",quickContact:"Contact",
+  chatPlaceholder:"Ask me something...",
+  contactIndex:"THE NEXT CHAPTER",
+  contactTitle:'Have an idea?<br><span class="gradient-text">Let\'s build it.</span>',
+  contactText:"Have a project, a challenge or an interesting collaboration in mind? I'd love to hear about it.",
+  emailMe:"Email Tamer",footerMade:"MADE WITH PURPOSE IN GAZA.",
+  modalLabel:"PROJECT / DETAILS",
+  commandPlaceholder:"Search or jump to...",
+  commandFoot:"↑ ↓ TO NAVIGATE · ENTER TO SELECT"
 },
-{
-en:[
-'Technology behind better operations.',
-'Supporting digital workflows, reporting, data organization and business tools that help teams spend less time on repetitive tasks.'
-],
-ar:[
-'تقنية تدعم عمليات أفضل.',
-'دعم سير العمل الرقمي والتقارير وتنظيم البيانات وأدوات الأعمال التي تساعد الفرق على تقليل الوقت المستهلك في المهام المتكررة.'
-]
-},
-{
-en:[
-'Reliable foundations matter.',
-'Hands-on experience with network setup, routers, switches, access points, servers, connectivity troubleshooting and day-to-day technical support.'
-],
-ar:[
-'الأساس التقني الموثوق مهم.',
-'خبرة عملية في إعداد الشبكات وأجهزة التوجيه والمبدلات ونقاط الوصول والخوادم ومعالجة مشكلات الاتصال والدعم الفني اليومي.'
-]
-},
-{
-en:[
-'Exploring what comes next.',
-'Experimenting with AI and machine learning, automation, interactive experiences and creative digital content — with curiosity and a practical mindset.'
-],
-ar:[
-'استكشاف ما هو قادم.',
-'استكشاف الذكاء الاصطناعي والتعلم الآلي والأتمتة والتجارب التفاعلية والمحتوى الرقمي الإبداعي بعقلية عملية وفضول مستمر.'
-]
-}
-];
-
-let activeChapter = 0;
-
-function renderChapter(i) {
-  activeChapter = i;
-
-  const c = chapters[i][language];
-
-  $('#chapterNo').textContent =
-    `0${i+1} — ${language === 'ar' ? 'مجال خبرة' : 'CAPABILITY'}`;
-
-  $('#chapterTitle').textContent = c[0];
-  $('#chapterText').textContent = c[1];
-
-  $$('.chapter-tab').forEach((b,n) => {
-    b.classList.toggle('active',n === i);
-  });
-}
-
-$$('.chapter-tab').forEach(b => {
-  b.addEventListener('click',() => {
-    renderChapter(+b.dataset.chapter);
-  });
-});
-
-/* PROJECT DETAILS */
-
-const projects = {
-rahal:{
-title:'Rahal',
-tech:'GODOT · EDUCATIONAL GAME',
-en:'An educational adventure game project that brings discovery, cultural exploration and interactive learning together. Built with a focus on engaging gameplay and experiences designed for mobile screens.',
-ar:'مشروع لعبة مغامرات تعليمية يجمع بين الاستكشاف والتعرف إلى الثقافة والتعلم التفاعلي. يجري تطويرها مع التركيز على أسلوب لعب مشوق وتجربة مناسبة لشاشات الهواتف.'
-},
-
-hub:{
-title:'PRISOFT Hub',
-tech:'PYTHON · PYSIDE6 · SQLITE',
-en:'A desktop workspace and point-of-sale application concept designed to bring customer management, service sessions, sales and daily operations into one straightforward workflow.',
-ar:'تطبيق مكتبي لمساحة عمل ونقطة بيع، يهدف إلى جمع إدارة العملاء وجلسات الخدمات والمبيعات والعمليات اليومية ضمن سير عمل واضح وسهل.'
-},
-
-airaware:{
-title:'AirAware',
-tech:'AI · MACHINE LEARNING',
-en:'An AI/ML environmental awareness initiative exploring how data and accessible digital tools can help communicate environmental information and insights.',
-ar:'مبادرة للتوعية البيئية تستكشف كيف يمكن للبيانات والأدوات الرقمية الميسرة أن تساعد في إيصال المعلومات والرؤى المتعلقة بالبيئة.'
-},
-
-stars:{
-title:'Stars of Hope ERP',
-tech:'ERP · DATABASE · WEB',
-en:'A tailored ERP-oriented project focused on organizing information and supporting administrative workflows for an organization. The implementation evolves around its operational needs.',
-ar:'مشروع إداري مخصص مستوحى من أنظمة تخطيط موارد المؤسسات، يركز على تنظيم المعلومات ودعم سير العمل الإداري وفق احتياجات المؤسسة.'
-},
-
-sudad:{
-title:'Sudad Cashier',
-tech:'POS · BUSINESS SOFTWARE',
-en:'A cashier and sales-management solution focused on making everyday transactions more organized, accessible and efficient for business users.',
-ar:'حل لإدارة نقاط البيع والمبيعات يركز على جعل المعاملات اليومية أكثر تنظيماً وسهولة وكفاءة لمستخدمي الأعمال.'
+ar: {
+  navAbout:"نبذة عني",navProjects:"المشاريع",navSkills:"المهارات",
+  navJourney:"المسيرة",navAssistant:"المساعد الرقمي",navContact:"تواصل",
+  heroStatus:"متاح للتعاون وتنفيذ المشاريع",
+  heroHi:"مرحباً، أنا",heroTitle:"أبني عوالم رقمية.",
+  heroDescription:"مهندس برمجيات ومطور متكامل وصانع تجارب رقمية. أحوّل الأفكار إلى منتجات مفيدة من خلال البرمجة والإبداع والتقنية.",
+  exploreProjects:"استكشف مشاريعي",startConversation:"لنتعاون معاً",
+  metaLocation:"الموقع",metaRole:"التخصص",metaRoleValue:"مهندس برمجيات",metaWorkspace:"مساحة العمل",
+  aboutIndex:"الشخص خلف الشيفرة البرمجية",
+  aboutTitle:'الفضول هو <br><span class="gradient-text">نقطة البداية.</span>',
+  aboutLead:"نهج عملي في التقنية، يبدأ بفهم المشكلات وينتهي ببناء حلول لها قيمة حقيقية.",
+  aboutQuote:'«أؤمن أن التقنية يجب أن تحل <span>مشكلات حقيقية</span>، لا أن تبدو مبهرة فحسب.»',
+  aboutText:"أنا تامر، مطور برمجيات ومتخصص في تقنية المعلومات من غزة، فلسطين. تتنوع خبرتي بين تطوير البرمجيات المتكاملة وتطبيقات سطح المكتب وأنظمة الأعمال والشبكات والأدوات الحديثة المدعومة بالذكاء الاصطناعي. أستمتع بتحويل الأفكار الأولية إلى تجارب رقمية عملية ومدروسة.",
+  statExperience:"سنوات في التقنية",statProjects:"مشاريع رقمية",statCuriosity:"أفكار للاستكشاف",
+  mindsetTitle:"فكّر. ابنِ. طوّر.",mindsetText:"افهم الاحتياج، واختر الأدوات المناسبة، وابنِ بعناية، واستمر في التعلم.",
+  missionTitle:"تقنية لها هدف.",missionText:"إنشاء برمجيات وتجارب رقمية مفيدة للأفراد والفرق والمؤسسات.",
+  projectsIndex:"مشاريع مختارة",
+  projectsTitle:'أفكار أعمل على<br><span class="gradient-text">تحويلها إلى واقع.</span>',
+  projectsLead:"مجموعة من البرمجيات والمنتجات الرقمية والتجارب التقنية. اختر أي مشروع لاستكشاف تفاصيله.",
+  rahalShort:"لعبة مغامرات تعليمية تجمع بين الاستكشاف والثقافة والتعلم التفاعلي.",
+  hubShort:"تطبيق مكتبي لمساحة عمل ونقطة بيع يدعم العمليات اليومية.",
+  airShort:"مبادرة للتوعية البيئية تستكشف الذكاء الاصطناعي والرؤى المعتمدة على البيانات.",
+  starsShort:"مبادرة لنظام إداري يركز على تنظيم المعلومات وسير العمليات.",
+  sudadShort:"تصور لحل لإدارة نقاط البيع والمبيعات موجه لأصحاب الأعمال.",
+  skillsIndex:"مساحة المهارات التفاعلية",
+  skillsTitle:'قليل من<br><span class="gradient-text">الفوضى المنظمة.</span>',
+  skillsLead:"مجموعة أدواتي تتطور باستمرار. اسحب المهارات العائمة واستكشف التقنيات التي أعمل بها.",
+  skillsHint:"اسحب / حرّك / استكشف",
+  journeyIndex:"رحلتي حتى الآن",
+  journeyTitle:'خبرة تُبنى<br><span class="gradient-text">بالتجربة والعمل.</span>',
+  journeyLead:"كل مرحلة أضافت منظوراً جديداً؛ من أنظمة الحاسوب والشبكات إلى تطوير البرمجيات واستكشاف التقنيات الحديثة.",
+  journey1Title:"مرحلة التأسيس",
+  journey1Text:"بكالوريوس نظم المعلومات الحاسوبية من جامعة القدس المفتوحة. بداية رحلة التعمق في البرمجيات والأنظمة والتقنية.",
+  journey2Title:"الشبكات والبنية التحتية",
+  journey2Text:"الدعم الفني وفني شبكات في شركة مدى للإنترنت. العمل مع أجهزة التوجيه والمبدلات والخوادم والألياف الضوئية والاتصال ومعالجة الأعطال.",
+  journey3Title:"بناء المنتجات الرقمية",
+  journey3Text:"تطوير برمجيات ومشاريع مستقلة تشمل منصات الويب وأدوات سطح المكتب وأنظمة الأعمال وتجارب الهاتف والمبادرات الرقمية.",
+  journey4Title:"آفاق تقنية جديدة",
+  journey4Text:"استكشاف الذكاء الاصطناعي والتعلم الآلي والأتمتة والتقنيات الإبداعية، بالتوازي مع مواصلة الدراسات العليا.",
+  edu1Title:"دبلوم التأهيل التربوي",edu1Text:"جامعة القدس المفتوحة · 2020–2022",
+  edu2Title:"دورة مهنية في SEO",edu2Text:"معهد BTI · الجامعة الإسلامية · 2021–2022",
+  aiIndex:"مساحة الحوار الرقمي",
+  aiTitle:'تعرّف إلى <span class="gradient-text">توأمي الرقمي.</span>',
+  aiLead:"هل ترغب في معرفة المزيد عن عملي؟ اسأل مساعد الموقع عن المشاريع والتقنيات والخبرة أو فرص التعاون.",
+  aiOnline:"المساعد الرقمي متصل",aiDescription:"دليلك الرقمي الصغير للتعرف على أعمال تامر. اطرح سؤالاً أو اختر أحد المواضيع المقترحة.",
+  aiDisclaimer:"هذه نسخة تجريبية محلية تستخدم معلومات محددة مسبقاً عن الموقع، وليست متصلة بخدمة ذكاء اصطناعي مباشرة.",
+  aiReady:"جاهز للمساعدة",
+  chatWelcome:"مرحباً! أنا مساعد موقع تامر. يمكنك سؤالي عن مشاريعه أو مهاراته أو خبراته.",
+  quickProjects:"المشاريع",quickSkills:"المهارات",quickExperience:"الخبرة",quickContact:"التواصل",
+  chatPlaceholder:"اكتب سؤالك هنا...",
+  contactIndex:"الفصل القادم",
+  contactTitle:'لديك فكرة؟<br><span class="gradient-text">لنبنها معاً.</span>',
+  contactText:"هل لديك مشروع أو تحدٍ تقني أو فكرة لتعاون مميز؟ يسعدني أن أسمع منك.",
+  emailMe:"راسل تامر",footerMade:"صُنع بهدف في غزة.",
+  modalLabel:"المشروع / التفاصيل",
+  commandPlaceholder:"ابحث أو انتقل إلى قسم...",
+  commandFoot:"↑ ↓ للتنقل · ENTER للاختيار"
 }
 };
 
-$$('.project').forEach(el => {
-  el.addEventListener('click',() => {
-    const p = projects[el.dataset.project];
+let language = localStorage.getItem("prisoft-language") || "en";
+if(!translations[language]) language="en";
 
-    $('#modalTitle').textContent = p.title;
-    $('#modalTech').textContent = p.tech;
-    $('#modalText').textContent = p[language];
+function setLanguage(lang) {
+  language=lang;
+  document.documentElement.lang=lang;
+  document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+  document.body.classList.toggle("ar",lang==="ar");
 
-    $('#projectModal').classList.add('open');
+  $$("[data-i]").forEach(el=>{
+    const key=el.dataset.i;
+    if(translations[lang][key]!==undefined) el.innerHTML=translations[lang][key];
   });
-});
 
-function closeModal() {
-  $('#projectModal').classList.remove('open');
+  $$("[data-placeholder]").forEach(el=>{
+    const key=el.dataset.placeholder;
+    if(translations[lang][key]) el.placeholder=translations[lang][key];
+  });
+
+  $("#languageToggle").textContent=lang==="en"?"عربي":"English";
+  localStorage.setItem("prisoft-language",lang);
 }
 
-$('#modalClose').addEventListener('click',closeModal);
-
-$('#projectModal').addEventListener('click',e => {
-  if(e.target.id === 'projectModal') closeModal();
+$("#languageToggle").addEventListener("click",()=>{
+  setLanguage(language==="en"?"ar":"en");
 });
 
-document.addEventListener('keydown',e => {
-  if(e.key === 'Escape') closeModal();
+/* NAVIGATION */
+
+$("#menuToggle").addEventListener("click",()=>{
+  $("#navLinks").classList.toggle("show");
+});
+
+$$(".nav-links a").forEach(link=>{
+  link.addEventListener("click",()=>$("#navLinks").classList.remove("show"));
+});
+
+/* CUSTOM CURSOR */
+
+const cursorDot=$("#cursorDot");
+const cursorRing=$("#cursorRing");
+let pointerX=0,pointerY=0,ringX=0,ringY=0;
+
+window.addEventListener("pointermove",e=>{
+  pointerX=e.clientX;
+  pointerY=e.clientY;
+  cursorDot.style.opacity="1";
+  cursorRing.style.opacity="1";
+  cursorDot.style.left=pointerX+"px";
+  cursorDot.style.top=pointerY+"px";
+});
+
+function cursorLoop(){
+  ringX+=(pointerX-ringX)*.17;
+  ringY+=(pointerY-ringY)*.17;
+  cursorRing.style.left=ringX+"px";
+  cursorRing.style.top=ringY+"px";
+  requestAnimationFrame(cursorLoop);
+}
+cursorLoop();
+
+function attachCursorTargets(){
+  $$("a,button,.skill-node,input").forEach(el=>{
+    if(el.dataset.cursorReady)return;
+    el.dataset.cursorReady="1";
+    el.addEventListener("mouseenter",()=>cursorRing.classList.add("hover"));
+    el.addEventListener("mouseleave",()=>cursorRing.classList.remove("hover"));
+  });
+}
+attachCursorTargets();
+
+/* MAGNETIC BUTTONS */
+
+$$(".magnetic").forEach(el=>{
+  el.addEventListener("pointermove",e=>{
+    if(matchMedia("(pointer: coarse)").matches)return;
+    const r=el.getBoundingClientRect();
+    const x=e.clientX-r.left-r.width/2;
+    const y=e.clientY-r.top-r.height/2;
+    el.style.transform=`translate(${x*.10}px,${y*.13}px)`;
+  });
+  el.addEventListener("pointerleave",()=>el.style.transform="");
+});
+
+/* WORKSPACE CANVAS */
+
+const canvas=$("#workspaceCanvas");
+const ctx=canvas.getContext("2d");
+let cw=0,ch=0;
+let mouse={x:.5,y:.5};
+let frame=0;
+
+function resizeCanvas(){
+  const rect=canvas.getBoundingClientRect();
+  const dpr=Math.min(window.devicePixelRatio||1,2);
+  cw=rect.width;
+  ch=rect.height;
+  canvas.width=Math.floor(cw*dpr);
+  canvas.height=Math.floor(ch*dpr);
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+}
+resizeCanvas();
+window.addEventListener("resize",resizeCanvas);
+
+canvas.addEventListener("pointermove",e=>{
+  const r=canvas.getBoundingClientRect();
+  mouse.x=(e.clientX-r.left)/r.width;
+  mouse.y=(e.clientY-r.top)/r.height;
+});
+
+const stars=Array.from({length:65},()=>({
+  x:Math.random(),y:Math.random(),
+  r:Math.random()*1.5+.3,
+  phase:Math.random()*Math.PI*2
+}));
+
+function drawWorkspace(){
+  if(!cw||!ch)return;
+  frame++;
+  ctx.clearRect(0,0,cw,ch);
+
+  const cx=cw*.5;
+  const horizon=ch*.56;
+  const drift=(mouse.x-.5)*18;
+  const lift=(mouse.y-.5)*10;
+
+  // Background glow
+  const glow=ctx.createRadialGradient(cx+drift,horizon,5,cx,horizon,Math.max(cw,ch)*.65);
+  glow.addColorStop(0,"rgba(133,94,220,.16)");
+  glow.addColorStop(1,"rgba(8,8,18,0)");
+  ctx.fillStyle=glow;
+  ctx.fillRect(0,0,cw,ch);
+
+  // Floating stars
+  stars.forEach(s=>{
+    const alpha=.18+.4*(.5+.5*Math.sin(frame*.018+s.phase));
+    ctx.fillStyle=`rgba(186,166,255,${alpha})`;
+    ctx.beginPath();
+    ctx.arc(s.x*cw,s.y*ch,s.r,0,Math.PI*2);
+    ctx.fill();
+  });
+
+  // Perspective floor
+  ctx.save();
+  ctx.strokeStyle="rgba(160,132,240,.13)";
+  ctx.lineWidth=1;
+  const vanX=cx+drift*.4;
+  const vanY=horizon+lift;
+  for(let i=-9;i<=9;i++){
+    ctx.beginPath();
+    ctx.moveTo(vanX+i*4,vanY);
+    ctx.lineTo(cx+i*cw*.12,ch+30);
+    ctx.stroke();
+  }
+  for(let j=0;j<9;j++){
+    const t=(j/8);
+    const y=vanY+(ch-vanY)*t*t;
+    ctx.beginPath();
+    ctx.moveTo(0,y);
+    ctx.lineTo(cw,y);
+    ctx.stroke();
+  }
+  ctx.restore();
+
+  // Desk surface
+  ctx.save();
+  ctx.translate(drift*.45,lift*.3);
+  ctx.fillStyle="#191729";
+  ctx.strokeStyle="rgba(174,145,255,.42)";
+  ctx.lineWidth=1;
+  ctx.beginPath();
+  ctx.moveTo(cx-cw*.32,horizon+ch*.12);
+  ctx.lineTo(cx+cw*.32,horizon+ch*.12);
+  ctx.lineTo(cx+cw*.43,ch*.83);
+  ctx.lineTo(cx-cw*.43,ch*.83);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  // Desk glow line
+  const deskGlow=ctx.createLinearGradient(cx-cw*.35,0,cx+cw*.35,0);
+  deskGlow.addColorStop(0,"rgba(86,229,210,0)");
+  deskGlow.addColorStop(.5,"rgba(86,229,210,.8)");
+  deskGlow.addColorStop(1,"rgba(86,229,210,0)");
+  ctx.strokeStyle=deskGlow;
+  ctx.lineWidth=2;
+  ctx.beginPath();
+  ctx.moveTo(cx-cw*.32,horizon+ch*.12);
+  ctx.lineTo(cx+cw*.32,horizon+ch*.12);
+  ctx.stroke();
+
+  // Monitor body
+  const mx=cx+drift*.3;
+  const my=ch*.29+lift*.5;
+  const mw=Math.min(cw*.48,310);
+  const mh=ch*.33;
+  ctx.fillStyle="#090a12";
+  ctx.strokeStyle="rgba(177,151,255,.75)";
+  ctx.lineWidth=1.5;
+  roundRect(ctx,mx-mw/2,my,mw,mh,9);
+  ctx.fill();
+  ctx.stroke();
+
+  // Monitor screen
+  const sx=mx-mw/2+8;
+  const sy=my+8;
+  const sw=mw-16;
+  const sh=mh-16;
+  const screenGrad=ctx.createLinearGradient(sx,sy,sx+sw,sy+sh);
+  screenGrad.addColorStop(0,"#15142b");
+  screenGrad.addColorStop(1,"#0c1721");
+  ctx.fillStyle=screenGrad;
+  roundRect(ctx,sx,sy,sw,sh,4);
+  ctx.fill();
+
+  // Code window lines
+  const codeColors=["#a78bfa","#56e5d2","#e7a8dd","#a5a0c0"];
+  const lineCount=7;
+  for(let i=0;i<lineCount;i++){
+    const yy=sy+15+i*(sh-25)/lineCount;
+    const width=sw*(.25+(.65*((i*7)%9)/9));
+    ctx.fillStyle=codeColors[i%codeColors.length];
+    ctx.globalAlpha=.42;
+    roundRect(ctx,sx+12,yy,width,2.5,2);
+    ctx.fill();
+    ctx.globalAlpha=1;
+  }
+
+  // Cursor blink
+  if(Math.floor(frame/35)%2===0){
+    ctx.fillStyle="#56e5d2";
+    ctx.fillRect(sx+sw*.76,sy+sh*.78,2,7);
+  }
+
+  // Monitor stand
+  ctx.fillStyle="#38334e";
+  ctx.beginPath();
+  ctx.moveTo(mx-5,my+mh);
+  ctx.lineTo(mx+5,my+mh);
+  ctx.lineTo(mx+15,my+mh+ch*.09);
+  ctx.lineTo(mx-15,my+mh+ch*.09);
+  ctx.closePath();
+  ctx.fill();
+
+  // Keyboard
+  const ky=ch*.76;
+  ctx.fillStyle="#28243b";
+  ctx.strokeStyle="rgba(167,139,250,.35)";
+  ctx.beginPath();
+  ctx.moveTo(cx-cw*.19,ky);
+  ctx.lineTo(cx+cw*.19,ky);
+  ctx.lineTo(cx+cw*.22,ky+ch*.045);
+  ctx.lineTo(cx-cw*.22,ky+ch*.045);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  for(let row=0;row<2;row++){
+    for(let col=0;col<11;col++){
+      ctx.fillStyle=col===5?"rgba(86,229,210,.45)":"rgba(192,180,225,.25)";
+      ctx.fillRect(cx-cw*.17+col*cw*.031,ky+6+row*7,cw*.019,3);
+    }
+  }
+
+  // Mouse device
+  ctx.fillStyle="#27233a";
+  ctx.strokeStyle="rgba(86,229,210,.55)";
+  ctx.beginPath();
+  ctx.ellipse(cx+cw*.27,ch*.78,10,16,0,0,Math.PI*2);
+  ctx.fill();
+  ctx.stroke();
+
+  // Floating holographic rings
+  for(let i=0;i<3;i++){
+    ctx.beginPath();
+    ctx.ellipse(cx+drift*.6,ch*.20+lift,45+i*15,12+i*4,frame*.003,0,Math.PI*2);
+    ctx.strokeStyle=`rgba(167,139,250,${.16-i*.035})`;
+    ctx.stroke();
+  }
+
+  ctx.restore();
+
+  requestAnimationFrame(drawWorkspace);
+}
+
+function roundRect(c,x,y,w,h,r){
+  c.beginPath();
+  c.moveTo(x+r,y);
+  c.arcTo(x+w,y,x+w,y+h,r);
+  c.arcTo(x+w,y+h,x,y+h,r);
+  c.arcTo(x,y+h,x,y,r);
+  c.arcTo(x,y,x+w,y,r);
+  c.closePath();
+}
+
+drawWorkspace();
+
+/* HERO TILT */
+
+const workspaceFrame=$("#workspaceFrame");
+workspaceFrame.addEventListener("pointermove",e=>{
+  if(matchMedia("(pointer: coarse)").matches)return;
+  const r=workspaceFrame.getBoundingClientRect();
+  const x=(e.clientX-r.left)/r.width-.5;
+  const y=(e.clientY-r.top)/r.height-.5;
+  workspaceFrame.style.transform=`rotateY(${x*3}deg) rotateX(${-y*3}deg)`;
+});
+workspaceFrame.addEventListener("pointerleave",()=>{
+  workspaceFrame.style.transform="";
 });
 
 /* SCROLL REVEAL */
 
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if(e.isIntersecting) {
-      e.target.classList.add('visible');
-      observer.unobserve(e.target);
+const revealObserver=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add("visible");
+      revealObserver.unobserve(entry.target);
     }
   });
 },{threshold:.12});
 
-$$('.reveal').forEach(el => observer.observe(el));
+$$(".reveal").forEach(el=>revealObserver.observe(el));
 
-/* INITIALIZE */
+/* PROJECT DATA + MODAL */
 
-$('#year').textContent = new Date().getFullYear();
+const projectData={
+  rahal:{
+    title:"Rahal",
+    tech:"GODOT · GDSCRIPT · EDUCATIONAL GAME",
+    en:"Rahal is an educational adventure game project designed to combine discovery, culture and interactive learning. The experience includes country-based stages, exploration, challenges and obstacle-based gameplay. The project is being developed with mobile experiences in mind.",
+    ar:"رحال مشروع لعبة مغامرات تعليمية يهدف إلى الجمع بين الاستكشاف والثقافة والتعلم التفاعلي. تتضمن التجربة مراحل مرتبطة بالدول والاستكشاف والتحديات واجتياز العوائق. يجري تطوير المشروع مع مراعاة تجربة الهواتف المحمولة.",
+    roleEn:"ROLE: GAME DEVELOPMENT & PRODUCT DESIGN",
+    roleAr:"الدور: تطوير اللعبة وتصميم المنتج"
+  },
+  hub:{
+    title:"PRISOFT Hub",
+    tech:"PYTHON · PYSIDE6 · SQLITE",
+    en:"A desktop workspace and point-of-sale software project. It brings together customer records, service sessions, billing, sales and daily operations in a practical interface. The project focuses on a clear workflow and Arabic-friendly usability.",
+    ar:"مشروع تطبيق مكتبي لمساحة عمل ونقطة بيع، يجمع سجلات العملاء وجلسات الخدمات والفوترة والمبيعات والعمليات اليومية ضمن واجهة عملية. يركز المشروع على وضوح سير العمل وسهولة الاستخدام باللغة العربية.",
+    roleEn:"ROLE: SOFTWARE DEVELOPMENT",
+    roleAr:"الدور: تطوير البرمجيات"
+  },
+  airaware:{
+    title:"AirAware",
+    tech:"AI · MACHINE LEARNING · ENVIRONMENT",
+    en:"An environmental awareness initiative exploring the use of artificial intelligence, machine learning and data-driven insights to communicate environmental information in accessible ways.",
+    ar:"مبادرة للتوعية البيئية تستكشف استخدام الذكاء الاصطناعي والتعلم الآلي والرؤى المعتمدة على البيانات لإيصال المعلومات البيئية بأساليب ميسرة.",
+    roleEn:"ROLE: DIGITAL & AI/ML EXPLORATION",
+    roleAr:"الدور: الاستكشاف الرقمي والذكاء الاصطناعي"
+  },
+  stars:{
+    title:"Stars of Hope ERP",
+    tech:"ERP · DATABASE · WEB DEVELOPMENT",
+    en:"An ERP-oriented software initiative focused on organizing information and supporting administrative workflows. The solution is shaped around the organization's practical operational needs.",
+    ar:"مبادرة برمجية مستوحاة من أنظمة تخطيط موارد المؤسسات، وتركز على تنظيم المعلومات ودعم سير العمل الإداري. يتشكل الحل وفق الاحتياجات التشغيلية العملية للمؤسسة.",
+    roleEn:"ROLE: SOFTWARE DEVELOPMENT",
+    roleAr:"الدور: تطوير البرمجيات"
+  },
+  sudad:{
+    title:"Sudad Cashier",
+    tech:"POS · SALES · BUSINESS SOFTWARE",
+    en:"A cashier and sales-management solution concept focused on organizing transactions and simplifying everyday business operations for users.",
+    ar:"تصور لحل برمجي لإدارة نقاط البيع والمبيعات، يركز على تنظيم المعاملات وتبسيط العمليات اليومية لأصحاب الأعمال.",
+    roleEn:"ROLE: PRODUCT & SOFTWARE DEVELOPMENT",
+    roleAr:"الدور: تطوير المنتج والبرمجيات"
+  }
+};
+
+function openProject(id){
+  const p=projectData[id];
+  if(!p)return;
+  $("#modalTitle").textContent=p.title;
+  $("#modalTech").textContent=p.tech;
+  $("#modalDescription").textContent=language==="ar"?p.ar:p.en;
+  $("#modalRole").textContent=language==="ar"?p.roleAr:p.roleEn;
+  $("#projectModal").classList.add("open");
+  $("#modalClose").focus();
+}
+
+function closeProject(){
+  $("#projectModal").classList.remove("open");
+}
+
+$$("[data-project]").forEach(card=>{
+  card.addEventListener("click",()=>openProject(card.dataset.project));
+});
+$("#modalClose").addEventListener("click",closeProject);
+$("#projectModal").addEventListener("click",e=>{
+  if(e.target.id==="projectModal")closeProject();
+});
+
+/* SKILL PLAYGROUND PHYSICS */
+
+const skillArea=$("#skillsArea");
+const nodes=$$(".skill-node",skillArea);
+let skillItems=[];
+let dragged=null;
+let pointer={x:0,y:0,down:false};
+
+function initSkills(){
+  const r=skillArea.getBoundingClientRect();
+  skillItems=nodes.map((el,i)=>{
+    const x=35+(i%4)*((r.width-100)/3);
+    const y=75+Math.floor(i/4)*90;
+    const item={
+      el,x,y,
+      vx:(Math.random()-.5)*.8,
+      vy:(Math.random()-.5)*.8,
+      w:el.offsetWidth,
+      h:el.offsetHeight
+    };
+    el.style.left=x+"px";
+    el.style.top=y+"px";
+    el.style.transform="translate(-50%,-50%)";
+    return item;
+  });
+}
+initSkills();
+window.addEventListener("resize",initSkills);
+
+function animateSkills(){
+  const bounds=skillArea.getBoundingClientRect();
+  const w=bounds.width,h=bounds.height;
+
+  skillItems.forEach(item=>{
+    if(item===dragged)return;
+
+    const dx=item.x-pointer.x;
+    const dy=item.y-pointer.y;
+    const dist=Math.sqrt(dx*dx+dy*dy)||1;
+
+    if(pointer.down && dist<140){
+      item.vx+=(dx/dist)*.22;
+      item.vy+=(dy/dist)*.22;
+    }
+
+    item.vx*=.985;
+    item.vy*=.985;
+    item.x+=item.vx;
+    item.y+=item.vy;
+
+    const padX=item.w/2+5;
+    const padY=item.h/2+5;
+
+    if(item.x<padX){item.x=padX;item.vx=Math.abs(item.vx)*.7}
+    if(item.x>w-padX){item.x=w-padX;item.vx=-Math.abs(item.vx)*.7}
+    if(item.y<padY+35){item.y=padY+35;item.vy=Math.abs(item.vy)*.7}
+    if(item.y>h-padY){item.y=h-padY;item.vy=-Math.abs(item.vy)*.7}
+
+    item.el.style.left=item.x+"px";
+    item.el.style.top=item.y+"px";
+  });
+
+  // Gentle node repulsion
+  for(let i=0;i<skillItems.length;i++){
+    for(let j=i+1;j<skillItems.length;j++){
+      const a=skillItems[i],b=skillItems[j];
+      if(a===dragged||b===dragged)continue;
+      const dx=b.x-a.x,dy=b.y-a.y;
+      const d=Math.sqrt(dx*dx+dy*dy)||1;
+      const min=(a.w+b.w)*.35;
+      if(d<min){
+        const force=(min-d)*.004;
+        a.vx-=dx/d*force;
+        a.vy-=dy/d*force;
+        b.vx+=dx/d*force;
+        b.vy+=dy/d*force;
+      }
+    }
+  }
+
+  requestAnimationFrame(animateSkills);
+}
+animateSkills();
+
+skillArea.addEventListener("pointermove",e=>{
+  const r=skillArea.getBoundingClientRect();
+  pointer.x=e.clientX-r.left;
+  pointer.y=e.clientY-r.top;
+  if(dragged){
+    const item=dragged;
+    item.x=pointer.x;
+    item.y=pointer.y;
+    item.vx=0;
+    item.vy=0;
+    item.el.style.left=item.x+"px";
+    item.el.style.top=item.y+"px";
+  }
+});
+
+skillArea.addEventListener("pointerdown",()=>pointer.down=true);
+window.addEventListener("pointerup",()=>{
+  pointer.down=false;
+  if(dragged){
+    dragged.el.classList.remove("dragging");
+    dragged=null;
+  }
+});
+
+nodes.forEach(el=>{
+  el.addEventListener("pointerdown",e=>{
+    e.preventDefault();
+    dragged=skillItems.find(i=>i.el===el);
+    if(!dragged)return;
+    el.classList.add("dragging");
+    const r=skillArea.getBoundingClientRect();
+    pointer.x=e.clientX-r.left;
+    pointer.y=e.clientY-r.top;
+    pointer.down=true;
+  });
+});
+
+/* SCROLL-DRIVEN JOURNEY */
+
+const journeyTrack=$("#journeyTrack");
+const journeyProgress=$("#journeyProgress");
+const journeyItems=$$(".journey-item");
+
+function updateJourney(){
+  const rect=journeyTrack.getBoundingClientRect();
+  const vh=window.innerHeight;
+  const total=journeyTrack.offsetHeight;
+  const travelled=Math.max(0,Math.min(total,(vh*.62)-rect.top));
+  journeyProgress.style.height=travelled+"px";
+
+  journeyItems.forEach(item=>{
+    const r=item.getBoundingClientRect();
+    if(r.top<vh*.72)item.classList.add("active");
+  });
+}
+window.addEventListener("scroll",updateJourney,{passive:true});
+window.addEventListener("resize",updateJourney);
+updateJourney();
+
+/* LOCAL PORTFOLIO ASSISTANT */
+
+const chatMessages=$("#chatMessages");
+const chatInput=$("#chatInput");
+
+const answers={
+  projects:{
+    en:"Tamer's featured projects include Rahal, an educational adventure game; PRISOFT Hub, a desktop workspace and POS solution; AirAware, an environmental AI/ML initiative; Stars of Hope ERP; and Sudad Cashier.",
+    ar:"تشمل المشاريع البارزة: رحال، لعبة مغامرات تعليمية؛ وPRISOFT Hub، تطبيق مساحة عمل ونقطة بيع؛ وAirAware، مبادرة بيئية تستكشف الذكاء الاصطناعي؛ وStars of Hope ERP؛ وSudad Cashier."
+  },
+  skills:{
+    en:"Tamer works across Python, PHP, Laravel, JavaScript, HTML/CSS, Flutter, Dart, Godot, SQL databases, PySide6, networking, technical support and SEO. He also explores AI, machine learning and automation.",
+    ar:"يعمل تامر باستخدام Python وPHP وLaravel وJavaScript وHTML/CSS وFlutter وDart وGodot وقواعد بيانات SQL وPySide6، إضافة إلى الشبكات والدعم الفني وتحسين محركات البحث. كما يستكشف الذكاء الاصطناعي والتعلم الآلي والأتمتة."
+  },
+  experience:{
+    en:"Tamer worked at Mada Internet Company from 2015 to 2020 in technical support and network operations, handling routers, switches, access points, servers, fiber optics and troubleshooting. Since 2020, he has worked on independent software and digital projects.",
+    ar:"عمل تامر في شركة مدى للإنترنت بين عامي 2015 و2020 في الدعم الفني وعمليات الشبكات، وتعامل مع أجهزة التوجيه والمبدلات ونقاط الوصول والخوادم والألياف الضوئية ومعالجة الأعطال. ومنذ عام 2020 يعمل على مشاريع برمجية ورقمية مستقلة."
+  },
+  contact:{
+    en:"You can contact Tamer by email at prisoft@live.com, or connect through LinkedIn at linkedin.com/in/tamerjuma/ and GitHub at github.com/tamerjuma.",
+    ar:"يمكنك التواصل مع تامر عبر البريد الإلكتروني prisoft@live.com، أو من خلال LinkedIn على linkedin.com/in/tamerjuma/ وGitHub على github.com/tamerjuma."
+  },
+  rahal:{
+    en:"Rahal is an educational adventure game project developed with Godot. It combines discovery, culture, interactive learning and obstacle-based gameplay.",
+    ar:"رحال لعبة مغامرات تعليمية يجري تطويرها باستخدام Godot، وتجمع بين الاستكشاف والثقافة والتعلم التفاعلي واجتياز العوائق."
+  },
+  education:{
+    en:"Tamer holds a BSc in Computer Information Systems from Al-Quds Open University (2010–2014), a Diploma in Educational Qualification (2020–2022), and completed a professional SEO course at BTI / Islamic University (2021–2022). His Master's studies are ongoing.",
+    ar:"يحمل تامر بكالوريوس نظم المعلومات الحاسوبية من جامعة القدس المفتوحة (2010–2014)، ودبلوم التأهيل التربوي (2020–2022)، وأكمل دورة مهنية في SEO لدى معهد BTI / الجامعة الإسلامية (2021–2022). كما أن دراسته للماجستير مستمرة."
+  }
+};
+
+function addMessage(text,type){
+  const el=document.createElement("div");
+  el.className="message "+type;
+  el.textContent=text;
+  chatMessages.appendChild(el);
+  chatMessages.scrollTop=chatMessages.scrollHeight;
+}
+
+function getAnswer(message){
+  const q=message.toLowerCase();
+
+  if(/project|مشروع|مشاريع|رحال|rahal|hub|airaware|stars|sudad/.test(q)){
+    if(/rahal|رحال/.test(q))return answers.rahal[language];
+    return answers.projects[language];
+  }
+  if(/skill|technology|tech stack|تقنية|مهار|برمج|لغة/.test(q))return answers.skills[language];
+  if(/experience|خبرة|عمل|وظيف|شبك|مدى/.test(q))return answers.experience[language];
+  if(/contact|email|linkedin|github|تواصل|بريد|إيميل|اتصال/.test(q))return answers.contact[language];
+  if(/education|study|degree|master|تعليم|دراسة|ماجستير|جامعة/.test(q))return answers.education[language];
+
+  return language==="ar"
+    ?"يمكنني مساعدتك في معرفة مشاريع تامر ومهاراته وخبراته وتعليمه وطرق التواصل معه. جرّب سؤالي عن أحد هذه المواضيع."
+    :"I can help with information about Tamer's projects, skills, experience, education and contact details. Try asking about one of those topics.";
+}
+
+function askAssistant(question){
+  const q=question.trim();
+  if(!q)return;
+  addMessage(q,"user");
+  chatInput.value="";
+  setTimeout(()=>addMessage(getAnswer(q),"bot"),300);
+}
+
+$("#chatForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  askAssistant(chatInput.value);
+});
+
+$$(".quick-q").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    const key=btn.dataset.question;
+    askAssistant(key==="projects"?(language==="ar"?"ما هي مشاريعك؟":"What are your projects?"):
+      key==="skills"?(language==="ar"?"ما هي مهاراتك؟":"What are your skills?"):
+      key==="experience"?(language==="ar"?"ما هي خبراتك؟":"Tell me about your experience"):
+      (language==="ar"?"كيف أتواصل معك؟":"How can I contact you?"));
+  });
+});
+
+/* COMMAND PALETTE */
+
+const commandOverlay=$("#commandOverlay");
+const commandInput=$("#commandInput");
+const commandResults=$("#commandResults");
+
+const commands=[
+  {label:"Home / الرئيسية",id:"home"},
+  {label:"About / نبذة عني",id:"about"},
+  {label:"Projects / المشاريع",id:"projects"},
+  {label:"Skills / المهارات",id:"skills"},
+  {label:"Journey / المسيرة",id:"journey"},
+  {label:"AI Persona / المساعد الرقمي",id:"assistant"},
+  {label:"Contact / تواصل",id:"contact"}
+];
+
+let selectedCommand=0;
+
+function renderCommands(filter=""){
+  const filtered=commands.filter(c=>c.label.toLowerCase().includes(filter.toLowerCase()));
+  commandResults.innerHTML="";
+  selectedCommand=0;
+
+  filtered.forEach((c,i)=>{
+    const button=document.createElement("button");
+    button.className="command-item";
+    button.innerHTML=`<span>${c.label}</span><small>GO TO ↗</small>`;
+    button.addEventListener("click",()=>goToCommand(c.id));
+    commandResults.appendChild(button);
+  });
+
+  if(!filtered.length){
+    const empty=document.createElement("div");
+    empty.className="command-item";
+    empty.textContent=language==="ar"?"لا توجد نتائج":"No results found";
+    commandResults.appendChild(empty);
+  }
+}
+
+function openCommands(){
+  commandOverlay.classList.add("open");
+  commandInput.value="";
+  renderCommands();
+  setTimeout(()=>commandInput.focus(),50);
+}
+function closeCommands(){commandOverlay.classList.remove("open")}
+
+function goToCommand(id){
+  closeCommands();
+  document.getElementById(id)?.scrollIntoView({behavior:"smooth"});
+}
+
+document.addEventListener("keydown",e=>{
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){
+    e.preventDefault();
+    openCommands();
+  }
+  if(e.key==="Escape"){
+    closeCommands();
+    closeProject();
+  }
+});
+
+commandInput.addEventListener("input",()=>renderCommands(commandInput.value));
+commandOverlay.addEventListener("click",e=>{
+  if(e.target===commandOverlay)closeCommands();
+});
+
+$("#commandResults").addEventListener("keydown",e=>{
+  if(e.key==="Enter"){
+    const first=$(".command-item",commandResults);
+    first?.click();
+  }
+});
+
+/* OPTIONAL SOUND */
+
+let soundEnabled=false;
+let audioContext=null;
+
+function playClickSound(){
+  if(!soundEnabled)return;
+  try{
+    audioContext=audioContext||new(window.AudioContext||window.webkitAudioContext)();
+    const oscillator=audioContext.createOscillator();
+    const gain=audioContext.createGain();
+    oscillator.type="sine";
+    oscillator.frequency.setValueAtTime(620,audioContext.currentTime);
+    oscillator.frequency.exponentialRampToValueAtTime(390,audioContext.currentTime+.07);
+    gain.gain.setValueAtTime(.035,audioContext.currentTime);
+    gain.gain.exponentialRampToValueAtTime(.001,audioContext.currentTime+.09);
+    oscillator.connect(gain);
+    gain.connect(audioContext.destination);
+    oscillator.start();
+    oscillator.stop(audioContext.currentTime+.09);
+  }catch(e){}
+}
+
+$("#soundToggle").addEventListener("click",async()=>{
+  soundEnabled=!soundEnabled;
+  if(soundEnabled){
+    try{
+      audioContext=audioContext||new(window.AudioContext||window.webkitAudioContext)();
+      if(audioContext.state==="suspended")await audioContext.resume();
+    }catch(e){soundEnabled=false}
+  }
+  $("#soundToggle").textContent=soundEnabled?"♫":"♪";
+  const note=$("#soundNote");
+  note.textContent=soundEnabled
+    ?(language==="ar"?"تم تفعيل المؤثرات الصوتية":"SOUND ENABLED")
+    :(language==="ar"?"تم إيقاف المؤثرات الصوتية":"SOUND DISABLED");
+  note.classList.add("show");
+  setTimeout(()=>note.classList.remove("show"),1700);
+  playClickSound();
+});
+
+document.addEventListener("click",e=>{
+  if(e.target.closest("button,a"))playClickSound();
+});
+
+/* INIT */
+
+$("#year").textContent=new Date().getFullYear();
 setLanguage(language);
-</script>
+renderCommands();
 
+</script>
 </body>
 </html>
