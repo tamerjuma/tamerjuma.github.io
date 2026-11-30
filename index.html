@@ -4,646 +4,542 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#090812">
-  <title>PRISOFT | Eng. Tamer Jomaa</title>
-  <meta name="description" content="PRISOFT Agency for IT Solutions. Software engineering, web development, Android, AI, ERP, automation and creative digital solutions.">
+  <meta name="theme-color" content="#100d1d">
+  <meta name="description" content="PRISOFT Agency - Software Development, AI, Web, Android, ERP, POS, SEO and IT Solutions by Tamer Jomaa.">
+  <title>PRISOFT | IT Solutions by Tamer Jomaa</title>
+
   <link rel="icon" type="image/png" href="./assets/favicon.png">
   <link rel="apple-touch-icon" href="./assets/favicon.png">
+  <link rel="stylesheet" href="styles.css">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <script defer src="script.js"></script>
 </head>
 <body>
 
   <div class="loader" id="loader">
-    <div class="loader-logo">PRI<span>SOFT</span></div>
-    <div class="loader-line"><span></span></div>
-    <div class="loader-caption">ENGINEERING DIGITAL EXPERIENCES</div>
+    <img src="./assets/logo.png" alt="PRISOFT">
+    <div class="loader-line"></div>
+    <span>PRISOFT</span>
   </div>
 
-  <div class="cursor-glow" id="cursorGlow"></div>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
 
-  <header class="navbar" id="navbar">
-    <a href="#home" class="brand">
-      <div class="brand-mark">P</div>
-      <div class="brand-text">
-        <strong>PRISOFT</strong>
-        <span>FOR IT SOLUTIONS</span>
-      </div>
-    </a>
+  <header class="header" id="header">
+    <div class="container nav-container">
 
-    <nav class="nav-links">
-      <a href="#home" data-i18n="navHome">Home</a>
-      <a href="#about" data-i18n="navAbout">About</a>
-      <a href="#services" data-i18n="navServices">Services</a>
-      <a href="#projects" data-i18n="navProjects">Projects</a>
-      <a href="#skills" data-i18n="navSkills">Skills</a>
-      <a href="#journey" data-i18n="navJourney">Journey</a>
-    </nav>
-
-    <div class="nav-actions">
-      <button class="icon-btn" id="languageBtn" aria-label="Change language">
-        <i data-lucide="languages"></i>
-        <span>AR</span>
-      </button>
-      <a class="nav-cta magnetic" href="#contact">
-        <span data-i18n="navContact">Let's Talk</span>
-        <i data-lucide="arrow-up-right"></i>
+      <a href="#home" class="brand">
+        <img src="./assets/logo.png" alt="PRISOFT Logo" class="brand-logo">
+        <div class="brand-text">
+          <strong>PRISOFT</strong>
+          <span>FOR IT SOLUTIONS</span>
+        </div>
       </a>
-      <button class="menu-btn icon-btn" id="menuBtn" aria-label="Menu">
-        <i data-lucide="menu"></i>
-      </button>
+
+      <nav class="nav" id="nav">
+        <a href="#home" data-i18n="navHome">Home</a>
+        <a href="#about" data-i18n="navAbout">About</a>
+        <a href="#services" data-i18n="navServices">Services</a>
+        <a href="#projects" data-i18n="navProjects">Projects</a>
+        <a href="#skills" data-i18n="navSkills">Skills</a>
+        <a href="#contact" data-i18n="navContact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="language-btn" id="languageBtn">العربية</button>
+        <a href="#contact" class="nav-cta" data-i18n="navCTA">Let's Talk</a>
+        <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+
     </div>
   </header>
 
   <main>
+
     <!-- HERO -->
     <section class="hero section" id="home">
-      <div class="hero-grid-bg"></div>
-      <div class="hero-content reveal">
-        <div class="status-pill">
-          <span class="status-dot"></span>
-          <span data-i18n="availability">Available for new projects</span>
+      <div class="container hero-grid">
+
+        <div class="hero-content reveal">
+          <div class="eyebrow">
+            <span class="status-dot"></span>
+            <span data-i18n="heroBadge">INDEPENDENT SOFTWARE & IT SOLUTIONS</span>
+          </div>
+
+          <h1>
+            <span data-i18n="heroTitle1">Turning ideas into</span>
+            <span class="gradient-text" data-i18n="heroTitle2">digital experiences.</span>
+          </h1>
+
+          <p class="hero-description" data-i18n="heroDescription">
+            I design, develop and build digital solutions that combine technology, creativity and functionality.
+          </p>
+
+          <div class="hero-person">
+            <span data-i18n="heroBy">Crafted by</span>
+            <strong>Eng. Tamer Jomaa</strong>
+          </div>
+
+          <div class="hero-buttons">
+            <a href="#projects" class="button button-primary">
+              <span data-i18n="viewProjects">Explore Projects</span>
+              <span class="arrow">↗</span>
+            </a>
+            <a href="#contact" class="button button-secondary" data-i18n="heroContact">
+              Contact Me
+            </a>
+          </div>
+
+          <div class="hero-socials">
+            <a href="https://linkedin.com/in/tamerjuma/" target="_blank" rel="noopener">LinkedIn ↗</a>
+            <a href="https://github.com/tamerjuma" target="_blank" rel="noopener">GitHub ↗</a>
+          </div>
         </div>
 
-        <p class="hero-eyebrow" data-i18n="heroEyebrow">SOFTWARE ENGINEER & DIGITAL CREATOR</p>
+        <!-- Interactive workspace -->
+        <div class="hero-visual reveal">
+          <div class="workspace" id="workspace">
 
-        <h1>
-          <span data-i18n="heroLine1">Building ideas</span><br>
-          <span class="gradient-text" data-i18n="heroLine2">into digital</span><br>
-          <span data-i18n="heroLine3">experiences.</span>
-        </h1>
+            <div class="workspace-glow"></div>
 
-        <p class="hero-description" data-i18n="heroDesc">
-          I design, develop and transform ideas into powerful digital products,
-          intelligent systems and meaningful experiences.
-        </p>
-
-        <div class="hero-buttons">
-          <a href="#projects" class="btn-primary magnetic">
-            <span data-i18n="exploreProjects">Explore Projects</span>
-            <i data-lucide="arrow-down-right"></i>
-          </a>
-          <a href="#contact" class="btn-secondary magnetic">
-            <span data-i18n="contactMe">Contact Me</span>
-            <i data-lucide="send"></i>
-          </a>
-        </div>
-
-        <div class="hero-socials">
-          <a href="https://github.com/tamerjuma" target="_blank" aria-label="GitHub">
-            <i data-lucide="github"></i>
-          </a>
-          <a href="https://linkedin.com/in/tamerjuma/" target="_blank" aria-label="LinkedIn">
-            <i data-lucide="linkedin"></i>
-          </a>
-          <a href="mailto:prisoft@live.com" aria-label="Email">
-            <i data-lucide="mail"></i>
-          </a>
-        </div>
-      </div>
-
-      <!-- INTERACTIVE WORKSPACE -->
-      <div class="workspace-wrap reveal">
-        <div class="workspace-scene" id="workspace">
-          <div class="scene-orb orb-one"></div>
-          <div class="scene-orb orb-two"></div>
-
-          <div class="workspace-frame">
-            <div class="workspace-top">
-              <div class="window-dots">
-                <span></span><span></span><span></span>
+            <div class="floating-card card-top">
+              <span class="card-icon">⌘</span>
+              <div>
+                <strong>Full Stack</strong>
+                <small>Development</small>
               </div>
-              <div class="window-title">PRISOFT / Creative Lab</div>
-              <div class="window-live"><span></span> LIVE</div>
             </div>
 
-            <div class="workspace-inner">
-              <div class="desk-panel panel-left">
-                <div class="panel-heading">
-                  <i data-lucide="terminal"></i>
-                  <span>Developer</span>
+            <div class="workspace-main">
+              <div class="workspace-top">
+                <div class="window-dots">
+                  <i></i><i></i><i></i>
                 </div>
-                <div class="code-lines">
-                  <div><span class="code-purple">const</span> developer = {</div>
-                  <div class="indent"><span class="code-blue">name</span>: <span class="code-green">"Tamer"</span>,</div>
-                  <div class="indent"><span class="code-blue">brand</span>: <span class="code-green">"PRISOFT"</span>,</div>
-                  <div class="indent"><span class="code-blue">passion</span>: <span class="code-green">"Building"</span>,</div>
-                  <div class="indent"><span class="code-blue">status</span>: <span class="code-green">"Coding"</span></div>
-                  <div>};</div>
-                </div>
-                <div class="terminal-cursor"></div>
+                <span>prisoft.dev</span>
               </div>
 
-              <div class="desk-center">
-                <div class="monitor">
-                  <div class="monitor-screen">
-                    <div class="monitor-logo">PRI<span>SOFT</span></div>
-                    <div class="monitor-sub">CREATE · BUILD · INSPIRE</div>
-                    <div class="monitor-wave"></div>
+              <div class="workspace-screen">
+                <div class="screen-sidebar">
+                  <span class="sidebar-logo">P</span>
+                  <span>⌘</span>
+                  <span>◈</span>
+                  <span>⌁</span>
+                  <span>⚙</span>
+                </div>
+
+                <div class="screen-code">
+                  <div class="code-line"><span class="code-purple">const</span> developer = {</div>
+                  <div class="code-line indent"><span class="code-blue">name:</span> <span class="code-green">'Tamer'</span>,</div>
+                  <div class="code-line indent"><span class="code-blue">brand:</span> <span class="code-green">'PRISOFT'</span>,</div>
+                  <div class="code-line indent"><span class="code-blue">passion:</span> <span class="code-green">'Technology'</span>,</div>
+                  <div class="code-line indent"><span class="code-blue">skills:</span> [</div>
+                  <div class="code-line indent2"><span class="code-green">'Web'</span>,</div>
+                  <div class="code-line indent2"><span class="code-green">'AI'</span>,</div>
+                  <div class="code-line indent2"><span class="code-green">'Apps'</span>,</div>
+                  <div class="code-line indent2"><span class="code-green">'Automation'</span></div>
+                  <div class="code-line indent">]</div>
+                  <div class="code-line">};</div>
+                  <div class="code-line code-comment">// Building the future...</div>
+                  <div class="code-line"><span class="code-purple">return</span> <span class="code-blue">innovation</span>;</div>
+                </div>
+              </div>
+
+              <div class="workspace-bottom">
+                <div class="workspace-brand">
+                  <img src="./assets/logo.png" alt="PRISOFT" class="workspace-logo">
+                  <div>
+                    <strong>PRISOFT</strong>
+                    <small>IT SOLUTIONS</small>
                   </div>
-                  <div class="monitor-neck"></div>
-                  <div class="monitor-base"></div>
                 </div>
-                <div class="desk-table">
-                  <div class="desk-light"></div>
-                </div>
-              </div>
-
-              <div class="desk-panel panel-right">
-                <div class="panel-heading">
-                  <i data-lucide="layers"></i>
-                  <span>Tech Stack</span>
-                </div>
-                <div class="stack-icons">
-                  <span class="stack-icon" title="JavaScript">JS</span>
-                  <span class="stack-icon" title="Python">Py</span>
-                  <span class="stack-icon" title="Flutter">Fl</span>
-                  <span class="stack-icon" title="PHP">PHP</span>
-                  <span class="stack-icon" title="Godot">Go</span>
-                  <span class="stack-icon" title="AI">AI</span>
-                </div>
-                <div class="mini-chart">
-                  <span style="--h:35%"></span>
-                  <span style="--h:55%"></span>
-                  <span style="--h:45%"></span>
-                  <span style="--h:70%"></span>
-                  <span style="--h:90%"></span>
-                  <span style="--h:65%"></span>
-                  <span style="--h:100%"></span>
-                </div>
-                <div class="panel-caption">DIGITAL INNOVATION</div>
+                <span class="workspace-online"><i></i> <span data-i18n="onlineStatus">Creative Mode</span></span>
               </div>
             </div>
 
-            <div class="workspace-bottom">
-              <div class="workspace-chip"><i data-lucide="cpu"></i> <span>Software</span></div>
-              <div class="workspace-chip"><i data-lucide="globe"></i> <span>Web</span></div>
-              <div class="workspace-chip"><i data-lucide="sparkles"></i> <span>AI</span></div>
+            <div class="floating-card card-bottom">
+              <span class="card-icon">✦</span>
+              <div>
+                <strong>AI & Automation</strong>
+                <small>Smart Solutions</small>
+              </div>
             </div>
-          </div>
 
-          <div class="float-card float-card-a">
-            <i data-lucide="code-2"></i>
-            <div><strong>Full Stack</strong><small>Development</small></div>
-          </div>
+            <div class="floating-chip chip-one">Python</div>
+            <div class="floating-chip chip-two">JavaScript</div>
+            <div class="floating-chip chip-three">Flutter</div>
 
-          <div class="float-card float-card-b">
-            <i data-lucide="brain-circuit"></i>
-            <div><strong>AI & Automation</strong><small>Smart Solutions</small></div>
           </div>
         </div>
+
       </div>
 
-      <div class="hero-bottom">
-        <div class="hero-scroll">
-          <span data-i18n="scrollExplore">SCROLL TO EXPLORE</span>
-          <div class="scroll-track"><span></span></div>
-        </div>
-        <div class="hero-location"><i data-lucide="map-pin"></i> Gaza, Palestine</div>
+      <div class="hero-scroll">
+        <span data-i18n="scrollText">SCROLL TO EXPLORE</span>
+        <div class="scroll-line"></div>
       </div>
     </section>
 
     <!-- ABOUT -->
     <section class="section about-section" id="about">
-      <div class="section-heading reveal">
-        <div class="section-label"><span>01</span> <span data-i18n="aboutLabel">ABOUT ME</span></div>
-        <h2 data-i18n="aboutTitle">Technology meets <span class="gradient-text">creativity.</span></h2>
-      </div>
+      <div class="container">
 
-      <div class="about-grid">
-        <div class="about-main reveal">
-          <div class="about-image">
-            <img src="https://avatars.githubusercontent.com/u/30762258?v=4" alt="Eng. Tamer Jomaa" loading="lazy">
-            <div class="image-overlay"></div>
-            <div class="about-image-caption">
-              <strong>Eng. Tamer Jomaa</strong>
-              <span>Software Engineer · PRISOFT</span>
+        <div class="section-heading reveal">
+          <span class="section-label" data-i18n="aboutLabel">WHO I AM</span>
+          <h2 data-i18n="aboutTitle">Technology meets <span class="gradient-text">creativity.</span></h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-text reveal">
+            <p data-i18n="aboutParagraph1">
+              I'm Tamer Jomaa, a software developer and IT professional passionate about building practical, elegant and impactful digital solutions.
+            </p>
+            <p data-i18n="aboutParagraph2">
+              My experience spans software development, web technologies, Android applications, IT infrastructure, digital marketing and SEO.
+            </p>
+            <p data-i18n="aboutParagraph3">
+              Through PRISOFT, I bring ideas to life by combining technical expertise, problem-solving and a creative approach.
+            </p>
+
+            <a href="#contact" class="text-link">
+              <span data-i18n="aboutLink">Let's build something meaningful</span> ↗
+            </a>
+          </div>
+
+          <div class="about-cards reveal">
+            <div class="about-card">
+              <div class="about-card-icon">⌘</div>
+              <h3 data-i18n="aboutCard1Title">Software Development</h3>
+              <p data-i18n="aboutCard1Text">Web, desktop and mobile software experiences.</p>
+            </div>
+
+            <div class="about-card">
+              <div class="about-card-icon">◈</div>
+              <h3 data-i18n="aboutCard2Title">Technology</h3>
+              <p data-i18n="aboutCard2Text">Systems, networks, solutions and integrations.</p>
+            </div>
+
+            <div class="about-card">
+              <div class="about-card-icon">✦</div>
+              <h3 data-i18n="aboutCard3Title">Innovation</h3>
+              <p data-i18n="aboutCard3Text">AI, automation and emerging technologies.</p>
+            </div>
+
+            <div class="about-card">
+              <div class="about-card-icon">◎</div>
+              <h3 data-i18n="aboutCard4Title">Digital Growth</h3>
+              <p data-i18n="aboutCard4Text">SEO, analytics and online visibility.</p>
             </div>
           </div>
         </div>
 
-        <div class="about-text reveal">
-          <div class="about-badge"><i data-lucide="fingerprint"></i> <span data-i18n="aboutBadge">Digital creator</span></div>
-          <h3 data-i18n="aboutHeading">I turn complex ideas into practical solutions.</h3>
-          <p data-i18n="aboutText">
-            I'm a software developer and IT professional passionate about building
-            applications, digital systems and creative technology experiences.
-            My work combines development, technical support, digital content
-            and continuous learning.
-          </p>
-          <p data-i18n="aboutText2">
-            From web applications and desktop tools to games, automation and
-            AI-powered ideas, I enjoy exploring how technology can solve
-            real-world challenges.
-          </p>
-
-          <div class="about-facts">
-            <div><strong>10+</strong><span data-i18n="yearsExperience">Years of IT experience</span></div>
-            <div><strong>∞</strong><span data-i18n="learning">Continuous learning</span></div>
-          </div>
-
-          <a href="#journey" class="text-link">
-            <span data-i18n="viewJourney">Explore my journey</span>
-            <i data-lucide="arrow-up-right"></i>
-          </a>
-        </div>
       </div>
     </section>
 
     <!-- SERVICES -->
-    <section class="section services-section" id="services">
-      <div class="section-heading reveal">
-        <div class="section-label"><span>02</span> <span data-i18n="servicesLabel">WHAT I DO</span></div>
-        <h2 data-i18n="servicesTitle">Digital solutions.<br><span class="gradient-text">Real impact.</span></h2>
-        <p class="section-desc" data-i18n="servicesDesc">A combination of engineering, creativity and technology.</p>
-      </div>
+    <section class="section" id="services">
+      <div class="container">
 
-      <div class="services-grid">
-        <article class="service-card reveal">
-          <div class="service-number">01</div>
-          <div class="service-icon"><i data-lucide="code-2"></i></div>
-          <h3 data-i18n="serviceWeb">Web Development</h3>
-          <p data-i18n="serviceWebDesc">Modern websites, web applications, dashboards and custom digital platforms.</p>
-          <div class="service-tags"><span>HTML</span><span>CSS</span><span>JS</span><span>PHP</span></div>
-        </article>
+        <div class="section-heading reveal">
+          <span class="section-label" data-i18n="servicesLabel">WHAT I DO</span>
+          <h2 data-i18n="servicesTitle">Solutions for a <span class="gradient-text">digital world.</span></h2>
+          <p data-i18n="servicesDescription">From concept to implementation, I provide versatile digital and technical solutions.</p>
+        </div>
 
-        <article class="service-card reveal">
-          <div class="service-number">02</div>
-          <div class="service-icon"><i data-lucide="smartphone"></i></div>
-          <h3 data-i18n="serviceMobile">Mobile Applications</h3>
-          <p data-i18n="serviceMobileDesc">Cross-platform mobile applications and Android development.</p>
-          <div class="service-tags"><span>Flutter</span><span>Dart</span><span>Android</span></div>
-        </article>
+        <div class="services-grid">
 
-        <article class="service-card reveal">
-          <div class="service-number">03</div>
-          <div class="service-icon"><i data-lucide="database"></i></div>
-          <h3 data-i18n="serviceERP">POS & ERP</h3>
-          <p data-i18n="serviceERPDesc">Business tools, inventory, billing, reporting and operational systems.</p>
-          <div class="service-tags"><span>ERP</span><span>POS</span><span>SQL</span></div>
-        </article>
+          <article class="service-card reveal">
+            <div class="service-icon">⌘</div>
+            <h3 data-i18n="service1Title">Web Development</h3>
+            <p data-i18n="service1Text">Modern, responsive and high-performance websites, web applications and platforms.</p>
+            <div class="service-tags">HTML · CSS · JS · PHP · Laravel</div>
+          </article>
 
-        <article class="service-card reveal">
-          <div class="service-number">04</div>
-          <div class="service-icon"><i data-lucide="bot"></i></div>
-          <h3 data-i18n="serviceAI">AI & Automation</h3>
-          <p data-i18n="serviceAIDesc">Python utilities, automation workflows, AI experiments and productivity tools.</p>
-          <div class="service-tags"><span>Python</span><span>AI</span><span>Automation</span></div>
-        </article>
+          <article class="service-card reveal">
+            <div class="service-icon">◈</div>
+            <h3 data-i18n="service2Title">Android Applications</h3>
+            <p data-i18n="service2Text">Mobile experiences and cross-platform apps designed for usability and performance.</p>
+            <div class="service-tags">Flutter · Dart · Android</div>
+          </article>
 
-        <article class="service-card reveal">
-          <div class="service-number">05</div>
-          <div class="service-icon"><i data-lucide="network"></i></div>
-          <h3 data-i18n="serviceIT">IT & Networking</h3>
-          <p data-i18n="serviceITDesc">Networking, troubleshooting, technical support and infrastructure.</p>
-          <div class="service-tags"><span>Networks</span><span>Support</span><span>Infrastructure</span></div>
-        </article>
+          <article class="service-card reveal">
+            <div class="service-icon">▦</div>
+            <h3 data-i18n="service3Title">POS & ERP Systems</h3>
+            <p data-i18n="service3Text">Business systems, inventory management, sales, billing and operational tools.</p>
+            <div class="service-tags">Python · SQLite · MySQL · ERP</div>
+          </article>
 
-        <article class="service-card reveal">
-          <div class="service-number">06</div>
-          <div class="service-icon"><i data-lucide="film"></i></div>
-          <h3 data-i18n="serviceCreative">Creative & Media</h3>
-          <p data-i18n="serviceCreativeDesc">Motion graphics, video production, visual content and social media.</p>
-          <div class="service-tags"><span>Motion</span><span>Video</span><span>Design</span></div>
-        </article>
+          <article class="service-card reveal">
+            <div class="service-icon">✦</div>
+            <h3 data-i18n="service4Title">AI & Machine Learning</h3>
+            <p data-i18n="service4Text">AI-powered ideas, intelligent prototypes, data-driven applications and ML experiments.</p>
+            <div class="service-tags">Python · ML · AI · Data</div>
+          </article>
 
-        <article class="service-card reveal">
-          <div class="service-number">07</div>
-          <div class="service-icon"><i data-lucide="search"></i></div>
-          <h3 data-i18n="serviceSEO">SEO & Digital Growth</h3>
-          <p data-i18n="serviceSEODesc">Search engine optimization, technical SEO and digital visibility.</p>
-          <div class="service-tags"><span>SEO</span><span>Analytics</span><span>Content</span></div>
-        </article>
+          <article class="service-card reveal">
+            <div class="service-icon">⌁</div>
+            <h3 data-i18n="service5Title">Automation & Scripts</h3>
+            <p data-i18n="service5Text">Automating repetitive tasks, workflows, utilities and productivity solutions.</p>
+            <div class="service-tags">Python · APIs · Automation</div>
+          </article>
 
-        <article class="service-card reveal">
-          <div class="service-number">08</div>
-          <div class="service-icon"><i data-lucide="gamepad-2"></i></div>
-          <h3 data-i18n="serviceGames">Game Development</h3>
-          <p data-i18n="serviceGamesDesc">Interactive experiences, game mechanics and educational games.</p>
-          <div class="service-tags"><span>Godot</span><span>GDScript</span><span>Gaming</span></div>
-        </article>
+          <article class="service-card reveal">
+            <div class="service-icon">◉</div>
+            <h3 data-i18n="service6Title">SEO & Digital Marketing</h3>
+            <p data-i18n="service6Text">Search optimization, technical SEO, analytics and online content strategy.</p>
+            <div class="service-tags">SEO · Analytics · Content</div>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-icon">◫</div>
+            <h3 data-i18n="service7Title">IT & Networking</h3>
+            <p data-i18n="service7Text">Technical support, network infrastructure, troubleshooting and IT services.</p>
+            <div class="service-tags">Networks · Support · Systems</div>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-icon">▷</div>
+            <h3 data-i18n="service8Title">Creative Media</h3>
+            <p data-i18n="service8Text">Motion graphics, digital content, visual storytelling and promotional media.</p>
+            <div class="service-tags">Motion Graphics · Video · Design</div>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-icon">◎</div>
+            <h3 data-i18n="service9Title">Digital Solutions</h3>
+            <p data-i18n="service9Text">Custom software, technical consultation and tailored solutions for businesses.</p>
+            <div class="service-tags">Consulting · Integration · Solutions</div>
+          </article>
+
+        </div>
       </div>
     </section>
 
     <!-- PROJECTS -->
     <section class="section projects-section" id="projects">
-      <div class="section-heading reveal">
-        <div class="section-label"><span>03</span> <span data-i18n="projectsLabel">SELECTED WORK</span></div>
-        <h2 data-i18n="projectsTitle">Ideas in action.<br><span class="gradient-text">Projects that matter.</span></h2>
-        <p class="section-desc" data-i18n="projectsDesc">Experiments, applications and digital products built with purpose.</p>
-      </div>
+      <div class="container">
 
-      <div class="project-filters reveal">
-        <button class="filter-btn active" data-filter="all" data-i18n="filterAll">All</button>
-        <button class="filter-btn" data-filter="apps" data-i18n="filterApps">Applications</button>
-        <button class="filter-btn" data-filter="games" data-i18n="filterGames">Games</button>
-        <button class="filter-btn" data-filter="ai" data-i18n="filterAI">AI & Tech</button>
-      </div>
+        <div class="section-heading reveal">
+          <span class="section-label" data-i18n="projectsLabel">SELECTED WORK</span>
+          <h2 data-i18n="projectsTitle">Ideas brought <span class="gradient-text">to life.</span></h2>
+          <p data-i18n="projectsDescription">A selection of projects, experiments and digital solutions.</p>
+        </div>
 
-      <div class="projects-grid" id="projectsGrid">
+        <div class="project-filters reveal">
+          <button class="filter-btn active" data-filter="all" data-i18n="filterAll">All</button>
+          <button class="filter-btn" data-filter="software" data-i18n="filterSoftware">Software</button>
+          <button class="filter-btn" data-filter="ai" data-i18n="filterAI">AI</button>
+          <button class="filter-btn" data-filter="games" data-i18n="filterGames">Games</button>
+          <button class="filter-btn" data-filter="web" data-i18n="filterWeb">Web</button>
+        </div>
 
-        <article class="project-card project-featured reveal" data-category="games" data-project="rahal">
-          <div class="project-media">
-            <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1200&q=85" alt="Rahal game landscape" loading="lazy">
-            <div class="project-video-overlay"></div>
-            <div class="project-media-badge"><i data-lucide="gamepad-2"></i> GAME DEVELOPMENT</div>
-            <button class="project-open" aria-label="View Rahal project"><i data-lucide="arrow-up-right"></i></button>
-          </div>
-          <div class="project-info">
-            <div class="project-meta"><span>GODOT</span><span>EDUCATIONAL GAME</span></div>
-            <h3>Rahal <span class="project-ar">رحال</span></h3>
-            <p data-i18n="rahalDesc">An educational adventure exploring culture, history and geography through interactive gameplay.</p>
-            <div class="project-tech"><span>Godot</span><span>GDScript</span><span>Mobile</span></div>
-          </div>
-        </article>
+        <div class="projects-grid">
 
-        <article class="project-card reveal" data-category="apps" data-project="hub">
-          <div class="project-media">
-            <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1000&q=85" alt="PRISOFT Hub software" loading="lazy">
-            <div class="project-media-badge"><i data-lucide="monitor"></i> DESKTOP SOFTWARE</div>
-            <button class="project-open" aria-label="View PRISOFT Hub"><i data-lucide="arrow-up-right"></i></button>
-          </div>
-          <div class="project-info">
-            <div class="project-meta"><span>PYTHON</span><span>POS & WORKSPACE</span></div>
-            <h3>PRISOFT Hub</h3>
-            <p data-i18n="hubDesc">A desktop management system for workspace operations, sessions, billing and customer records.</p>
-            <div class="project-tech"><span>PySide6</span><span>SQLite</span><span>Python</span></div>
-          </div>
-        </article>
+          <article class="project-card reveal" data-category="games">
+            <div class="project-cover rahal-cover">
+              <div class="project-cover-symbol">✦</div>
+              <span class="cover-title">RAHAL</span>
+              <span class="cover-subtitle" data-i18n="rahalCover">EDUCATIONAL ADVENTURE</span>
+            </div>
+            <div class="project-info">
+              <div class="project-meta"><span>GAME DEVELOPMENT</span><span>GODOT</span></div>
+              <h3>Rahal</h3>
+              <p data-i18n="rahalText">An educational adventure game exploring culture, heritage and history through interactive gameplay.</p>
+              <button class="project-open" data-project="rahal" data-i18n="projectDetails">Explore Project ↗</button>
+            </div>
+          </article>
 
-        <article class="project-card reveal" data-category="ai" data-project="airaware">
-          <div class="project-media">
-            <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1000&q=85" alt="AirAware environment" loading="lazy">
-            <div class="project-media-badge"><i data-lucide="leaf"></i> AI / ML</div>
-            <button class="project-open" aria-label="View AirAware"><i data-lucide="arrow-up-right"></i></button>
-          </div>
-          <div class="project-info">
-            <div class="project-meta"><span>AI</span><span>ENVIRONMENT</span></div>
-            <h3>AirAware</h3>
-            <p data-i18n="airDesc">An AI and machine-learning concept focused on environmental awareness and air quality.</p>
-            <div class="project-tech"><span>Machine Learning</span><span>AI</span><span>Data</span></div>
-          </div>
-        </article>
+          <article class="project-card reveal" data-category="software">
+            <div class="project-cover hub-cover">
+              <div class="hub-window">
+                <div class="hub-window-top">PRISOFT HUB</div>
+                <div class="hub-window-content">
+                  <span>▦</span><span>◈</span><span>⌘</span>
+                </div>
+              </div>
+              <span class="cover-title">PRISOFT HUB</span>
+            </div>
+            <div class="project-info">
+              <div class="project-meta"><span>DESKTOP</span><span>PYTHON</span></div>
+              <h3>PRISOFT HUB</h3>
+              <p data-i18n="hubText">A desktop business management and POS solution built to simplify daily operations.</p>
+              <button class="project-open" data-project="hub" data-i18n="projectDetails">Explore Project ↗</button>
+            </div>
+          </article>
 
-        <article class="project-card reveal" data-category="apps" data-project="stars">
-          <div class="project-media">
-            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1000&q=85" alt="ERP dashboard" loading="lazy">
-            <div class="project-media-badge"><i data-lucide="chart-no-axes-combined"></i> ERP</div>
-            <button class="project-open" aria-label="View Stars of Hope"><i data-lucide="arrow-up-right"></i></button>
-          </div>
-          <div class="project-info">
-            <div class="project-meta"><span>BUSINESS SYSTEM</span><span>MANAGEMENT</span></div>
-            <h3>Stars of Hope ERP</h3>
-            <p data-i18n="starsDesc">ERP system concept and implementation focused on organizational and business operations.</p>
-            <div class="project-tech"><span>Web</span><span>Database</span><span>Management</span></div>
-          </div>
-        </article>
+          <article class="project-card reveal" data-category="ai">
+            <div class="project-cover air-cover">
+              <div class="air-rings"></div>
+              <span class="cover-title">AIR AWARE</span>
+              <span class="cover-subtitle">AI · ENVIRONMENT</span>
+            </div>
+            <div class="project-info">
+              <div class="project-meta"><span>AI / ML</span><span>PYTHON</span></div>
+              <h3>AirAware</h3>
+              <p data-i18n="airText">An AI and machine learning concept exploring environmental awareness and intelligent data insights.</p>
+              <button class="project-open" data-project="air" data-i18n="projectDetails">Explore Project ↗</button>
+            </div>
+          </article>
 
-        <article class="project-card reveal" data-category="apps" data-project="sudad">
-          <div class="project-media">
-            <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1000&q=85" alt="Cashier system" loading="lazy">
-            <div class="project-media-badge"><i data-lucide="receipt"></i> POS</div>
-            <button class="project-open" aria-label="View Sudad"><i data-lucide="arrow-up-right"></i></button>
-          </div>
-          <div class="project-info">
-            <div class="project-meta"><span>RETAIL</span><span>POS</span></div>
-            <h3>Sudad Cashier</h3>
-            <p data-i18n="sudadDesc">A cashier and point-of-sale software concept for streamlined retail operations.</p>
-            <div class="project-tech"><span>POS</span><span>Database</span><span>Software</span></div>
-          </div>
-        </article>
+          <article class="project-card reveal" data-category="software">
+            <div class="project-cover stars-cover">
+              <div class="stars-icon">✧</div>
+              <span class="cover-title">STARS OF HOPE</span>
+              <span class="cover-subtitle">MANAGEMENT SYSTEM</span>
+            </div>
+            <div class="project-info">
+              <div class="project-meta"><span>ERP</span><span>SOFTWARE</span></div>
+              <h3>Stars of Hope ERP</h3>
+              <p data-i18n="starsText">A management system concept for organizational processes, information and workflows.</p>
+              <button class="project-open" data-project="stars" data-i18n="projectDetails">Explore Project ↗</button>
+            </div>
+          </article>
 
-        <article class="project-card reveal" data-category="ai" data-project="automation">
-          <div class="project-media">
-            <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1000&q=85" alt="Automation" loading="lazy">
-            <div class="project-media-badge"><i data-lucide="workflow"></i> AUTOMATION</div>
-            <button class="project-open" aria-label="View automation"><i data-lucide="arrow-up-right"></i></button>
-          </div>
-          <div class="project-info">
-            <div class="project-meta"><span>PYTHON</span><span>PRODUCTIVITY</span></div>
-            <h3>Digital Automation</h3>
-            <p data-i18n="autoDesc">Scripts, utilities and workflow automation for repetitive tasks and productivity.</p>
-            <div class="project-tech"><span>Python</span><span>Scripts</span><span>Automation</span></div>
-          </div>
-        </article>
+          <article class="project-card reveal" data-category="software">
+            <div class="project-cover sudad-cover">
+              <div class="sudad-icon">▣</div>
+              <span class="cover-title">SUDAD</span>
+              <span class="cover-subtitle">SMART CASHIER</span>
+            </div>
+            <div class="project-info">
+              <div class="project-meta"><span>POS</span><span>SOFTWARE</span></div>
+              <h3>Sudad Cashier</h3>
+              <p data-i18n="sudadText">A cashier and sales management solution designed for practical business needs.</p>
+              <button class="project-open" data-project="sudad" data-i18n="projectDetails">Explore Project ↗</button>
+            </div>
+          </article>
 
-      </div>
+          <article class="project-card reveal" data-category="web">
+            <div class="project-cover web-cover">
+              <div class="web-icon">&lt;/&gt;</div>
+              <span class="cover-title">DIGITAL EXPERIENCES</span>
+              <span class="cover-subtitle">WEB · SEO · UX</span>
+            </div>
+            <div class="project-info">
+              <div class="project-meta"><span>WEB</span><span>SEO</span></div>
+              <h3 data-i18n="webProjectTitle">Web & Digital Solutions</h3>
+              <p data-i18n="webText">Website development, optimization, digital content and user-focused web solutions.</p>
+              <button class="project-open" data-project="web" data-i18n="projectDetails">Explore Project ↗</button>
+            </div>
+          </article>
 
-      <div class="projects-note reveal">
-        <i data-lucide="info"></i>
-        <span data-i18n="projectsNote">Project images and video previews can be replaced with actual screenshots and demos.</span>
-      </div>
-    </section>
-
-    <!-- PROJECT MODAL -->
-    <div class="modal" id="projectModal" aria-hidden="true">
-      <div class="modal-backdrop"></div>
-      <div class="modal-content">
-        <button class="modal-close" id="modalClose" aria-label="Close"><i data-lucide="x"></i></button>
-        <div class="modal-media" id="modalMedia"></div>
-        <div class="modal-body">
-          <div class="project-meta" id="modalMeta"></div>
-          <h2 id="modalTitle"></h2>
-          <p id="modalDescription"></p>
-          <div class="project-tech" id="modalTech"></div>
         </div>
       </div>
-    </div>
+    </section>
 
     <!-- SKILLS -->
     <section class="section skills-section" id="skills">
-      <div class="section-heading reveal">
-        <div class="section-label"><span>04</span> <span data-i18n="skillsLabel">TECHNOLOGY</span></div>
-        <h2 data-i18n="skillsTitle">Tools of my <span class="gradient-text">craft.</span></h2>
-        <p class="section-desc" data-i18n="skillsDesc">Explore the technologies and areas I work with.</p>
-      </div>
+      <div class="container">
 
-      <div class="skills-playground reveal" id="skillsPlayground">
-        <div class="skills-instruction"><i data-lucide="mouse-pointer-2"></i><span data-i18n="skillsInstruction">Drag the floating technology tokens.</span></div>
-        <div class="skills-floating" id="skillsFloating">
-          <div class="skill-token" style="--x:8%;--y:20%;--delay:0s"><span class="skill-symbol">JS</span><span>JavaScript</span></div>
-          <div class="skill-token" style="--x:23%;--y:65%;--delay:1s"><span class="skill-symbol">Py</span><span>Python</span></div>
-          <div class="skill-token" style="--x:38%;--y:24%;--delay:2s"><span class="skill-symbol">PHP</span><span>PHP</span></div>
-          <div class="skill-token" style="--x:52%;--y:70%;--delay:.5s"><span class="skill-symbol">Fl</span><span>Flutter</span></div>
-          <div class="skill-token" style="--x:68%;--y:17%;--delay:1.5s"><span class="skill-symbol">SQL</span><span>Database</span></div>
-          <div class="skill-token" style="--x:82%;--y:60%;--delay:2.5s"><span class="skill-symbol">AI</span><span>AI / ML</span></div>
-          <div class="skill-token" style="--x:72%;--y:85%;--delay:1s"><span class="skill-symbol">G</span><span>Godot</span></div>
-          <div class="skill-token" style="--x:10%;--y:85%;--delay:2s"><span class="skill-symbol">SEO</span><span>SEO</span></div>
-          <div class="skill-token" style="--x:45%;--y:8%;--delay:.7s"><span class="skill-symbol">UI</span><span>UI / UX</span></div>
-          <div class="skill-token" style="--x:90%;--y:30%;--delay:1.3s"><span class="skill-symbol">IT</span><span>Networks</span></div>
-        </div>
-      </div>
-
-      <div class="skills-categories reveal">
-        <div class="skill-category"><i data-lucide="code"></i><span>Programming</span></div>
-        <div class="skill-category"><i data-lucide="globe"></i><span>Web</span></div>
-        <div class="skill-category"><i data-lucide="smartphone"></i><span>Mobile</span></div>
-        <div class="skill-category"><i data-lucide="database"></i><span>Database</span></div>
-        <div class="skill-category"><i data-lucide="brain-circuit"></i><span>AI</span></div>
-        <div class="skill-category"><i data-lucide="network"></i><span>Networking</span></div>
-        <div class="skill-category"><i data-lucide="video"></i><span>Media</span></div>
-        <div class="skill-category"><i data-lucide="search"></i><span>SEO</span></div>
-      </div>
-    </section>
-
-    <!-- JOURNEY -->
-    <section class="section journey-section" id="journey">
-      <div class="section-heading reveal">
-        <div class="section-label"><span>05</span> <span data-i18n="journeyLabel">MY JOURNEY</span></div>
-        <h2 data-i18n="journeyTitle">Experience that <span class="gradient-text">connects.</span></h2>
-      </div>
-
-      <div class="timeline">
-        <div class="timeline-item reveal">
-          <div class="timeline-dot"></div>
-          <div class="timeline-date">2015 — 2020</div>
-          <div class="timeline-card">
-            <div class="timeline-icon"><i data-lucide="network"></i></div>
-            <h3 data-i18n="jobMada">Technical Support & Network Technician</h3>
-            <h4>Mada Internet Company</h4>
-            <p data-i18n="jobMadaDesc">Network infrastructure, router configuration, ISP troubleshooting, switches, wireless access points, server support and fiber optics.</p>
-            <div class="project-tech"><span>Networking</span><span>Technical Support</span><span>Infrastructure</span></div>
-          </div>
+        <div class="section-heading reveal">
+          <span class="section-label" data-i18n="skillsLabel">TECH STACK</span>
+          <h2 data-i18n="skillsTitle">Tools of my <span class="gradient-text">craft.</span></h2>
+          <p data-i18n="skillsDescription">Technologies and tools I work with across different domains.</p>
         </div>
 
-        <div class="timeline-item reveal">
-          <div class="timeline-dot"></div>
-          <div class="timeline-date">2020 — PRESENT</div>
-          <div class="timeline-card">
-            <div class="timeline-icon"><i data-lucide="code"></i></div>
-            <h3 data-i18n="jobDev">Full-Stack Developer & Digital Projects</h3>
-            <h4>PRISOFT / Freelance</h4>
-            <p data-i18n="jobDevDesc">Web and desktop software, applications, business systems, digital projects, automation and creative technology.</p>
-            <div class="project-tech"><span>Web</span><span>Python</span><span>Software</span></div>
-          </div>
+        <div class="skills-cloud reveal" id="skillsCloud">
+          <span class="skill-chip featured">Python</span>
+          <span class="skill-chip featured">JavaScript</span>
+          <span class="skill-chip">HTML5</span>
+          <span class="skill-chip">CSS3</span>
+          <span class="skill-chip">PHP</span>
+          <span class="skill-chip">Laravel</span>
+          <span class="skill-chip featured">Flutter</span>
+          <span class="skill-chip">Dart</span>
+          <span class="skill-chip">SQL</span>
+          <span class="skill-chip">SQLite</span>
+          <span class="skill-chip">MySQL</span>
+          <span class="skill-chip">Git</span>
+          <span class="skill-chip">GitHub</span>
+          <span class="skill-chip">REST APIs</span>
+          <span class="skill-chip">PySide6</span>
+          <span class="skill-chip">Godot</span>
+          <span class="skill-chip featured">AI / ML</span>
+          <span class="skill-chip">SEO</span>
+          <span class="skill-chip">Linux</span>
+          <span class="skill-chip">Networking</span>
+          <span class="skill-chip">Automation</span>
+          <span class="skill-chip">PowerShell</span>
+          <span class="skill-chip">WordPress</span>
+          <span class="skill-chip">Motion Graphics</span>
+          <span class="skill-chip">Adobe</span>
+          <span class="skill-chip">Data Analysis</span>
+          <span class="skill-chip">Firebase</span>
         </div>
 
-        <div class="timeline-item reveal">
-          <div class="timeline-dot"></div>
-          <div class="timeline-date" data-i18n="jobOpsDate">Project-based</div>
-          <div class="timeline-card">
-            <div class="timeline-icon"><i data-lucide="clipboard-list"></i></div>
-            <h3 data-i18n="jobOps">Operations & Data Support</h3>
-            <h4 data-i18n="jobOpsOrg">Humanitarian and local initiatives</h4>
-            <p data-i18n="jobOpsDesc">Registration, reporting, data management and operations support, including work related to displaced people and operational statistics.</p>
-            <div class="project-tech"><span>Data</span><span>Reporting</span><span>Operations</span></div>
-          </div>
-        </div>
-
-        <div class="timeline-item reveal">
-          <div class="timeline-dot"></div>
-          <div class="timeline-date">2010 — 2014</div>
-          <div class="timeline-card">
-            <div class="timeline-icon"><i data-lucide="graduation-cap"></i></div>
-            <h3 data-i18n="eduBsc">BSc Computer Information Systems</h3>
-            <h4>Al-Quds Open University</h4>
-            <p data-i18n="eduBscDesc">Bachelor's degree in Computer Information Systems.</p>
-          </div>
-        </div>
-
-        <div class="timeline-item reveal">
-          <div class="timeline-dot"></div>
-          <div class="timeline-date">2020 — 2022</div>
-          <div class="timeline-card">
-            <div class="timeline-icon"><i data-lucide="graduation-cap"></i></div>
-            <h3 data-i18n="eduDiploma">Educational Qualification Diploma</h3>
-            <h4>Al-Quds Open University</h4>
-          </div>
-        </div>
-
-        <div class="timeline-item reveal">
-          <div class="timeline-dot"></div>
-          <div class="timeline-date">2021 — 2022</div>
-          <div class="timeline-card">
-            <div class="timeline-icon"><i data-lucide="search"></i></div>
-            <h3 data-i18n="eduSEO">SEO Professional Course</h3>
-            <h4>BTI / Islamic University</h4>
-          </div>
-        </div>
-
-        <div class="timeline-item reveal">
-          <div class="timeline-dot timeline-dot-current"></div>
-          <div class="timeline-date" data-i18n="ongoing">ONGOING</div>
-          <div class="timeline-card">
-            <div class="timeline-icon"><i data-lucide="book-open"></i></div>
-            <h3 data-i18n="eduMaster">Master's Studies</h3>
-            <h4 data-i18n="eduMasterSub">Advanced Technology Studies</h4>
-            <p data-i18n="eduMasterDesc">Currently pursuing master's studies and continuing academic development.</p>
-          </div>
-        </div>
       </div>
     </section>
 
-    <!-- VIDEO / SHOWREEL -->
-    <section class="section showreel-section" id="showreel">
-      <div class="showreel-card reveal">
-        <div class="showreel-bg">
-          <div class="showreel-glow"></div>
-          <div class="showreel-grid"></div>
+    <!-- APPROACH -->
+    <section class="section approach-section">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-label" data-i18n="approachLabel">MY APPROACH</span>
+          <h2 data-i18n="approachTitle">From concept to <span class="gradient-text">reality.</span></h2>
         </div>
-        <div class="showreel-content">
-          <div class="section-label"><span>06</span> <span data-i18n="showreelLabel">CREATIVE SHOWCASE</span></div>
-          <h2 data-i18n="showreelTitle">Code. Create.<br><span class="gradient-text">Visualize.</span></h2>
-          <p data-i18n="showreelDesc">A visual collection of development, creative content, digital experiments and ideas.</p>
-          <a href="#projects" class="btn-primary magnetic">
-            <span data-i18n="showreelBtn">Explore the portfolio</span>
-            <i data-lucide="play"></i>
-          </a>
-        </div>
-        <div class="showreel-decoration">
-          <div class="showreel-ring ring1"></div>
-          <div class="showreel-ring ring2"></div>
-          <div class="showreel-ring ring3"></div>
-          <div class="showreel-center">P</div>
+
+        <div class="approach-grid">
+
+          <div class="approach-item reveal">
+            <div class="approach-number">01</div>
+            <h3 data-i18n="step1Title">Understand</h3>
+            <p data-i18n="step1Text">Discover the challenge, requirements and goals.</p>
+          </div>
+
+          <div class="approach-item reveal">
+            <div class="approach-number">02</div>
+            <h3 data-i18n="step2Title">Design</h3>
+            <p data-i18n="step2Text">Plan the architecture, experience and solution.</p>
+          </div>
+
+          <div class="approach-item reveal">
+            <div class="approach-number">03</div>
+            <h3 data-i18n="step3Title">Develop</h3>
+            <p data-i18n="step3Text">Build, test and refine the implementation.</p>
+          </div>
+
+          <div class="approach-item reveal">
+            <div class="approach-number">04</div>
+            <h3 data-i18n="step4Title">Deliver</h3>
+            <p data-i18n="step4Text">Launch, support and continuously improve.</p>
+          </div>
+
         </div>
       </div>
     </section>
 
     <!-- CONTACT -->
     <section class="section contact-section" id="contact">
-      <div class="contact-grid">
-        <div class="contact-content reveal">
-          <div class="section-label"><span>07</span> <span data-i18n="contactLabel">LET'S CONNECT</span></div>
-          <h2 data-i18n="contactTitle">Let's build something <span class="gradient-text">meaningful.</span></h2>
-          <p data-i18n="contactDesc">Have an idea, project or collaboration in mind? Let's talk about turning it into something real.</p>
+      <div class="container">
+
+        <div class="contact-box reveal">
+
+          <div class="contact-brand">
+            <img src="./assets/logo.png" alt="PRISOFT" class="contact-logo">
+            <span>PRISOFT</span>
+          </div>
+
+          <span class="section-label" data-i18n="contactLabel">LET'S CONNECT</span>
+
+          <h2 data-i18n="contactTitle">Have an idea?<br><span class="gradient-text">Let's make it happen.</span></h2>
+
+          <p data-i18n="contactText">Looking for a developer, a technical partner or a creative digital solution? Let's start a conversation.</p>
+
+          <a href="mailto:prisoft@live.com" class="button button-primary contact-button">
+            <span data-i18n="contactEmail">Get in Touch</span> ↗
+          </a>
 
           <div class="contact-links">
-            <a href="mailto:prisoft@live.com" class="contact-link">
-              <div class="contact-icon"><i data-lucide="mail"></i></div>
-              <div><small>Email</small><strong>prisoft@live.com</strong></div>
-              <i data-lucide="arrow-up-right"></i>
-            </a>
-            <a href="https://linkedin.com/in/tamerjuma/" target="_blank" class="contact-link">
-              <div class="contact-icon"><i data-lucide="linkedin"></i></div>
-              <div><small>LinkedIn</small><strong>Tamer Jomaa</strong></div>
-              <i data-lucide="arrow-up-right"></i>
-            </a>
-            <a href="https://github.com/tamerjuma" target="_blank" class="contact-link">
-              <div class="contact-icon"><i data-lucide="github"></i></div>
-              <div><small>GitHub</small><strong>tamerjuma</strong></div>
-              <i data-lucide="arrow-up-right"></i>
-            </a>
+            <a href="mailto:prisoft@live.com">Email ↗</a>
+            <a href="https://linkedin.com/in/tamerjuma/" target="_blank" rel="noopener">LinkedIn ↗</a>
+            <a href="https://github.com/tamerjuma" target="_blank" rel="noopener">GitHub ↗</a>
           </div>
-        </div>
 
-        <div class="contact-card reveal">
-          <div class="contact-card-top">
-            <div class="brand-mark">P</div>
-            <span class="contact-card-tag">PRISOFT / STUDIO</span>
-          </div>
-          <div class="contact-card-main">
-            <span data-i18n="contactCardLabel">LET'S MAKE IT HAPPEN</span>
-            <h3>PRISOFT</h3>
-            <p>For IT Solutions</p>
-          </div>
-          <div class="contact-card-bottom">
-            <span>Gaza, Palestine</span>
-            <span>© <span id="year"></span></span>
-          </div>
-          <div class="contact-card-light"></div>
         </div>
       </div>
     </section>
@@ -651,72 +547,40 @@
   </main>
 
   <footer class="footer">
-    <div class="footer-brand">
-      <div class="brand-mark">P</div>
-      <span>PRISOFT</span>
+    <div class="container footer-content">
+
+      <a href="#home" class="footer-brand">
+        <img src="./assets/logo.png" alt="PRISOFT" class="footer-logo">
+        <div>
+          <strong>PRISOFT</strong>
+          <span>FOR IT SOLUTIONS</span>
+        </div>
+      </a>
+
+      <p>© <span id="year"></span> PRISOFT · <span data-i18n="footerText">Designed & developed by Tamer Jomaa.</span></p>
+
+      <a href="#home" class="back-top">↑</a>
+
     </div>
-    <p data-i18n="footerText">Engineering digital experiences, one idea at a time.</p>
-    <div class="footer-links">
-      <a href="https://github.com/tamerjuma" target="_blank"><i data-lucide="github"></i></a>
-      <a href="https://linkedin.com/in/tamerjuma/" target="_blank"><i data-lucide="linkedin"></i></a>
-      <a href="mailto:prisoft@live.com"><i data-lucide="mail"></i></a>
-    </div>
-    <span class="footer-copy">© <span id="footerYear"></span> PRISOFT. <span data-i18n="rights">All rights reserved.</span></span>
   </footer>
 
-  <!-- AI DIGITAL PERSONA -->
-  <button class="ai-fab" id="aiFab" aria-label="AI Assistant">
-    <i data-lucide="message-circle"></i>
-    <span class="ai-fab-dot"></span>
-  </button>
-
-  <div class="ai-chat" id="aiChat">
-    <div class="ai-header">
-      <div class="ai-avatar"><i data-lucide="bot"></i></div>
-      <div>
-        <strong>PRISOFT AI</strong>
-        <small><span class="status-dot"></span> <span data-i18n="aiOnline">Digital assistant</span></small>
-      </div>
-      <button id="aiClose" class="icon-btn"><i data-lucide="x"></i></button>
-    </div>
-    <div class="ai-messages" id="aiMessages">
-      <div class="ai-message bot" data-i18n="aiWelcome">Hello! I'm PRISOFT's digital assistant. Ask me about Tamer's projects, skills or collaboration.</div>
-    </div>
-    <div class="ai-quick">
-      <button data-question="projects" data-i18n="aiQuickProjects">Projects</button>
-      <button data-question="skills" data-i18n="aiQuickSkills">Skills</button>
-      <button data-question="contact" data-i18n="aiQuickContact">Contact</button>
-    </div>
-    <form class="ai-input" id="aiForm">
-      <input type="text" id="aiInput" placeholder="Ask me anything..." autocomplete="off">
-      <button type="submit"><i data-lucide="arrow-up"></i></button>
-    </form>
-  </div>
-
-  <!-- COMMAND PALETTE -->
-  <div class="command-overlay" id="commandOverlay">
-    <div class="command-box">
-      <div class="command-search">
-        <i data-lucide="search"></i>
-        <input type="text" id="commandInput" placeholder="Search or navigate..." autocomplete="off">
-        <kbd>ESC</kbd>
-      </div>
-      <div class="command-list" id="commandList">
-        <button data-command="home"><i data-lucide="house"></i> <span data-i18n="navHome">Home</span></button>
-        <button data-command="about"><i data-lucide="user"></i> <span data-i18n="navAbout">About</span></button>
-        <button data-command="services"><i data-lucide="layers"></i> <span data-i18n="navServices">Services</span></button>
-        <button data-command="projects"><i data-lucide="briefcase-business"></i> <span data-i18n="navProjects">Projects</span></button>
-        <button data-command="skills"><i data-lucide="code"></i> <span data-i18n="navSkills">Skills</span></button>
-        <button data-command="journey"><i data-lucide="history"></i> <span data-i18n="navJourney">Journey</span></button>
-        <button data-command="contact"><i data-lucide="mail"></i> <span data-i18n="navContact">Contact</span></button>
-        <button data-command="language"><i data-lucide="languages"></i> <span data-i18n="commandLanguage">Change Language</span></button>
-      </div>
-      <div class="command-footer"><span>PRISOFT COMMAND</span><span>CTRL + K</span></div>
+  <!-- PROJECT MODAL -->
+  <div class="modal" id="projectModal" aria-hidden="true">
+    <div class="modal-overlay" id="modalOverlay"></div>
+    <div class="modal-content">
+      <button class="modal-close" id="modalClose" aria-label="Close">×</button>
+      <span class="section-label" id="modalLabel">PROJECT</span>
+      <h2 id="modalTitle"></h2>
+      <p id="modalDescription"></p>
+      <div id="modalTags" class="modal-tags"></div>
+      <a id="modalLink" href="#contact" class="button button-primary">
+        <span data-i18n="modalCTA">Discuss a similar project</span> ↗
+      </a>
     </div>
   </div>
 
-  <button class="back-top" id="backTop" aria-label="Back to top"><i data-lucide="arrow-up"></i></button>
+  <!-- Back to top -->
+  <button class="back-top-floating" id="backTop" aria-label="Back to top">↑</button>
 
-  <script src="script.js"></script>
 </body>
 </html>
