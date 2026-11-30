@@ -1610,8 +1610,8 @@ body.rtl .footer-brand span {
 }
 
 .loader img {
-    width: 75px !important;
-    height: 75px !important;
+    width: 120px !important;
+    height: 120px !important;
 }
 
 .workspace-logo {
