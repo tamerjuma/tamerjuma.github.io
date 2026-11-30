@@ -1,686 +1,1761 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#08090b">
-<meta name="description" content="PRISOFT AGENCY — A digital technology experience led by Eng. Tamer Jomaa. Software, AI, web, mobile, business systems, automation and creative digital solutions.">
-<title>PRISOFT® — Beyond Digital | Eng. Tamer Jomaa</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="PRISOFT Agency — Software Engineering, Digital Products and IT Solutions by Eng. Tamer Jomaa.">
+<title>PRISOFT AGENCY | The Work Speaks</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
-:root{
- --bg:#08090b;
- --surface:#101216;
- --surface2:#171a20;
- --white:#f4f5ef;
- --muted:#969ca3;
- --line:rgba(255,255,255,.12);
- --lime:#c9f36b;
- --purple:#a995ff;
- --gold:#d6bd83;
- --display:'Space Grotesk',sans-serif;
- --body:'Manrope',sans-serif;
- --mono:'DM Mono',monospace;
+:root {
+  --red:#d9273d;
+  --red-dark:#b91f32;
+  --ink:#171719;
+  --muted:#77777e;
+  --line:#e9e9ec;
+  --soft:#f7f7f8;
+  --pink:#fff0f2;
+  --white:#fff;
+  --max:1180px;
 }
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{background:var(--bg);color:var(--white);font-family:var(--body);overflow-x:hidden}
-a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit}
-::selection{background:var(--lime);color:#08090b}
-.wrap{width:min(1240px,calc(100% - 56px));margin:auto}
-.mono{font:10px var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
-.lime{color:var(--lime)}
-.purple{color:var(--purple)}
-#progress{position:fixed;top:0;left:0;width:0;height:2px;background:var(--lime);z-index:999}
-#pointer{position:fixed;width:9px;height:9px;border-radius:50%;background:var(--lime);pointer-events:none;z-index:1001;transform:translate(-50%,-50%);mix-blend-mode:difference}
-#pointer-ring{position:fixed;width:35px;height:35px;border:1px solid rgba(201,243,107,.65);border-radius:50%;pointer-events:none;z-index:1000;transform:translate(-50%,-50%);transition:width .25s,height .25s}
-#pointer-ring.active{width:65px;height:65px;background:rgba(201,243,107,.07)}
-.noise{position:fixed;inset:0;pointer-events:none;z-index:900;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E")}
-.loader{position:fixed;inset:0;z-index:2000;background:var(--lime);color:#08090b;display:grid;place-items:center;transition:transform 1s cubic-bezier(.8,0,.2,1)}
-.loader.out{transform:translateY(-105%)}
-.loader-content{text-align:center}
-.loader-logo{font:700 clamp(35px,8vw,85px) var(--display);letter-spacing:-.09em}
-.loader-caption{font:10px var(--mono);letter-spacing:.2em;margin-top:15px}
-.loader-bar{width:180px;height:2px;background:rgba(0,0,0,.2);margin:25px auto 0;overflow:hidden}
-.loader-bar:after{content:"";display:block;width:100%;height:100%;background:#08090b;animation:loadbar 1.3s ease-in-out}
-@keyframes loadbar{from{transform:translateX(-100%)}to{transform:translateX(0)}}
 
-.nav{position:fixed;z-index:500;top:0;width:100%;padding:21px 0;transition:.3s}
-.nav.scrolled{background:rgba(8,9,11,.88);backdrop-filter:blur(20px);border-bottom:1px solid var(--line);padding:13px 0}
-.nav-inner{display:flex;justify-content:space-between;align-items:center}
-.brand{display:flex;align-items:center;gap:10px}
-.brand-icon{width:36px;height:36px;display:grid;place-items:center;border:1px solid var(--lime);color:var(--lime);font:700 20px var(--display)}
-.brand-text{font:700 18px var(--display);letter-spacing:-1px}
-.brand-text small{display:block;font:8px var(--mono);color:var(--muted);letter-spacing:.12em;margin-top:4px}
-.nav-links{display:flex;gap:26px}
-.nav-links a{font:9px var(--mono);text-transform:uppercase;letter-spacing:.1em;color:#b4b8bd;transition:.2s}
-.nav-links a:hover{color:var(--lime)}
-.nav-action{border:1px solid var(--line);padding:11px 15px;font:9px var(--mono);text-transform:uppercase;transition:.2s}
-.nav-action:hover{background:var(--lime);color:#08090b;border-color:var(--lime)}
-.menu-btn{display:none;border:0;background:none;font-size:23px}
-
-.hero{min-height:100svh;display:flex;align-items:center;position:relative;overflow:hidden;padding:145px 0 70px}
-.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:75px 75px;mask-image:linear-gradient(to bottom,#000,transparent 90%)}
-.hero-orb{position:absolute;width:650px;height:650px;right:-150px;top:10%;border-radius:50%;background:radial-gradient(circle,rgba(169,149,255,.17),rgba(201,243,107,.035) 38%,transparent 68%);filter:blur(10px);animation:orb 9s ease-in-out infinite alternate}
-@keyframes orb{to{transform:translate(-70px,50px) scale(1.12)}}
-.hero-content{position:relative;z-index:2}
-.hero-top{display:flex;justify-content:space-between;margin-bottom:55px}
-.hero-top .mono:first-child{color:var(--lime)}
-.hero-title{font:600 clamp(65px,11.6vw,154px)/.86 var(--display);letter-spacing:-.095em;text-transform:uppercase}
-.hero-line{display:block;overflow:hidden}
-.hero-line span{display:block;transform:translateY(120%);animation:revealTitle 1.2s cubic-bezier(.16,1,.3,1) forwards}
-.hero-line:nth-child(2) span{animation-delay:.15s}
-.hero-line:nth-child(3) span{animation-delay:.3s}
-@keyframes revealTitle{to{transform:translateY(0)}}
-.stroke{-webkit-text-stroke:1px rgba(244,245,239,.75);color:transparent}
-.hero-sub{display:flex;justify-content:space-between;align-items:flex-end;gap:35px;margin-top:65px}
-.hero-intro{max-width:410px;font-size:13px;line-height:1.9;color:#b6bac0}
-.hero-intro strong{color:white}
-.hero-scroll{display:flex;align-items:center;gap:15px;font:10px var(--mono);text-transform:uppercase;color:var(--muted)}
-.hero-scroll span{width:55px;height:1px;background:var(--lime);position:relative}
-.hero-scroll span:after{content:"";position:absolute;inset:0;background:white;transform:translateX(-100%);animation:line 1.7s infinite}
-@keyframes line{to{transform:translateX(100%)}}
-.hero-location{font:9px var(--mono);color:var(--muted);text-align:right;line-height:2}
-
-.marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:17px 0;background:#0c0e11}
-.marquee-track{display:flex;width:max-content;animation:marquee 34s linear infinite}
-.marquee-item{font:11px var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:0 25px;color:#b9bec2;white-space:nowrap}
-.marquee-item i{color:var(--lime);margin-left:28px}
-@keyframes marquee{to{transform:translateX(-50%)}}
-
-.section{padding:135px 0;position:relative}
-.section-header{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:65px}
-.kicker{font:10px var(--mono);color:var(--lime);text-transform:uppercase;letter-spacing:.17em;margin-bottom:20px}
-.heading{font:600 clamp(42px,6.5vw,82px)/.98 var(--display);letter-spacing:-.075em;text-transform:uppercase}
-.heading .muted{color:#777d83}
-.header-note{max-width:280px;color:var(--muted);font-size:12px;line-height:1.9}
-.reveal{opacity:0;transform:translateY(35px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
-.reveal.visible{opacity:1;transform:translateY(0)}
-
-.story{background:#0d0f12}
-.story-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:11%;align-items:start}
-.story-quote{font:500 clamp(25px,3.6vw,43px)/1.3 var(--display);letter-spacing:-.05em}
-.story-quote span{color:var(--lime)}
-.story-copy p{color:#aeb3b9;font-size:13px;line-height:2.05;margin-bottom:22px}
-.story-copy strong{color:white}
-.founder-card{margin-top:32px;border-top:1px solid var(--line);padding-top:22px;display:flex;align-items:center;gap:16px}
-.founder-avatar{width:58px;height:58px;border:1px solid var(--lime);padding:3px;overflow:hidden;border-radius:50%}
-.founder-avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%}
-.founder-card strong{display:block;font:600 17px var(--display)}
-.founder-card small{display:block;font:9px var(--mono);color:var(--lime);margin-top:5px;letter-spacing:.1em}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:50px}
-.stat{border-top:1px solid var(--line);padding-top:18px}
-.stat strong{font:600 34px var(--display);color:var(--lime);display:block}
-.stat span{font:9px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
-
-.chapters{background:var(--bg)}
-.chapter-layout{display:grid;grid-template-columns:.7fr 1.3fr;gap:60px}
-.chapter-menu{position:sticky;top:120px;align-self:start;border-top:1px solid var(--line)}
-.chapter-btn{width:100%;background:none;border:0;border-bottom:1px solid var(--line);padding:18px 5px;text-align:left;display:flex;justify-content:space-between;align-items:center;cursor:pointer;color:#777e85;transition:.25s}
-.chapter-btn span:first-child{font:11px var(--mono);text-transform:uppercase;letter-spacing:.1em}
-.chapter-btn span:last-child{font-size:16px}
-.chapter-btn.active,.chapter-btn:hover{color:var(--lime);padding-left:14px}
-.chapter-content{min-height:400px}
-.chapter-panel{display:none;animation:panelIn .5s ease}
-.chapter-panel.active{display:block}
-@keyframes panelIn{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
-.chapter-icon{width:65px;height:65px;border:1px solid rgba(201,243,107,.3);display:grid;place-items:center;color:var(--lime);font-size:26px;margin-bottom:25px}
-.chapter-panel h3{font:600 clamp(30px,4.3vw,55px)/1.05 var(--display);letter-spacing:-.06em;margin-bottom:22px}
-.chapter-panel p{max-width:620px;color:var(--muted);font-size:13px;line-height:2}
-.chapter-tags{display:flex;flex-wrap:wrap;gap:9px;margin-top:28px}
-.chapter-tags span{font:9px var(--mono);border:1px solid var(--line);padding:9px 12px;color:#c6cbd0;text-transform:uppercase}
-.chapter-tags span:hover{background:var(--lime);color:#08090b;border-color:var(--lime)}
-
-.universe{background:#0d0f12;overflow:hidden}
-.universe-intro{max-width:650px;color:var(--muted);font-size:13px;line-height:2;margin-top:25px}
-.universe-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:55px}
-.universe-card{background:#0d0f12;padding:27px 22px;min-height:190px;transition:background .3s,transform .3s;position:relative;overflow:hidden}
-.universe-card:after{content:"";position:absolute;width:120px;height:120px;border-radius:50%;background:rgba(201,243,107,.08);filter:blur(35px);right:-60px;bottom:-60px;transition:.3s}
-.universe-card:hover{background:#171b1c;transform:translateY(-3px)}
-.universe-card:hover:after{background:rgba(201,243,107,.2)}
-.universe-card i{font-size:22px;color:var(--lime);margin-bottom:25px;position:relative;z-index:1}
-.universe-card h3{font:500 17px var(--display);margin-bottom:10px;position:relative;z-index:1}
-.universe-card p{font-size:10px;color:var(--muted);line-height:1.8;position:relative;z-index:1}
-.skill-cloud{margin-top:40px;border-top:1px solid var(--line);padding-top:25px}
-.skill-cloud-title{font:10px var(--mono);color:var(--lime);text-transform:uppercase;letter-spacing:.14em;margin-bottom:18px}
-.skill-list{display:flex;flex-wrap:wrap;gap:9px}
-.skill-list span{font:9px var(--mono);border:1px solid var(--line);padding:9px 12px;color:#c3c8ce;transition:.2s}
-.skill-list span:hover{background:var(--lime);border-color:var(--lime);color:#08090b}
-
-.projects{background:var(--bg)}
-.project-list{border-top:1px solid var(--line)}
-.project-row{display:grid;grid-template-columns:55px 1fr 1fr 45px;align-items:center;gap:22px;padding:28px 0;border-bottom:1px solid var(--line);position:relative;cursor:pointer;transition:padding .35s}
-.project-row:before{content:"";position:absolute;inset:0;background:var(--lime);transform:scaleY(0);transform-origin:bottom;transition:transform .35s}
-.project-row:hover{padding-left:20px;padding-right:20px}
-.project-row:hover:before{transform:scaleY(1)}
-.project-row>*{position:relative;z-index:1}
-.project-row:hover .project-no,.project-row:hover .project-desc,.project-row:hover .project-arrow,.project-row:hover .project-category{color:#08090b}
-.project-no{font:10px var(--mono);color:var(--muted)}
-.project-category{font:9px var(--mono);color:var(--lime);text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px}
-.project-name{font:600 clamp(23px,3.5vw,42px) var(--display);letter-spacing:-.06em;text-transform:uppercase}
-.project-desc{font-size:11px;line-height:1.8;color:var(--muted);max-width:360px}
-.project-arrow{font-size:21px;color:var(--muted);transition:transform .3s}
-.project-row:hover .project-arrow{transform:rotate(45deg)}
-.project-modal{position:fixed;inset:0;background:rgba(0,0,0,.88);backdrop-filter:blur(15px);z-index:1500;display:grid;place-items:center;padding:22px;opacity:0;visibility:hidden;transition:.3s}
-.project-modal.open{opacity:1;visibility:visible}
-.modal-card{width:min(680px,100%);background:#14171b;border:1px solid var(--line);padding:clamp(28px,5vw,55px);position:relative;transform:translateY(25px);transition:.3s}
-.project-modal.open .modal-card{transform:translateY(0)}
-.modal-close{position:absolute;right:22px;top:18px;background:none;border:0;font-size:28px;cursor:pointer}
-.modal-card h3{font:600 clamp(34px,6vw,60px) var(--display);letter-spacing:-.07em;margin:20px 0}
-.modal-card p{font-size:13px;line-height:2;color:var(--muted);margin-bottom:25px}
-.modal-tags{display:flex;flex-wrap:wrap;gap:8px}
-.modal-tags span{font:9px var(--mono);padding:9px 11px;border:1px solid var(--line);color:var(--lime)}
-
-.agency{background:#0d0f12}
-.service-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
-.service{padding:29px 25px;min-height:245px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);transition:.3s;position:relative}
-.service:hover{background:#171a1e}
-.service-number{font:10px var(--mono);color:var(--lime)}
-.service-icon{font-size:23px;color:var(--purple);margin:25px 0 20px}
-.service h3{font:500 21px var(--display);letter-spacing:-.04em;margin-bottom:12px}
-.service p{font-size:11px;color:var(--muted);line-height:1.8}
-.service-more{font:9px var(--mono);text-transform:uppercase;color:var(--lime);display:inline-block;margin-top:20px}
-.agency-note{display:flex;justify-content:space-between;gap:25px;align-items:center;margin-top:35px;padding:23px;border:1px solid var(--line)}
-.agency-note p{font-size:12px;color:var(--muted);line-height:1.8;max-width:650px}
-.agency-note i{font-size:30px;color:var(--lime)}
-
-.timeline{background:var(--bg)}
-.timeline-grid{display:grid;grid-template-columns:1fr 1fr;gap:90px}
-.timeline-item{border-left:1px solid var(--line);padding:0 0 35px 25px;position:relative}
-.timeline-item:before{content:"";position:absolute;width:7px;height:7px;border-radius:50%;background:var(--lime);left:-4px;top:5px}
-.timeline-date{font:10px var(--mono);color:var(--lime);margin-bottom:11px}
-.timeline-item h3{font:500 21px var(--display);margin-bottom:7px}
-.timeline-place{font-size:11px;color:#d2d3d5;margin-bottom:12px}
-.timeline-item p{font-size:11px;line-height:1.9;color:var(--muted);max-width:440px}
-.education-item{padding:22px 0;border-bottom:1px solid var(--line)}
-.education-item:first-child{border-top:1px solid var(--line)}
-.education-item .timeline-date{margin:0}
-.education-item h3{font:500 18px var(--display);margin:9px 0 5px}
-.education-item p{font-size:11px;color:var(--muted)}
-
-.contact{padding:110px 0 35px}
-.contact-panel{position:relative;overflow:hidden;padding:clamp(35px,8vw,95px);border:1px solid var(--line);background:radial-gradient(ellipse at 85% 10%,rgba(169,149,255,.16),transparent 42%),#111419}
-.contact-panel:after{content:"P.";position:absolute;right:-.04em;bottom:-.42em;font:700 clamp(200px,40vw,470px)/1 var(--display);letter-spacing:-.12em;color:rgba(255,255,255,.025);pointer-events:none}
-.contact-panel>*{position:relative;z-index:1}
-.contact-title{font:600 clamp(52px,9vw,116px)/.9 var(--display);letter-spacing:-.09em;text-transform:uppercase;margin:25px 0 35px}
-.contact-title span{color:var(--lime)}
-.contact-bottom{display:flex;justify-content:space-between;align-items:flex-end;gap:25px}
-.contact-bottom p{font-size:12px;line-height:1.9;color:var(--muted);max-width:390px}
-.email{font:500 clamp(17px,2vw,23px) var(--display);border-bottom:1px solid var(--lime);padding-bottom:9px}
-.socials{display:flex;gap:10px;margin-top:35px}
-.socials a{width:38px;height:38px;border:1px solid var(--line);display:grid;place-items:center;color:var(--muted);transition:.2s}
-.socials a:hover{color:#08090b;background:var(--lime);border-color:var(--lime)}
-.footer{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;border-top:1px solid var(--line);padding:24px 0;margin-top:35px}
-.footer span,.footer a{font:9px var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
-.footer a:hover{color:var(--lime)}
-
-@media(max-width:900px){
-.wrap{width:calc(100% - 40px)}
-.nav-links{gap:14px}
-.nav-links a{font-size:8px}
-.chapter-layout{gap:35px}
-.universe-grid{grid-template-columns:repeat(2,1fr)}
+* {box-sizing:border-box}
+html {scroll-behavior:smooth}
+body {
+  margin:0;
+  background:#fff;
+  color:var(--ink);
+  font-family:"Manrope",Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
 }
-@media(max-width:650px){
-.wrap{width:calc(100% - 34px)}
-#pointer,#pointer-ring{display:none}
-.nav{padding:16px 0}
-.nav-links{display:none;position:absolute;top:65px;left:17px;right:17px;background:#14171b;border:1px solid var(--line);padding:23px;flex-direction:column;gap:20px}
-.nav-links.open{display:flex}
-.nav-links a{font-size:11px}
-.nav-action{display:none}
-.menu-btn{display:block}
-.hero{min-height:90svh;padding:120px 0 55px}
-.hero-top{margin-bottom:40px}
-.hero-title{font-size:clamp(57px,14vw,88px)}
-.hero-sub{align-items:flex-start;flex-direction:column;margin-top:42px}
-.hero-location{display:none}
-.section{padding:90px 0}
-.section-header{display:block;margin-bottom:40px}
-.header-note{margin-top:18px}
-.story-grid{grid-template-columns:1fr;gap:38px}
-.stats{gap:10px}
-.stat strong{font-size:27px}
-.chapter-layout{grid-template-columns:1fr;gap:30px}
-.chapter-menu{position:static;display:grid;grid-template-columns:1fr 1fr}
-.chapter-btn{padding:14px 4px}
-.chapter-content{min-height:350px}
-.universe-grid{grid-template-columns:1fr 1fr}
-.universe-card{padding:20px 15px;min-height:180px}
-.project-row{grid-template-columns:30px 1fr 25px;gap:10px;padding:23px 0}
-.project-desc{display:none}
-.project-name{font-size:25px}
-.project-arrow{grid-column:3}
-.service-grid{grid-template-columns:1fr}
-.service{min-height:0;padding:25px 20px}
-.service-icon{margin:18px 0 12px}
-.agency-note{align-items:flex-start}
-.timeline-grid{grid-template-columns:1fr;gap:45px}
-.contact{padding-top:85px}
-.contact-bottom{flex-direction:column;align-items:flex-start}
-.contact-title{font-size:clamp(48px,13vw,78px)}
-.footer span:nth-child(2){display:none}
+body.ar {font-family:"Cairo",Arial,sans-serif}
+a {color:inherit;text-decoration:none}
+button {font:inherit}
+.wrap {width:min(var(--max),calc(100% - 48px));margin:auto}
+
+.topline {
+  height:4px;
+  background:linear-gradient(90deg,var(--red),#ff8994);
 }
-@media(prefers-reduced-motion:reduce){
-*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
-.reveal{opacity:1;transform:none}
+
+/* NAVIGATION */
+
+header {
+  position:sticky;
+  top:0;
+  z-index:30;
+  background:rgba(255,255,255,.93);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid rgba(0,0,0,.06);
+}
+
+.nav {
+  height:78px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:24px;
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:11px;
+  font-weight:900;
+  letter-spacing:-1px;
+  font-family:"Space Grotesk",sans-serif;
+}
+
+.brandmark {
+  width:38px;
+  height:38px;
+  border-radius:12px;
+  background:var(--red);
+  color:#fff;
+  display:grid;
+  place-items:center;
+  font-weight:900;
+  font-size:18px;
+  box-shadow:0 7px 18px #d9273d35;
+}
+
+.brand small {
+  display:block;
+  font:700 9px "Manrope",sans-serif;
+  letter-spacing:2px;
+  color:#888;
+  margin-top:2px;
+}
+
+.navlinks {
+  display:flex;
+  align-items:center;
+  gap:29px;
+  font-size:12px;
+  font-weight:800;
+  color:#555;
+}
+
+.navlinks a:hover {color:var(--red)}
+
+.navright {
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.lang {
+  border:1px solid var(--line);
+  background:#fff;
+  border-radius:30px;
+  padding:9px 13px;
+  font-size:11px;
+  font-weight:900;
+  cursor:pointer;
+}
+
+.contact-pill {
+  background:var(--ink);
+  color:white;
+  padding:12px 18px;
+  border-radius:30px;
+  font-size:11px;
+  font-weight:800;
+  transition:.2s;
+}
+
+.contact-pill:hover {
+  background:var(--red);
+  transform:translateY(-2px);
+}
+
+.menu-btn {
+  display:none;
+  border:0;
+  background:none;
+  font-size:24px;
+  cursor:pointer;
+}
+
+/* HERO */
+
+.hero {
+  padding:100px 0 80px;
+  position:relative;
+  overflow:hidden;
+}
+
+.hero:before {
+  content:"";
+  position:absolute;
+  width:570px;
+  height:570px;
+  border:1px solid #f4d9dd;
+  border-radius:50%;
+  right:-230px;
+  top:-210px;
+  box-shadow:
+    0 0 0 55px #fff8f9,
+    0 0 0 56px #f7e8ea,
+    0 0 0 115px #fffafb,
+    0 0 0 116px #f8edef;
+  pointer-events:none;
+}
+
+.hero-grid {
+  display:grid;
+  grid-template-columns:1.25fr .75fr;
+  align-items:center;
+  gap:55px;
+  position:relative;
+}
+
+.eyebrow {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:var(--red);
+  font-size:11px;
+  font-weight:900;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+
+.eyebrow:before {
+  content:"";
+  width:26px;
+  height:2px;
+  background:var(--red);
+}
+
+h1 {
+  font:700 clamp(56px,8vw,105px)/.98 "Space Grotesk",sans-serif;
+  letter-spacing:-7px;
+  margin:26px 0 24px;
+  max-width:780px;
+}
+
+h1 span {color:var(--red)}
+
+.hero-copy {
+  font-size:16px;
+  line-height:1.9;
+  color:#666;
+  max-width:560px;
+}
+
+.hero-actions {
+  display:flex;
+  align-items:center;
+  gap:14px;
+  margin-top:32px;
+  flex-wrap:wrap;
+}
+
+.btn {
+  display:inline-flex;
+  align-items:center;
+  gap:12px;
+  padding:16px 22px;
+  border-radius:5px;
+  font-size:12px;
+  font-weight:900;
+  transition:.25s;
+  border:1px solid var(--ink);
+}
+
+.btn.primary {
+  background:var(--red);
+  border-color:var(--red);
+  color:#fff;
+  box-shadow:0 12px 24px #d9273d26;
+}
+
+.btn.primary:hover {
+  background:var(--red-dark);
+  transform:translateY(-3px);
+}
+
+.btn.secondary:hover {
+  border-color:var(--red);
+  color:var(--red);
+}
+
+.hero-note {
+  font-size:10px;
+  color:#999;
+  letter-spacing:1px;
+  margin-top:34px;
+  font-weight:800;
+}
+
+.hero-art {
+  min-height:390px;
+  display:grid;
+  place-items:center;
+  position:relative;
+}
+
+.orbit {
+  width:320px;
+  height:320px;
+  border:1px solid #f0cbd0;
+  border-radius:50%;
+  position:relative;
+  display:grid;
+  place-items:center;
+}
+
+.orbit:before,.orbit:after {
+  content:"";
+  position:absolute;
+  border:1px dashed #edc4ca;
+  border-radius:50%;
+  inset:28px;
+}
+
+.orbit:after {
+  inset:65px;
+  border-style:solid;
+}
+
+.core {
+  width:150px;
+  height:150px;
+  background:var(--red);
+  border-radius:38px;
+  transform:rotate(-9deg);
+  display:grid;
+  place-items:center;
+  color:white;
+  font:700 58px "Space Grotesk";
+  box-shadow:0 25px 55px #d9273d40;
+}
+
+.float-tag {
+  position:absolute;
+  background:#fff;
+  border:1px solid var(--line);
+  box-shadow:0 12px 35px #1616160c;
+  padding:12px 15px;
+  border-radius:8px;
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:.5px;
+}
+
+.tag-a {top:43px;right:-12px}
+.tag-b {bottom:45px;left:-22px}
+.tag-c {top:50%;left:-38px;color:var(--red)}
+
+.scroll-cue {
+  position:absolute;
+  bottom:20px;
+  left:50%;
+  font-size:9px;
+  letter-spacing:2px;
+  color:#aaa;
+  font-weight:900;
+  transform:translateX(-50%);
+}
+
+/* MARQUEE */
+
+.marquee {
+  background:var(--ink);
+  color:white;
+  overflow:hidden;
+  padding:17px 0;
+  white-space:nowrap;
+}
+
+.marquee-track {
+  display:flex;
+  gap:38px;
+  width:max-content;
+  animation:marquee 28s linear infinite;
+  font:700 12px "Space Grotesk";
+  letter-spacing:2px;
+}
+
+.marquee b {color:#ff6878}
+
+@keyframes marquee {
+  to {transform:translateX(-50%)}
+}
+
+/* GENERAL SECTIONS */
+
+section {padding:105px 0}
+
+.section-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:25px;
+  margin-bottom:48px;
+}
+
+.kicker {
+  font-size:10px;
+  color:var(--red);
+  font-weight:900;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+
+.section-title {
+  font:700 clamp(34px,5vw,58px)/1.08 "Space Grotesk";
+  letter-spacing:-3px;
+  margin:13px 0 0;
+}
+
+.section-desc {
+  max-width:390px;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.8;
+}
+
+/* ABOUT */
+
+.about-grid {
+  display:grid;
+  grid-template-columns:.85fr 1.15fr;
+  gap:80px;
+  align-items:start;
+}
+
+.about-card {
+  background:var(--pink);
+  padding:34px;
+  border-radius:10px;
+  position:relative;
+  overflow:hidden;
+  min-height:330px;
+}
+
+.about-card:after {
+  content:"P";
+  position:absolute;
+  font:900 270px "Space Grotesk";
+  color:#d9273d0b;
+  right:0;
+  bottom:-95px;
+}
+
+.profile {
+  display:flex;
+  align-items:center;
+  gap:17px;
+  position:relative;
+  z-index:1;
+}
+
+.avatar {
+  width:68px;
+  height:68px;
+  border-radius:50%;
+  object-fit:cover;
+  border:3px solid white;
+}
+
+.profile strong {display:block;font-size:15px}
+.profile small {display:block;color:#888;font-size:10px;margin-top:5px}
+
+.quote {
+  font:600 25px/1.5 "Space Grotesk";
+  letter-spacing:-.7px;
+  margin:34px 0 18px;
+  position:relative;
+  z-index:1;
+}
+
+.quote span {color:var(--red)}
+
+.about-text {
+  color:#666;
+  font-size:14px;
+  line-height:2;
+}
+
+.stats {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+  margin-top:34px;
+}
+
+.stat {
+  border-top:2px solid var(--red);
+  padding-top:14px;
+}
+
+.stat strong {
+  display:block;
+  font:700 30px "Space Grotesk";
+}
+
+.stat span {
+  font-size:10px;
+  color:#888;
+  font-weight:800;
+}
+
+/* EXPERTISE */
+
+.chapters {background:var(--soft)}
+
+.chapter-layout {
+  display:grid;
+  grid-template-columns:.7fr 1.3fr;
+  gap:55px;
+}
+
+.chapter-tabs {
+  display:flex;
+  flex-direction:column;
+  border-top:1px solid #ddd;
+}
+
+.chapter-tab {
+  padding:20px 5px;
+  border:0;
+  border-bottom:1px solid #ddd;
+  background:transparent;
+  text-align:left;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  color:#999;
+  font-weight:800;
+  cursor:pointer;
+}
+
+.chapter-tab.active {color:var(--red)}
+.chapter-tab span:last-child {font-size:10px}
+
+.chapter-panel {
+  background:#fff;
+  border:1px solid var(--line);
+  padding:40px;
+  border-radius:8px;
+  min-height:260px;
+}
+
+.chapter-panel .number {
+  font:700 12px "Space Grotesk";
+  color:var(--red);
+}
+
+.chapter-panel h3 {
+  font:700 30px "Space Grotesk";
+  margin:18px 0;
+}
+
+.chapter-panel p {
+  font-size:13px;
+  line-height:1.9;
+  color:#777;
+  max-width:650px;
+}
+
+/* TECHNOLOGY */
+
+.tech-grid {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+}
+
+.tech {
+  border:1px solid var(--line);
+  padding:22px 20px;
+  min-height:105px;
+  transition:.25s;
+  border-radius:5px;
+}
+
+.tech:hover {
+  border-color:var(--red);
+  transform:translateY(-4px);
+  box-shadow:0 15px 30px #11110a;
+}
+
+.tech .symbol {
+  font:700 20px "Space Grotesk";
+  color:var(--red);
+}
+
+.tech strong {
+  display:block;
+  margin-top:13px;
+  font-size:12px;
+}
+
+.tech small {
+  color:#999;
+  font-size:10px;
+}
+
+/* PROJECTS */
+
+.projects {
+  background:#171719;
+  color:#fff;
+}
+
+.projects .section-desc {color:#aaa}
+.projects .section-title {color:#fff}
+
+.project-list {border-top:1px solid #39393d}
+
+.project {
+  display:grid;
+  grid-template-columns:70px 1fr 1.1fr 45px;
+  gap:20px;
+  align-items:center;
+  padding:26px 8px;
+  border-bottom:1px solid #39393d;
+  cursor:pointer;
+  transition:.25s;
+}
+
+.project:hover {
+  background:#222225;
+  padding-left:18px;
+  padding-right:18px;
+}
+
+.project-no {
+  font:700 12px "Space Grotesk";
+  color:#777;
+}
+
+.project h3 {
+  font:600 23px "Space Grotesk";
+  margin:0;
+}
+
+.project p {
+  font-size:11px;
+  color:#999;
+  line-height:1.7;
+  margin:0;
+}
+
+.project .arrow {
+  width:38px;
+  height:38px;
+  border:1px solid #555;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  color:#fff;
+}
+
+.project:hover .arrow {
+  background:var(--red);
+  border-color:var(--red);
+}
+
+.project-tags {
+  font-size:9px;
+  color:#ff8793;
+  letter-spacing:1px;
+  margin-top:7px;
+  font-weight:900;
+}
+
+/* SERVICES */
+
+.services-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+}
+
+.service {
+  border:1px solid var(--line);
+  padding:29px;
+  min-height:205px;
+  position:relative;
+  transition:.25s;
+}
+
+.service:hover {
+  border-color:var(--red);
+  background:#fffafb;
+  transform:translateY(-4px);
+}
+
+.service .ico {
+  width:42px;
+  height:42px;
+  background:var(--pink);
+  color:var(--red);
+  display:grid;
+  place-items:center;
+  border-radius:10px;
+  font-size:19px;
+}
+
+.service h3 {
+  font:700 18px "Space Grotesk";
+  margin:22px 0 10px;
+}
+
+.service p {
+  font-size:11px;
+  line-height:1.8;
+  color:#888;
+  margin:0;
+}
+
+/* TIMELINE */
+
+.timeline {background:var(--soft)}
+
+.timeline-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:60px;
+}
+
+.timeline h3 {
+  font:700 22px "Space Grotesk";
+  margin:0 0 25px;
+}
+
+.time-item {
+  padding:0 0 26px 22px;
+  border-left:1px solid #ddd;
+  position:relative;
+}
+
+.time-item:before {
+  content:"";
+  position:absolute;
+  left:-5px;
+  top:4px;
+  width:9px;
+  height:9px;
+  background:var(--red);
+  border-radius:50%;
+}
+
+.time-item small {
+  font-size:10px;
+  color:var(--red);
+  font-weight:900;
+  letter-spacing:1px;
+}
+
+.time-item strong {
+  display:block;
+  font-size:14px;
+  margin:8px 0 5px;
+}
+
+.time-item p {
+  font-size:11px;
+  color:#888;
+  line-height:1.7;
+  margin:0;
+}
+
+/* CONTACT */
+
+.contact {padding:100px 0}
+
+.contact-box {
+  background:var(--red);
+  color:#fff;
+  padding:65px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:30px;
+  position:relative;
+  overflow:hidden;
+  border-radius:8px;
+}
+
+.contact-box:after {
+  content:"LET'S";
+  position:absolute;
+  font:900 190px "Space Grotesk";
+  color:#ffffff0d;
+  right:20%;
+  bottom:-70px;
+}
+
+.contact-box h2 {
+  font:700 clamp(36px,5vw,62px)/1.05 "Space Grotesk";
+  letter-spacing:-3px;
+  margin:13px 0;
+}
+
+.contact-box p {
+  font-size:12px;
+  color:#ffe2e5;
+}
+
+.contact-box .btn {
+  background:#fff;
+  color:var(--red);
+  border-color:#fff;
+  position:relative;
+  z-index:1;
+  white-space:nowrap;
+}
+
+.contact-box .btn:hover {
+  background:var(--ink);
+  color:white;
+  border-color:var(--ink);
+}
+
+/* FOOTER */
+
+footer {
+  padding:28px 0;
+  border-top:1px solid var(--line);
+}
+
+.footer-row {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+}
+
+.footer-note {
+  font-size:10px;
+  color:#999;
+}
+
+.socials {
+  display:flex;
+  gap:18px;
+  font-size:11px;
+  font-weight:800;
+}
+
+.socials a:hover {color:var(--red)}
+
+/* PROJECT MODAL */
+
+.modal {
+  position:fixed;
+  inset:0;
+  background:#101014b8;
+  z-index:60;
+  display:none;
+  place-items:center;
+  padding:20px;
+}
+
+.modal.open {display:grid}
+
+.modal-card {
+  background:white;
+  color:var(--ink);
+  width:min(620px,100%);
+  padding:38px;
+  border-radius:10px;
+  position:relative;
+}
+
+.modal-close {
+  position:absolute;
+  right:18px;
+  top:15px;
+  border:0;
+  background:none;
+  font-size:25px;
+  cursor:pointer;
+}
+
+.modal-card .kicker {margin-top:12px}
+
+.modal-card h2 {
+  font:700 34px "Space Grotesk";
+  margin:12px 0;
+}
+
+.modal-card p {
+  font-size:13px;
+  line-height:1.9;
+  color:#777;
+}
+
+.modal-tech {
+  font-size:10px;
+  color:var(--red);
+  font-weight:900;
+  letter-spacing:1px;
+}
+
+/* ANIMATION */
+
+.reveal {
+  opacity:0;
+  transform:translateY(22px);
+  transition:opacity .7s,transform .7s;
+}
+
+.reveal.visible {
+  opacity:1;
+  transform:none;
+}
+
+/* ARABIC */
+
+.ar {direction:rtl}
+
+.ar h1,
+.ar .section-title,
+.ar .quote,
+.ar .chapter-panel h3,
+.ar .project h3,
+.ar .service h3,
+.ar .timeline h3,
+.ar .contact-box h2 {
+  font-family:"Cairo",sans-serif;
+  letter-spacing:0;
+}
+
+.ar .brand,
+.ar .eyebrow,
+.ar .kicker,
+.ar .btn,
+.ar .navlinks,
+.ar .contact-pill {
+  font-family:"Cairo",sans-serif;
+  letter-spacing:0;
+}
+
+.ar .eyebrow:before {display:none}
+
+.ar .eyebrow:after {
+  content:"";
+  width:26px;
+  height:2px;
+  background:var(--red);
+}
+
+.ar .hero:before {
+  right:auto;
+  left:-230px;
+}
+
+.ar .float-tag.tag-a {
+  right:auto;
+  left:-12px;
+}
+
+.ar .float-tag.tag-b {
+  left:auto;
+  right:-22px;
+}
+
+.ar .float-tag.tag-c {
+  left:auto;
+  right:-38px;
+}
+
+.ar .chapter-tab {text-align:right}
+
+.ar .time-item {
+  padding:0 22px 26px 0;
+  border-left:0;
+  border-right:1px solid #ddd;
+}
+
+.ar .time-item:before {
+  left:auto;
+  right:-5px;
+}
+
+.ar .contact-box:after {
+  right:auto;
+  left:20%;
+}
+
+.ar .project:hover {
+  padding-left:8px;
+  padding-right:18px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:850px) {
+  .navlinks {
+    display:none;
+    position:absolute;
+    top:78px;
+    left:0;
+    right:0;
+    background:#fff;
+    padding:20px 24px;
+    border-bottom:1px solid var(--line);
+    flex-direction:column;
+    align-items:flex-start;
+  }
+
+  .navlinks.show {display:flex}
+  .menu-btn {display:block}
+  .contact-pill {display:none}
+
+  .hero {padding:75px 0 65px}
+
+  .hero-grid {
+    grid-template-columns:1fr;
+  }
+
+  .hero-art {min-height:290px}
+  .orbit {width:250px;height:250px}
+  .core {width:120px;height:120px;font-size:45px}
+
+  .section-head {display:block}
+  .section-desc {margin-top:18px}
+
+  .about-grid,
+  .chapter-layout,
+  .timeline-grid {
+    grid-template-columns:1fr;
+    gap:30px;
+  }
+
+  .tech-grid {grid-template-columns:repeat(2,1fr)}
+  .services-grid {grid-template-columns:repeat(2,1fr)}
+
+  .project {
+    grid-template-columns:35px 1fr 35px;
+  }
+
+  .project p {
+    grid-column:2;
+    grid-row:2;
+  }
+
+  .project .arrow {
+    grid-column:3;
+    grid-row:1/3;
+  }
+
+  .contact-box {
+    padding:40px;
+    display:block;
+  }
+
+  .contact-box .btn {margin-top:18px}
+
+  .ar .project:hover {
+    padding-left:18px;
+    padding-right:8px;
+  }
+}
+
+@media(max-width:520px) {
+  .wrap {width:min(var(--max),calc(100% - 32px))}
+  .nav {height:68px}
+  .brand {font-size:13px}
+  .navlinks {top:68px}
+
+  h1 {
+    font-size:59px;
+    letter-spacing:-4px;
+  }
+
+  .hero-copy {font-size:14px}
+  .hero-art {min-height:250px}
+  .orbit {width:215px;height:215px}
+  .core {width:100px;height:100px;font-size:38px}
+
+  .tag-a {right:-20px}
+  .tag-b {left:-18px}
+  .tag-c {left:-20px}
+
+  .ar .tag-a {right:auto;left:-20px}
+  .ar .tag-b {left:auto;right:-18px}
+  .ar .tag-c {left:auto;right:-20px}
+
+  section {padding:75px 0}
+  .section-title {letter-spacing:-2px}
+
+  .stats {gap:8px}
+  .stat strong {font-size:24px}
+
+  .about-card {padding:25px}
+  .quote {font-size:21px}
+  .chapter-panel {padding:25px}
+
+  .tech-grid {gap:8px}
+  .tech {
+    padding:16px;
+    min-height:95px;
+  }
+
+  .services-grid {grid-template-columns:1fr}
+  .service {min-height:170px}
+
+  .project {
+    gap:10px;
+    padding:22px 0;
+  }
+
+  .project h3 {font-size:18px}
+
+  .contact-box {padding:30px 24px}
+
+  .footer-row {
+    align-items:flex-start;
+    flex-direction:column;
+  }
+
+  .modal-card {padding:28px 22px}
+  .ar h1 {font-size:54px}
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*:before,*:after {
+    scroll-behavior:auto!important;
+    animation:none!important;
+    transition:none!important;
+  }
+
+  .reveal {
+    opacity:1;
+    transform:none;
+  }
 }
 </style>
 </head>
 
 <body>
-<div id="progress"></div>
-<div id="pointer"></div>
-<div id="pointer-ring"></div>
-<div class="noise"></div>
 
-<div class="loader" id="loader">
- <div class="loader-content">
-  <div class="loader-logo">PRISOFT<span>®</span></div>
-  <div class="loader-caption">A DIFFERENT KIND OF DIGITAL EXPERIENCE</div>
-  <div class="loader-bar"></div>
- </div>
+<div class="topline"></div>
+
+<header>
+<div class="wrap nav">
+
+<a class="brand" href="#home">
+  <span class="brandmark">P</span>
+  <span>PRISOFT<small>AGENCY · IT SOLUTIONS</small></span>
+</a>
+
+<nav class="navlinks" id="navlinks">
+  <a href="#about" data-en="ABOUT" data-ar="من نحن">ABOUT</a>
+  <a href="#expertise" data-en="EXPERTISE" data-ar="الخبرات">EXPERTISE</a>
+  <a href="#work" data-en="SELECTED WORK" data-ar="أعمال مختارة">SELECTED WORK</a>
+  <a href="#services" data-en="SERVICES" data-ar="الخدمات">SERVICES</a>
+  <a href="#journey" data-en="JOURNEY" data-ar="المسيرة">JOURNEY</a>
+</nav>
+
+<div class="navright">
+  <button class="lang" id="langBtn">عربي</button>
+  <a class="contact-pill" href="#contact" data-en="LET'S TALK ↗" data-ar="لنتحدث ↗">LET'S TALK ↗</a>
+  <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
 </div>
 
-<header class="nav" id="nav">
- <div class="wrap nav-inner">
-  <a href="#home" class="brand">
-   <span class="brand-icon">P.</span>
-   <span class="brand-text">PRISOFT<small>AGENCY · IT SOLUTIONS</small></span>
-  </a>
-  <nav class="nav-links" id="navLinks">
-   <a href="#story">The Engineer</a>
-   <a href="#chapters">Explore</a>
-   <a href="#universe">Technology</a>
-   <a href="#projects">Projects</a>
-   <a href="#agency">The Agency</a>
-  </nav>
-  <a href="#contact" class="nav-action">Start a project ↗</a>
-  <button class="menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
- </div>
+</div>
 </header>
 
 <main>
+
+<!-- HERO -->
+
 <section class="hero" id="home">
- <div class="hero-grid"></div>
- <div class="hero-orb"></div>
- <div class="wrap hero-content">
-  <div class="hero-top">
-   <span class="mono">Independent digital technology agency</span>
-   <span class="mono">Gaza · Palestine / Est. PRISOFT</span>
-  </div>
-  <h1 class="hero-title">
-   <span class="hero-line"><span>Beyond</span></span>
-   <span class="hero-line"><span class="stroke">The</span></span>
-   <span class="hero-line"><span>Ordinary<span class="lime">.</span></span></span>
-  </h1>
-  <div class="hero-sub">
-   <p class="hero-intro">
-    <strong>PRISOFT AGENCY</strong> is where technology meets imagination.
-    Led by <strong>Eng. Tamer Jomaa</strong>, we explore ideas, engineer
-    solutions and create digital experiences that move businesses forward.
-   </p>
-   <a href="#story" class="hero-scroll">Begin the journey <span></span> ↓</a>
-   <div class="hero-location">SOFTWARE / SYSTEMS / AUTOMATION<br>CREATIVITY / DIGITAL GROWTH</div>
-  </div>
- </div>
+<div class="wrap hero-grid">
+
+<div class="reveal">
+
+<div class="eyebrow" data-en="INDEPENDENT DIGITAL AGENCY" data-ar="وكالة رقمية مستقلة">
+INDEPENDENT DIGITAL AGENCY
+</div>
+
+<h1 data-en="The work<br><span>speaks.</span>" data-ar="الأعمال<br><span>تتحدث.</span>">
+The work<br><span>speaks.</span>
+</h1>
+
+<p class="hero-copy"
+data-en="We turn ideas into useful digital experiences. From software engineering and web platforms to automation and creative technology — thoughtful solutions, built to make a difference."
+data-ar="نحوّل الأفكار إلى تجارب رقمية مفيدة. من هندسة البرمجيات والمنصات الإلكترونية إلى الأتمتة والتقنيات الإبداعية؛ نصنع حلولاً مدروسة تُحدث فرقاً حقيقياً.">
+We turn ideas into useful digital experiences. From software engineering and web platforms to automation and creative technology — thoughtful solutions, built to make a difference.
+</p>
+
+<div class="hero-actions">
+<a class="btn primary" href="#work" data-en="EXPLORE OUR WORK ↗" data-ar="اكتشف أعمالنا ↗">EXPLORE OUR WORK ↗</a>
+<a class="btn secondary" href="#contact" data-en="START A PROJECT" data-ar="ابدأ مشروعاً">START A PROJECT</a>
+</div>
+
+<div class="hero-note"
+data-en="DESIGN WITH PURPOSE. ENGINEERED WITH CARE."
+data-ar="تصميم بهدف. وهندسة بعناية.">
+DESIGN WITH PURPOSE. ENGINEERED WITH CARE.
+</div>
+
+</div>
+
+<div class="hero-art reveal">
+<div class="orbit">
+  <div class="core">P.</div>
+  <div class="float-tag tag-a">SOFTWARE / DIGITAL</div>
+  <div class="float-tag tag-b">IDEAS → IMPACT</div>
+  <div class="float-tag tag-c">EST. WITH PURPOSE</div>
+</div>
+</div>
+
+</div>
+<div class="scroll-cue" data-en="SCROLL TO EXPLORE ↓" data-ar="مرر للاستكشاف ↓">SCROLL TO EXPLORE ↓</div>
 </section>
 
-<div class="marquee"><div class="marquee-track">
- <span class="marquee-item">Ideas <i>✳</i></span>
- <span class="marquee-item">Engineering <i>✳</i></span>
- <span class="marquee-item">Innovation <i>✳</i></span>
- <span class="marquee-item">Software <i>✳</i></span>
- <span class="marquee-item">Intelligence <i>✳</i></span>
- <span class="marquee-item">Creativity <i>✳</i></span>
- <span class="marquee-item">Ideas <i>✳</i></span>
- <span class="marquee-item">Engineering <i>✳</i></span>
- <span class="marquee-item">Innovation <i>✳</i></span>
- <span class="marquee-item">Software <i>✳</i></span>
- <span class="marquee-item">Intelligence <i>✳</i></span>
- <span class="marquee-item">Creativity <i>✳</i></span>
-</div></div>
+<!-- MARQUEE -->
 
-<section class="section story" id="story">
- <div class="wrap">
-  <div class="section-header reveal">
-   <div><div class="kicker">01 / Behind the technology</div>
-   <h2 class="heading">Every solution<br>has a <span class="muted">story.</span></h2></div>
-   <p class="header-note">Before the code, there is a question. Before the product, there is an idea. Meet the engineer behind PRISOFT.</p>
-  </div>
-  <div class="story-grid">
-   <div class="story-quote reveal">
-    "I believe technology is not just about building software. It is about <span>solving problems</span> that matter."
-   </div>
-   <div class="story-copy reveal">
-    <p>I'm <strong>Eng. Tamer Jomaa</strong>, a Palestinian developer and technology enthusiast with a background in Computer Information Systems and hands-on experience across software development, networking, technical support and digital solutions.</p>
-    <p>My journey moves across different worlds: building applications, exploring artificial intelligence, developing business systems, creating interactive experiences and helping ideas become useful products.</p>
-    <p>From Gaza, I continue to learn, build and experiment. <strong>PRISOFT AGENCY</strong> represents this mindset: curiosity, practical engineering and the belief that meaningful ideas deserve to become real.</p>
-    <div class="founder-card">
-     <div class="founder-avatar"><img src="https://avatars.githubusercontent.com/u/30762258?v=4" alt="Tamer Jomaa" onerror="this.style.display='none'"></div>
-     <div><strong>Eng. Tamer Jomaa</strong><small>FOUNDER · PRISOFT AGENCY</small></div>
-    </div>
-   </div>
-  </div>
-  <div class="stats reveal">
-   <div class="stat"><strong>2015</strong><span>Technology journey</span></div>
-   <div class="stat"><strong>360°</strong><span>Digital perspective</span></div>
-   <div class="stat"><strong>∞</strong><span>Curiosity to explore</span></div>
-  </div>
- </div>
+<div class="marquee">
+<div class="marquee-track">
+<span>SOFTWARE ENGINEERING <b>✳</b> DIGITAL PRODUCTS <b>✳</b> WEB DEVELOPMENT <b>✳</b> AUTOMATION <b>✳</b> CREATIVE TECHNOLOGY <b>✳</b></span>
+<span>SOFTWARE ENGINEERING <b>✳</b> DIGITAL PRODUCTS <b>✳</b> WEB DEVELOPMENT <b>✳</b> AUTOMATION <b>✳</b> CREATIVE TECHNOLOGY <b>✳</b></span>
+</div>
+</div>
+
+<!-- ABOUT -->
+
+<section id="about">
+<div class="wrap">
+
+<div class="section-head reveal">
+<div>
+<div class="kicker" data-en="01 / THE PEOPLE BEHIND THE WORK" data-ar="01 / من يقف خلف العمل">01 / THE PEOPLE BEHIND THE WORK</div>
+<h2 class="section-title" data-en="Built on curiosity.<br>Driven by purpose." data-ar="نبدأ بالفضول.<br>ويقودنا الهدف.">Built on curiosity.<br>Driven by purpose.</h2>
+</div>
+
+<p class="section-desc"
+data-en="A hands-on approach to technology: understand the problem, build the right solution, and keep improving it."
+data-ar="نهج عملي في التعامل مع التقنية: نفهم المشكلة، ونبني الحل المناسب، ثم نواصل تطويره.">
+A hands-on approach to technology: understand the problem, build the right solution, and keep improving it.
+</p>
+</div>
+
+<div class="about-grid">
+
+<div class="about-card reveal">
+
+<div class="profile">
+<img class="avatar" src="https://avatars.githubusercontent.com/u/30762258?v=4" alt="Tamer Jomaa">
+
+<div>
+<strong>Eng. Tamer Jomaa</strong>
+<small data-en="FOUNDER · FULL-STACK DEVELOPER" data-ar="المؤسس · مطور برمجيات متكامل">FOUNDER · FULL-STACK DEVELOPER</small>
+</div>
+</div>
+
+<div class="quote"
+data-en="“Technology should solve <span>real problems</span> — not just look impressive.”"
+data-ar="«يجب أن تحل التقنية <span>مشكلات حقيقية</span>، لا أن تبدو مبهرة فحسب.»">
+“Technology should solve <span>real problems</span> — not just look impressive.”
+</div>
+
+</div>
+
+<div class="reveal">
+
+<p class="about-text"
+data-en="I'm Tamer, a software developer and IT professional based in Gaza, Palestine. My work moves between full-stack development, desktop applications, digital operations, networking, and emerging AI-powered tools. I enjoy taking an idea from its rough first shape to a practical product people can use."
+data-ar="أنا تامر، مطور برمجيات ومتخصص في تقنية المعلومات من غزة، فلسطين. تتنوع خبرتي بين تطوير الويب، وتطبيقات سطح المكتب، والعمليات الرقمية، والشبكات، والأدوات الحديثة المدعومة بالذكاء الاصطناعي. أستمتع بتحويل الفكرة من تصور أولي إلى منتج عملي يمكن للناس استخدامه.">
+I'm Tamer, a software developer and IT professional based in Gaza, Palestine. My work moves between full-stack development, desktop applications, digital operations, networking, and emerging AI-powered tools. I enjoy taking an idea from its rough first shape to a practical product people can use.
+</p>
+
+<div class="stats">
+<div class="stat"><strong>10+</strong><span data-en="YEARS IN IT & TECHNOLOGY" data-ar="سنوات في التقنية">YEARS IN IT & TECHNOLOGY</span></div>
+<div class="stat"><strong>5+</strong><span data-en="DIGITAL PROJECTS" data-ar="مشاريع رقمية">DIGITAL PROJECTS</span></div>
+<div class="stat"><strong>∞</strong><span data-en="CURIOSITY TO BUILD" data-ar="شغف مستمر بالبناء">CURIOSITY TO BUILD</span></div>
+</div>
+
+</div>
+</div>
+</div>
 </section>
 
-<section class="section chapters" id="chapters">
- <div class="wrap">
-  <div class="section-header reveal">
-   <div><div class="kicker">02 / Explore the mind</div>
-   <h2 class="heading">One mind.<br><span class="muted">Many dimensions.</span></h2></div>
-   <p class="header-note">A developer's world is bigger than a programming language. Explore the different dimensions of my work.</p>
-  </div>
-  <div class="chapter-layout reveal">
-   <div class="chapter-menu">
-    <button class="chapter-btn active" data-chapter="0"><span>01 / The Developer</span><span>↗</span></button>
-    <button class="chapter-btn" data-chapter="1"><span>02 / The Problem Solver</span><span>↗</span></button>
-    <button class="chapter-btn" data-chapter="2"><span>03 / The Creator</span><span>↗</span></button>
-    <button class="chapter-btn" data-chapter="3"><span>04 / The Explorer</span><span>↗</span></button>
-   </div>
-   <div class="chapter-content">
-    <article class="chapter-panel active">
-     <div class="chapter-icon"><i class="fa-solid fa-code"></i></div>
-     <div class="kicker">A world built with logic</div>
-     <h3>The Developer.</h3>
-     <p>Websites, backend systems, Android applications and desktop software. I enjoy understanding how digital products work from the interface to the database, and how different technologies can work together to create a complete experience.</p>
-     <div class="chapter-tags"><span>Web Development</span><span>Android</span><span>Flutter</span><span>Python</span><span>PHP</span><span>Databases</span></div>
-    </article>
-    <article class="chapter-panel">
-     <div class="chapter-icon"><i class="fa-solid fa-gears"></i></div>
-     <div class="kicker">Make complicated things simpler</div>
-     <h3>The Problem Solver.</h3>
-     <p>Not every challenge needs another application. Sometimes it needs a better process, a reliable integration or a small script that saves hours of repetitive work. I approach technology by first understanding the problem.</p>
-     <div class="chapter-tags"><span>POS Systems</span><span>ERP</span><span>Automation</span><span>APIs</span><span>Networking</span><span>IT Support</span></div>
-    </article>
-    <article class="chapter-panel">
-     <div class="chapter-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
-     <div class="kicker">Technology with imagination</div>
-     <h3>The Creator.</h3>
-     <p>Digital experiences should be useful and memorable. I explore motion graphics, visual storytelling, interactive interfaces, promotional content and social media experiences that communicate ideas clearly.</p>
-     <div class="chapter-tags"><span>Motion Graphics</span><span>Video Editing</span><span>Social Media</span><span>UI Design</span><span>Digital Content</span></div>
-    </article>
-    <article class="chapter-panel">
-     <div class="chapter-icon"><i class="fa-solid fa-atom"></i></div>
-     <div class="kicker">Always learning what comes next</div>
-     <h3>The Explorer.</h3>
-     <p>Artificial intelligence, machine learning, emerging developer tools and new approaches to building software. I believe continuous learning is part of the engineering process, not something separate from it.</p>
-     <div class="chapter-tags"><span>Artificial Intelligence</span><span>Machine Learning</span><span>AI Integrations</span><span>Research</span><span>Experimentation</span></div>
-    </article>
-   </div>
-  </div>
- </div>
+<!-- EXPERTISE -->
+
+<section class="chapters" id="expertise">
+<div class="wrap">
+
+<div class="section-head reveal">
+<div>
+<div class="kicker" data-en="02 / THE APPROACH" data-ar="02 / منهجية العمل">02 / THE APPROACH</div>
+<h2 class="section-title" data-en="Different disciplines.<br>One connected mindset." data-ar="مجالات متنوعة.<br>وعقلية واحدة مترابطة.">Different disciplines.<br>One connected mindset.</h2>
+</div>
+
+<p class="section-desc"
+data-en="Technology is connected. Strong products emerge when engineering, user needs and real-world operations meet."
+data-ar="التقنية مترابطة؛ فالمنتجات القوية تولد عندما تلتقي الهندسة باحتياجات المستخدم والواقع العملي.">
+Technology is connected. Strong products emerge when engineering, user needs and real-world operations meet.
+</p>
+</div>
+
+<div class="chapter-layout reveal">
+
+<div class="chapter-tabs">
+<button class="chapter-tab active" data-chapter="0"><span data-en="Software & Web" data-ar="البرمجيات والويب">Software & Web</span><span>01 ↗</span></button>
+<button class="chapter-tab" data-chapter="1"><span data-en="Digital Operations" data-ar="العمليات الرقمية">Digital Operations</span><span>02 ↗</span></button>
+<button class="chapter-tab" data-chapter="2"><span data-en="IT Infrastructure" data-ar="البنية التحتية التقنية">IT Infrastructure</span><span>03 ↗</span></button>
+<button class="chapter-tab" data-chapter="3"><span data-en="AI & Creative Tech" data-ar="الذكاء الاصطناعي والتقنيات الإبداعية">AI & Creative Tech</span><span>04 ↗</span></button>
+</div>
+
+<div class="chapter-panel">
+<div class="number" id="chapterNo">01 — CAPABILITY</div>
+<h3 id="chapterTitle">Software that works for people.</h3>
+<p id="chapterText">Building responsive websites, practical business systems, desktop tools and mobile experiences. The focus is clean architecture, useful features and a smooth experience from the first click.</p>
+</div>
+
+</div>
+</div>
 </section>
 
-<section class="section universe" id="universe">
- <div class="wrap">
-  <div class="section-header reveal">
-   <div><div class="kicker">03 / The technology universe</div>
-   <h2 class="heading">Explore the<br><span class="muted">possibilities.</span></h2></div>
-   <p class="header-note">A broad technology ecosystem for building websites, applications, business tools and creative digital products.</p>
-  </div>
-  <p class="universe-intro reveal">Different projects require different tools. Here is the technology landscape I work with, explore and select from depending on the needs of each solution.</p>
-  <div class="universe-grid reveal">
-   <article class="universe-card"><i class="fa-solid fa-globe"></i><h3>Web Engineering</h3><p>Modern websites, responsive interfaces, dashboards, APIs and web applications.</p></article>
-   <article class="universe-card"><i class="fa-brands fa-android"></i><h3>Mobile Development</h3><p>Android apps, cross-platform applications and mobile-first experiences.</p></article>
-   <article class="universe-card"><i class="fa-solid fa-cash-register"></i><h3>Business Systems</h3><p>POS, ERP, CRM, inventory, invoicing and operational management.</p></article>
-   <article class="universe-card"><i class="fa-brands fa-python"></i><h3>Python Lab</h3><p>Custom scripts, data processing, desktop software, APIs and integrations.</p></article>
-   <article class="universe-card"><i class="fa-solid fa-robot"></i><h3>AI & Intelligence</h3><p>AI-assisted workflows, machine learning exploration and intelligent integrations.</p></article>
-   <article class="universe-card"><i class="fa-solid fa-bolt"></i><h3>Automation</h3><p>Workflow automation, bots, scheduled tasks and process optimization.</p></article>
-   <article class="universe-card"><i class="fa-solid fa-film"></i><h3>Motion & Visuals</h3><p>Motion graphics, animation, video editing and visual storytelling.</p></article>
-   <article class="universe-card"><i class="fa-solid fa-chart-line"></i><h3>Digital Growth</h3><p>SEO, social media strategy, content and search visibility.</p></article>
-  </div>
-  <div class="skill-cloud reveal">
-   <div class="skill-cloud-title">Programming languages, frameworks & tools</div>
-   <div class="skill-list">
-    <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>TypeScript</span><span>React</span><span>Next.js</span><span>Vue.js</span><span>Node.js</span><span>PHP</span><span>Laravel</span><span>C#</span><span>ASP.NET Core</span><span>Python</span><span>PySide6</span><span>Flutter</span><span>Dart</span><span>Kotlin</span><span>Java</span><span>Android SDK</span><span>Godot</span><span>GDScript</span><span>SQL</span><span>SQLite</span><span>PostgreSQL</span><span>MySQL</span><span>REST APIs</span><span>Git</span><span>Firebase</span><span>AI Tools</span><span>Technical SEO</span><span>Motion Design</span><span>Social Media</span>
-   </div>
-  </div>
- </div>
+<!-- TECHNOLOGY -->
+
+<section>
+<div class="wrap">
+
+<div class="section-head reveal">
+<div>
+<div class="kicker" data-en="03 / TOOLS OF THE TRADE" data-ar="03 / أدواتنا">03 / TOOLS OF THE TRADE</div>
+<h2 class="section-title" data-en="A versatile toolkit." data-ar="مجموعة أدوات متعددة.">A versatile toolkit.</h2>
+</div>
+
+<p class="section-desc"
+data-en="Choosing the right tool for the job — not forcing every problem into the same technology."
+data-ar="نختار الأداة المناسبة لكل مهمة، بدلاً من فرض التقنية نفسها على جميع المشكلات.">
+Choosing the right tool for the job — not forcing every problem into the same technology.
+</p>
+</div>
+
+<div class="tech-grid reveal">
+
+<div class="tech"><div class="symbol">01 / WEB</div><strong>HTML · CSS · JavaScript</strong><small data-en="Modern web interfaces" data-ar="واجهات ويب حديثة">Modern web interfaces</small></div>
+<div class="tech"><div class="symbol">02 / BACKEND</div><strong>PHP · Laravel · Python</strong><small data-en="Applications & APIs" data-ar="التطبيقات وواجهات البرمجة">Applications & APIs</small></div>
+<div class="tech"><div class="symbol">03 / DATA</div><strong>MySQL · PostgreSQL · SQLite</strong><small data-en="Data & database systems" data-ar="البيانات وأنظمة قواعدها">Data & database systems</small></div>
+<div class="tech"><div class="symbol">04 / MOBILE</div><strong>Flutter · Dart</strong><small data-en="Cross-platform apps" data-ar="تطبيقات متعددة المنصات">Cross-platform apps</small></div>
+<div class="tech"><div class="symbol">05 / DESKTOP</div><strong>Python · PySide6</strong><small data-en="Desktop applications" data-ar="تطبيقات سطح المكتب">Desktop applications</small></div>
+<div class="tech"><div class="symbol">06 / GAME</div><strong>Godot · GDScript</strong><small data-en="Interactive experiences" data-ar="تجارب تفاعلية">Interactive experiences</small></div>
+<div class="tech"><div class="symbol">07 / AI</div><strong>AI · ML · Automation</strong><small data-en="Intelligent workflows" data-ar="سير عمل ذكي">Intelligent workflows</small></div>
+<div class="tech"><div class="symbol">08 / IT</div><strong>Networks · SEO · Support</strong><small data-en="Infrastructure & visibility" data-ar="البنية التحتية والظهور الرقمي">Infrastructure & visibility</small></div>
+
+</div>
+</div>
 </section>
 
-<section class="section projects" id="projects">
- <div class="wrap">
-  <div class="section-header reveal">
-   <div><div class="kicker">04 / Built, explored & imagined</div>
-   <h2 class="heading">The work<br><span class="muted">speaks.</span></h2></div>
-   <p class="header-note">A growing collection of software products, experiments and digital initiatives. Select any project to discover more.</p>
-  </div>
-  <div class="project-list">
-   <div class="project-row reveal" role="button" tabindex="0" data-project="rahal"><span class="project-no">01</span><div><div class="project-category">Game development · Godot</div><h3 class="project-name">Rahal</h3></div><p class="project-desc">An educational adventure built around discovery, culture, puzzles and challenges.</p><span class="project-arrow">↗</span></div>
-   <div class="project-row reveal" role="button" tabindex="0" data-project="hub"><span class="project-no">02</span><div><div class="project-category">Desktop software · Python</div><h3 class="project-name">PRISOFT Hub</h3></div><p class="project-desc">A workspace and POS management platform designed for practical daily operations.</p><span class="project-arrow">↗</span></div>
-   <div class="project-row reveal" role="button" tabindex="0" data-project="air"><span class="project-no">03</span><div><div class="project-category">AI · Machine learning</div><h3 class="project-name">AirAware</h3></div><p class="project-desc">An initiative exploring intelligent approaches to environmental awareness.</p><span class="project-arrow">↗</span></div>
-   <div class="project-row reveal" role="button" tabindex="0" data-project="stars"><span class="project-no">04</span><div><div class="project-category">Organizational systems</div><h3 class="project-name">Stars of Hope</h3></div><p class="project-desc">Digital workflows and ERP-oriented systems supporting operational information.</p><span class="project-arrow">↗</span></div>
-   <div class="project-row reveal" role="button" tabindex="0" data-project="sudad"><span class="project-no">05</span><div><div class="project-category">Business software · POS</div><h3 class="project-name">Sudad Cashier</h3></div><p class="project-desc">A cashier and sales-management solution for everyday business operations.</p><span class="project-arrow">↗</span></div>
-  </div>
- </div>
+<!-- PROJECTS -->
+
+<section class="projects" id="work">
+<div class="wrap">
+
+<div class="section-head reveal">
+<div>
+<div class="kicker" data-en="04 / SELECTED WORK" data-ar="04 / أعمال مختارة">04 / SELECTED WORK</div>
+<h2 class="section-title" data-en="Ideas, made tangible." data-ar="أفكار تحولت إلى واقع.">Ideas, made tangible.</h2>
+</div>
+
+<p class="section-desc"
+data-en="A selection of products and initiatives across software, education, business operations and emerging technology. Select a project to learn more."
+data-ar="مجموعة من المنتجات والمبادرات في البرمجيات والتعليم وإدارة الأعمال والتقنيات الناشئة. اختر مشروعاً لمعرفة المزيد.">
+A selection of products and initiatives across software, education, business operations and emerging technology. Select a project to learn more.
+</p>
+</div>
+
+<div class="project-list reveal">
+
+<div class="project" data-project="rahal">
+<div class="project-no">01</div>
+<div><h3>Rahal</h3><div class="project-tags">GODOT · EDUCATIONAL GAME</div></div>
+<p data-en="An educational adventure experience designed to bring discovery, culture and interactive learning together." data-ar="تجربة مغامرات تعليمية تجمع بين الاستكشاف والثقافة والتعلم التفاعلي.">An educational adventure experience designed to bring discovery, culture and interactive learning together.</p>
+<div class="arrow">↗</div>
+</div>
+
+<div class="project" data-project="hub">
+<div class="project-no">02</div>
+<div><h3>PRISOFT Hub</h3><div class="project-tags">PYTHON · PYSIDE6 · SQLITE</div></div>
+<p data-en="A desktop workspace and point-of-sale solution built around practical daily operations and simple workflows." data-ar="حل مكتبي لمساحة عمل ونقطة بيع، يركز على العمليات اليومية وسهولة الاستخدام.">A desktop workspace and point-of-sale solution built around practical daily operations and simple workflows.</p>
+<div class="arrow">↗</div>
+</div>
+
+<div class="project" data-project="airaware">
+<div class="project-no">03</div>
+<div><h3>AirAware</h3><div class="project-tags">AI · MACHINE LEARNING</div></div>
+<p data-en="An AI/ML environmental awareness initiative exploring data-driven insights and accessible information." data-ar="مبادرة للتوعية البيئية تستكشف استخدام الذكاء الاصطناعي والتعلم الآلي وتقديم المعلومات بصورة ميسرة.">An AI/ML environmental awareness initiative exploring data-driven insights and accessible information.</p>
+<div class="arrow">↗</div>
+</div>
+
+<div class="project" data-project="stars">
+<div class="project-no">04</div>
+<div><h3>Stars of Hope ERP</h3><div class="project-tags">ERP · DATABASE · WEB</div></div>
+<p data-en="A tailored management system initiative supporting organized information and operational workflows." data-ar="مبادرة نظام إداري مخصص لدعم تنظيم المعلومات وسير العمليات التشغيلية.">A tailored management system initiative supporting organized information and operational workflows.</p>
+<div class="arrow">↗</div>
+</div>
+
+<div class="project" data-project="sudad">
+<div class="project-no">05</div>
+<div><h3>Sudad Cashier</h3><div class="project-tags">POS · BUSINESS SOFTWARE</div></div>
+<p data-en="A cashier and sales-management solution concept focused on efficient transactions and business needs." data-ar="حل لإدارة نقاط البيع والمبيعات، يركز على كفاءة المعاملات واحتياجات الأعمال.">A cashier and sales-management solution concept focused on efficient transactions and business needs.</p>
+<div class="arrow">↗</div>
+</div>
+
+</div>
+</div>
 </section>
 
-<section class="section agency" id="agency">
- <div class="wrap">
-  <div class="section-header reveal">
-   <div><div class="kicker">05 / Meet the agency</div>
-   <h2 class="heading">Your idea.<br><span class="muted">Our next mission.</span></h2></div>
-   <p class="header-note">PRISOFT connects software engineering, business technology and creative digital services under one roof.</p>
-  </div>
-  <div class="service-grid reveal">
-   <article class="service"><span class="service-number">SERVICE / 01</span><div class="service-icon"><i class="fa-solid fa-code"></i></div><h3>Web Development</h3><p>Business websites, web applications, dashboards, e-commerce, landing pages and custom platforms.</p><span class="service-more">Build for the web ↗</span></article>
-   <article class="service"><span class="service-number">SERVICE / 02</span><div class="service-icon"><i class="fa-solid fa-mobile-screen"></i></div><h3>Android & Mobile Apps</h3><p>Android and cross-platform mobile applications, API integration and modern mobile interfaces.</p><span class="service-more">Go mobile ↗</span></article>
-   <article class="service"><span class="service-number">SERVICE / 03</span><div class="service-icon"><i class="fa-solid fa-layer-group"></i></div><h3>POS & ERP Solutions</h3><p>Sales, inventory, accounting workflows, customer management and business operations systems.</p><span class="service-more">Run smarter ↗</span></article>
-   <article class="service"><span class="service-number">SERVICE / 04</span><div class="service-icon"><i class="fa-brands fa-python"></i></div><h3>Python & Automation</h3><p>Scripts, custom tools, data processing, integrations, bots and repetitive-work automation.</p><span class="service-more">Automate work ↗</span></article>
-   <article class="service"><span class="service-number">SERVICE / 05</span><div class="service-icon"><i class="fa-solid fa-film"></i></div><h3>Motion Graphics</h3><p>Promotional videos, animated content, motion design, visual storytelling and video editing.</p><span class="service-more">Tell a story ↗</span></article>
-   <article class="service"><span class="service-number">SERVICE / 06</span><div class="service-icon"><i class="fa-solid fa-bullhorn"></i></div><h3>Social Media & SEO</h3><p>Search optimization, content support, social media visuals and digital visibility strategies.</p><span class="service-more">Grow digitally ↗</span></article>
-  </div>
-  <div class="agency-note reveal"><p>Have a challenge that does not fit into one category? Tell us what you want to achieve. We can explore the right combination of technology and creativity for your project.</p><i class="fa-solid fa-arrow-trend-up"></i></div>
- </div>
+<!-- SERVICES -->
+
+<section id="services">
+<div class="wrap">
+
+<div class="section-head reveal">
+<div>
+<div class="kicker" data-en="05 / WHAT WE DO" data-ar="05 / ماذا نقدم">05 / WHAT WE DO</div>
+<h2 class="section-title" data-en="From first thought<br>to final product." data-ar="من الفكرة الأولى<br>إلى المنتج النهائي.">From first thought<br>to final product.</h2>
+</div>
+
+<p class="section-desc"
+data-en="Flexible technical support for businesses, teams and people with a problem worth solving."
+data-ar="دعم تقني مرن للشركات والفرق والأفراد الذين لديهم مشكلة تستحق الحل.">
+Flexible technical support for businesses, teams and people with a problem worth solving.
+</p>
+</div>
+
+<div class="services-grid reveal">
+
+<article class="service">
+<div class="ico">⌘</div>
+<h3 data-en="Web Development" data-ar="تطوير الويب">Web Development</h3>
+<p data-en="Responsive websites, dashboards, portals and custom web applications." data-ar="مواقع متجاوبة ولوحات تحكم وبوابات وتطبيقات ويب مخصصة.">Responsive websites, dashboards, portals and custom web applications.</p>
+</article>
+
+<article class="service">
+<div class="ico">▣</div>
+<h3 data-en="Business Systems" data-ar="أنظمة الأعمال">Business Systems</h3>
+<p data-en="POS, ERP, inventory and workflow tools designed around real operations." data-ar="أنظمة نقاط البيع وتخطيط الموارد والمخزون وسير العمل وفق احتياجات التشغيل الفعلية.">POS, ERP, inventory and workflow tools designed around real operations.</p>
+</article>
+
+<article class="service">
+<div class="ico">⌁</div>
+<h3 data-en="Mobile & Desktop Apps" data-ar="تطبيقات الهاتف وسطح المكتب">Mobile & Desktop Apps</h3>
+<p data-en="Practical applications that make everyday tasks easier and more reliable." data-ar="تطبيقات عملية تجعل المهام اليومية أسهل وأكثر موثوقية.">Practical applications that make everyday tasks easier and more reliable.</p>
+</article>
+
+<article class="service">
+<div class="ico">✳</div>
+<h3 data-en="Automation & AI" data-ar="الأتمتة والذكاء الاصطناعي">Automation & AI</h3>
+<p data-en="Scripts, integrations and intelligent workflows that reduce repetitive work." data-ar="برمجيات نصية وتكاملات وسير عمل ذكي يقلل الأعمال المتكررة.">Scripts, integrations and intelligent workflows that reduce repetitive work.</p>
+</article>
+
+<article class="service">
+<div class="ico">⌘</div>
+<h3 data-en="IT & Networking" data-ar="تقنية المعلومات والشبكات">IT & Networking</h3>
+<p data-en="Network setup, troubleshooting, technical support and infrastructure care." data-ar="إعداد الشبكات واستكشاف الأعطال والدعم الفني والعناية بالبنية التحتية.">Network setup, troubleshooting, technical support and infrastructure care.</p>
+</article>
+
+<article class="service">
+<div class="ico">◉</div>
+<h3 data-en="SEO & Digital Content" data-ar="تحسين محركات البحث والمحتوى">SEO & Digital Content</h3>
+<p data-en="Search visibility, digital content and creative technology for stronger communication." data-ar="تحسين الظهور في محركات البحث وصناعة المحتوى والتقنيات الإبداعية لتعزيز التواصل.">Search visibility, digital content and creative technology for stronger communication.</p>
+</article>
+
+</div>
+</div>
 </section>
 
-<section class="section timeline" id="journey">
- <div class="wrap">
-  <div class="section-header reveal">
-   <div><div class="kicker">06 / The journey so far</div>
-   <h2 class="heading">Experience<br><span class="muted">shapes perspective.</span></h2></div>
-   <p class="header-note">A path through technical support, networks, software development, education and continuous learning.</p>
-  </div>
-  <div class="timeline-grid">
-   <div class="reveal">
-    <div class="kicker">Professional experience</div>
-    <div class="timeline-item"><div class="timeline-date">2015 — 2020</div><h3>Technical Support & Network Technician</h3><div class="timeline-place">Mada Internet Company</div><p>Network installation and maintenance, routers, switches, access points, servers, fiber optics, ISP troubleshooting and network monitoring.</p></div>
-    <div class="timeline-item"><div class="timeline-date">2020 — PRESENT</div><h3>Full-Stack Developer & Independent Projects</h3><div class="timeline-place">Independent development</div><p>Web and desktop applications, digital products, game development, AI exploration and software solutions.</p></div>
-    <div class="timeline-item"><div class="timeline-date">COMMUNITY OPERATIONS</div><h3>Data Registration & Reporting Support</h3><div class="timeline-place">Humanitarian and community operations</div><p>Registration support for displaced people, daily reporting and operational statistics support.</p></div>
-   </div>
-   <div class="reveal">
-    <div class="kicker">Education & learning</div>
-    <div class="education-item"><div class="timeline-date">2010 — 2014</div><h3>Bachelor's — Computer Information Systems</h3><p>Al-Quds Open University</p></div>
-    <div class="education-item"><div class="timeline-date">2020 — 2022</div><h3>Diploma — Educational Qualification</h3><p>Al-Quds Open University</p></div>
-    <div class="education-item"><div class="timeline-date">2021 — 2022</div><h3>SEO Professional Course</h3><p>BTI — Islamic University</p></div>
-    <div class="education-item"><div class="timeline-date">ONGOING</div><h3>Master's Studies</h3><p>Postgraduate studies in progress</p></div>
-   </div>
-  </div>
- </div>
+<!-- EXPERIENCE & EDUCATION -->
+
+<section class="timeline" id="journey">
+<div class="wrap">
+
+<div class="section-head reveal">
+<div>
+<div class="kicker" data-en="06 / THE JOURNEY" data-ar="06 / المسيرة">06 / THE JOURNEY</div>
+<h2 class="section-title" data-en="Experience that<br>keeps evolving." data-ar="خبرة تتطور<br>باستمرار.">Experience that<br>keeps evolving.</h2>
+</div>
+
+<p class="section-desc"
+data-en="A path shaped by hands-on technical work, continuous learning and building solutions for real needs."
+data-ar="مسيرة صاغها العمل التقني العملي والتعلم المستمر وبناء حلول لاحتياجات واقعية.">
+A path shaped by hands-on technical work, continuous learning and building solutions for real needs.
+</p>
+</div>
+
+<div class="timeline-grid reveal">
+
+<div>
+<h3 data-en="Experience" data-ar="الخبرة العملية">Experience</h3>
+
+<div class="time-item">
+<small>2020 — PRESENT</small>
+<strong data-en="Full-Stack Developer · Independent Projects" data-ar="مطور برمجيات متكامل · مشاريع مستقلة">Full-Stack Developer · Independent Projects</strong>
+<p data-en="Developing web, desktop and mobile solutions, business systems and digital products." data-ar="تطوير حلول الويب وسطح المكتب والهاتف وأنظمة الأعمال والمنتجات الرقمية.">Developing web, desktop and mobile solutions, business systems and digital products.</p>
+</div>
+
+<div class="time-item">
+<small>2015 — 2020</small>
+<strong data-en="Technical Support / Network Technician · Mada Internet" data-ar="دعم فني / فني شبكات · شركة مدى للإنترنت">Technical Support / Network Technician · Mada Internet</strong>
+<p data-en="Router and network setup, ISP troubleshooting, switches, access points, servers, fiber optics and monitoring." data-ar="إعداد أجهزة التوجيه والشبكات، ومعالجة أعطال مزود الإنترنت، والمبدلات ونقاط الوصول والخوادم والألياف الضوئية والمراقبة.">Router and network setup, ISP troubleshooting, switches, access points, servers, fiber optics and monitoring.</p>
+</div>
+
+<div class="time-item">
+<small>COMMUNITY & OPERATIONS</small>
+<strong data-en="Digital Operations & Data Support" data-ar="العمليات الرقمية ودعم البيانات">Digital Operations & Data Support</strong>
+<p data-en="Registration support for displaced people, daily operational reporting and statistics support in humanitarian settings." data-ar="دعم تسجيل النازحين وإعداد التقارير التشغيلية اليومية والمساندة الإحصائية في السياقات الإنسانية.">Registration support for displaced people, daily operational reporting and statistics support in humanitarian settings.</p>
+</div>
+
+</div>
+
+<div>
+<h3 data-en="Education" data-ar="التعليم">Education</h3>
+
+<div class="time-item">
+<small>2010 — 2014</small>
+<strong data-en="BSc · Computer Information Systems" data-ar="بكالوريوس · نظم المعلومات الحاسوبية">BSc · Computer Information Systems</strong>
+<p data-en="Al-Quds Open University" data-ar="جامعة القدس المفتوحة">Al-Quds Open University</p>
+</div>
+
+<div class="time-item">
+<small>2020 — 2022</small>
+<strong data-en="Diploma · Educational Qualification" data-ar="دبلوم · التأهيل التربوي">Diploma · Educational Qualification</strong>
+<p data-en="Al-Quds Open University" data-ar="جامعة القدس المفتوحة">Al-Quds Open University</p>
+</div>
+
+<div class="time-item">
+<small>2021 — 2022</small>
+<strong data-en="Professional Course · SEO" data-ar="دورة مهنية · تحسين محركات البحث">Professional Course · SEO</strong>
+<p data-en="BTI · Islamic University" data-ar="معهد BTI · الجامعة الإسلامية">BTI · Islamic University</p>
+</div>
+
+<div class="time-item">
+<small>IN PROGRESS</small>
+<strong data-en="Master's Studies" data-ar="دراسة الماجستير">Master's Studies</strong>
+<p data-en="Ongoing postgraduate studies." data-ar="دراسات عليا مستمرة.">Ongoing postgraduate studies.</p>
+</div>
+
+</div>
+</div>
+</div>
 </section>
+
+<!-- CONTACT -->
 
 <section class="contact" id="contact">
- <div class="wrap">
-  <div class="contact-panel reveal">
-   <div class="kicker">07 / The next chapter starts with you</div>
-   <h2 class="contact-title">Let's make<br><span>it happen.</span></h2>
-   <div class="contact-bottom">
-    <p>A new business idea? A website that needs to exist? A system that could work better? A creative project waiting to happen? Let's talk.</p>
-    <a class="email" href="mailto:prisoft@live.com">prisoft@live.com ↗</a>
-   </div>
-   <div class="socials">
-    <a href="https://github.com/tamerjuma" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
-    <a href="https://linkedin.com/in/tamerjuma/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-    <a href="mailto:prisoft@live.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
-   </div>
-  </div>
-  <footer class="footer">
-   <span>© <b id="year"></b> PRISOFT AGENCY®</span>
-   <span>ENGINEERED WITH CURIOSITY · BUILT WITH PURPOSE</span>
-   <a href="#home">Back to the beginning ↑</a>
-  </footer>
- </div>
+<div class="wrap">
+
+<div class="contact-box reveal">
+
+<div>
+<div class="kicker" style="color:#ffe0e4" data-en="HAVE A GOOD IDEA?" data-ar="لديك فكرة جيدة؟">HAVE A GOOD IDEA?</div>
+<h2 data-en="Let's build<br>something useful." data-ar="لنبنِ شيئاً<br>له قيمة.">Let's build<br>something useful.</h2>
+<p data-en="Tell me what you're working on. Let's make the next step happen." data-ar="أخبرني عما تعمل عليه، ولنبدأ معاً بالخطوة التالية.">Tell me what you're working on. Let's make the next step happen.</p>
+</div>
+
+<a class="btn" href="mailto:prisoft@live.com" data-en="START A CONVERSATION ↗" data-ar="ابدأ المحادثة ↗">START A CONVERSATION ↗</a>
+
+</div>
+</div>
 </section>
+
 </main>
 
-<div class="project-modal" id="projectModal" aria-hidden="true">
- <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-  <button class="modal-close" id="modalClose" aria-label="Close project details">×</button>
-  <div class="kicker" id="modalCategory">PROJECT / DETAILS</div>
-  <h3 id="modalTitle">Project</h3>
-  <p id="modalDescription"></p>
-  <div class="modal-tags" id="modalTags"></div>
- </div>
+<!-- FOOTER -->
+
+<footer>
+<div class="wrap footer-row">
+
+<a class="brand" href="#home">
+<span class="brandmark">P</span>
+<span>PRISOFT<small>AGENCY · IT SOLUTIONS</small></span>
+</a>
+
+<div class="footer-note">
+© <span id="year"></span> PRISOFT AGENCY ·
+<span data-en="MADE WITH PURPOSE IN GAZA, PALESTINE." data-ar="صُنع بهدف في غزة، فلسطين.">MADE WITH PURPOSE IN GAZA, PALESTINE.</span>
+</div>
+
+<div class="socials">
+<a href="https://github.com/tamerjuma" target="_blank" rel="noopener">GITHUB ↗</a>
+<a href="https://linkedin.com/in/tamerjuma/" target="_blank" rel="noopener">LINKEDIN ↗</a>
+<a href="mailto:prisoft@live.com">EMAIL ↗</a>
+</div>
+
+</div>
+</footer>
+
+<!-- PROJECT DETAILS MODAL -->
+
+<div class="modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+<div class="modal-card">
+<button class="modal-close" id="modalClose" aria-label="Close">×</button>
+<div class="kicker" data-en="PROJECT DETAILS" data-ar="تفاصيل المشروع">PROJECT DETAILS</div>
+<h2 id="modalTitle"></h2>
+<div class="modal-tech" id="modalTech"></div>
+<p id="modalText"></p>
+</div>
 </div>
 
 <script>
-const $=s=>document.querySelector(s);
-const $$=s=>[...document.querySelectorAll(s)];
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
 
-window.addEventListener('load',()=>{
- setTimeout(()=>$('#loader').classList.add('out'),750);
-});
-$('#year').textContent=new Date().getFullYear();
+let language = localStorage.getItem('prisoft-language') || 'en';
 
-const nav=$('#nav');
-const progress=$('#progress');
-function updateScroll(){
- const max=document.documentElement.scrollHeight-innerHeight;
- progress.style.width=(max>0?scrollY/max*100:0)+'%';
- nav.classList.toggle('scrolled',scrollY>35);
-}
-addEventListener('scroll',updateScroll,{passive:true});
-updateScroll();
+function setLanguage(lang) {
+  language = lang;
+  const ar = lang === 'ar';
 
-const menu=$('#menuBtn');
-const navLinks=$('#navLinks');
-menu.addEventListener('click',()=>{
- const opened=navLinks.classList.toggle('open');
- menu.textContent=opened?'×':'☰';
- menu.setAttribute('aria-expanded',String(opened));
-});
-$$('#navLinks a').forEach(link=>link.addEventListener('click',()=>{
- navLinks.classList.remove('open');
- menu.textContent='☰';
- menu.setAttribute('aria-expanded','false');
-}));
+  document.documentElement.lang = lang;
+  document.documentElement.dir = ar ? 'rtl' : 'ltr';
+  document.body.classList.toggle('ar',ar);
 
-// Scroll reveal
-const revealObserver=new IntersectionObserver(entries=>{
- entries.forEach(entry=>{
-  if(entry.isIntersecting){
-   entry.target.classList.add('visible');
-   revealObserver.unobserve(entry.target);
-  }
- });
-},{threshold:.12});
-$$('.reveal').forEach(el=>revealObserver.observe(el));
+  $$('[data-en]').forEach(el => {
+    el.innerHTML = el.dataset[lang] || el.dataset.en;
+  });
 
-// Custom cursor on desktop
-const pointer=$('#pointer');
-const ring=$('#pointer-ring');
-if(matchMedia('(pointer:fine)').matches){
- addEventListener('mousemove',e=>{
-  pointer.style.left=e.clientX+'px';
-  pointer.style.top=e.clientY+'px';
-  ring.style.left=e.clientX+'px';
-  ring.style.top=e.clientY+'px';
- });
- $$('a,button,.project-row').forEach(el=>{
-  el.addEventListener('mouseenter',()=>ring.classList.add('active'));
-  el.addEventListener('mouseleave',()=>ring.classList.remove('active'));
- });
+  $('#langBtn').textContent = ar ? 'EN' : 'عربي';
+
+  localStorage.setItem('prisoft-language',lang);
+  renderChapter(activeChapter);
 }
 
-// Interactive chapters
-const chapterButtons=$$('.chapter-btn');
-const chapterPanels=$$('.chapter-panel');
-chapterButtons.forEach(btn=>{
- btn.addEventListener('click',()=>{
-  const index=Number(btn.dataset.chapter);
-  chapterButtons.forEach((b,i)=>b.classList.toggle('active',i===index));
-  chapterPanels.forEach((p,i)=>p.classList.toggle('active',i===index));
- });
+$('#langBtn').addEventListener('click',() => {
+  setLanguage(language === 'en' ? 'ar' : 'en');
 });
 
-// Project information
-const projectData={
- rahal:{
-  category:'GAME DEVELOPMENT / GODOT',
-  title:'Rahal',
-  description:'An educational adventure game developed with Godot. Rahal combines cultural discovery, interactive puzzles, collectible experiences and obstacle challenges in a mobile-focused journey. It is an exploration of how learning can become an adventure.',
-  tags:['Godot','GDScript','Game Design','Mobile','Education']
- },
- hub:{
-  category:'DESKTOP SOFTWARE / PYTHON',
-  title:'PRISOFT Hub',
-  description:'A desktop workspace and point-of-sale management application designed to organize customers, service sessions, billing, subscriptions and daily operations through a practical interface.',
-  tags:['Python','PySide6','SQLite','POS','Desktop']
- },
- air:{
-  category:'AI / MACHINE LEARNING',
-  title:'AirAware',
-  description:'An AI and machine-learning initiative exploring technology-driven approaches to environmental awareness and air-quality understanding.',
-  tags:['Artificial Intelligence','Machine Learning','Environment']
- },
- stars:{
-  category:'DIGITAL SYSTEMS / ERP',
-  title:'Stars of Hope',
-  description:'A digital systems initiative involving organizational workflows, information management and ERP-oriented development.',
-  tags:['ERP','Web Development','Database','Workflows']
- },
- sudad:{
-  category:'BUSINESS SOFTWARE / POS',
-  title:'Sudad Cashier',
-  description:'A cashier and sales-management solution designed to support everyday transactions and simplify business operations.',
-  tags:['POS','Business Software','Development']
- }
+$('#menuBtn').addEventListener('click',() => {
+  $('#navlinks').classList.toggle('show');
+});
+
+$$('.navlinks a').forEach(a => {
+  a.addEventListener('click',() => {
+    $('#navlinks').classList.remove('show');
+  });
+});
+
+/* INTERACTIVE EXPERTISE */
+
+const chapters = [
+{
+en:[
+'Software that works for people.',
+'Building responsive websites, practical business systems, desktop tools and mobile experiences. The focus is clean architecture, useful features and a smooth experience from the first click.'
+],
+ar:[
+'برمجيات تخدم الناس.',
+'بناء مواقع متجاوبة وأنظمة أعمال عملية وأدوات مكتبية وتجارب للهاتف، مع التركيز على بنية واضحة وميزات مفيدة وتجربة سلسة.'
+]
+},
+{
+en:[
+'Technology behind better operations.',
+'Supporting digital workflows, reporting, data organization and business tools that help teams spend less time on repetitive tasks.'
+],
+ar:[
+'تقنية تدعم عمليات أفضل.',
+'دعم سير العمل الرقمي والتقارير وتنظيم البيانات وأدوات الأعمال التي تساعد الفرق على تقليل الوقت المستهلك في المهام المتكررة.'
+]
+},
+{
+en:[
+'Reliable foundations matter.',
+'Hands-on experience with network setup, routers, switches, access points, servers, connectivity troubleshooting and day-to-day technical support.'
+],
+ar:[
+'الأساس التقني الموثوق مهم.',
+'خبرة عملية في إعداد الشبكات وأجهزة التوجيه والمبدلات ونقاط الوصول والخوادم ومعالجة مشكلات الاتصال والدعم الفني اليومي.'
+]
+},
+{
+en:[
+'Exploring what comes next.',
+'Experimenting with AI and machine learning, automation, interactive experiences and creative digital content — with curiosity and a practical mindset.'
+],
+ar:[
+'استكشاف ما هو قادم.',
+'استكشاف الذكاء الاصطناعي والتعلم الآلي والأتمتة والتجارب التفاعلية والمحتوى الرقمي الإبداعي بعقلية عملية وفضول مستمر.'
+]
+}
+];
+
+let activeChapter = 0;
+
+function renderChapter(i) {
+  activeChapter = i;
+
+  const c = chapters[i][language];
+
+  $('#chapterNo').textContent =
+    `0${i+1} — ${language === 'ar' ? 'مجال خبرة' : 'CAPABILITY'}`;
+
+  $('#chapterTitle').textContent = c[0];
+  $('#chapterText').textContent = c[1];
+
+  $$('.chapter-tab').forEach((b,n) => {
+    b.classList.toggle('active',n === i);
+  });
+}
+
+$$('.chapter-tab').forEach(b => {
+  b.addEventListener('click',() => {
+    renderChapter(+b.dataset.chapter);
+  });
+});
+
+/* PROJECT DETAILS */
+
+const projects = {
+rahal:{
+title:'Rahal',
+tech:'GODOT · EDUCATIONAL GAME',
+en:'An educational adventure game project that brings discovery, cultural exploration and interactive learning together. Built with a focus on engaging gameplay and experiences designed for mobile screens.',
+ar:'مشروع لعبة مغامرات تعليمية يجمع بين الاستكشاف والتعرف إلى الثقافة والتعلم التفاعلي. يجري تطويرها مع التركيز على أسلوب لعب مشوق وتجربة مناسبة لشاشات الهواتف.'
+},
+
+hub:{
+title:'PRISOFT Hub',
+tech:'PYTHON · PYSIDE6 · SQLITE',
+en:'A desktop workspace and point-of-sale application concept designed to bring customer management, service sessions, sales and daily operations into one straightforward workflow.',
+ar:'تطبيق مكتبي لمساحة عمل ونقطة بيع، يهدف إلى جمع إدارة العملاء وجلسات الخدمات والمبيعات والعمليات اليومية ضمن سير عمل واضح وسهل.'
+},
+
+airaware:{
+title:'AirAware',
+tech:'AI · MACHINE LEARNING',
+en:'An AI/ML environmental awareness initiative exploring how data and accessible digital tools can help communicate environmental information and insights.',
+ar:'مبادرة للتوعية البيئية تستكشف كيف يمكن للبيانات والأدوات الرقمية الميسرة أن تساعد في إيصال المعلومات والرؤى المتعلقة بالبيئة.'
+},
+
+stars:{
+title:'Stars of Hope ERP',
+tech:'ERP · DATABASE · WEB',
+en:'A tailored ERP-oriented project focused on organizing information and supporting administrative workflows for an organization. The implementation evolves around its operational needs.',
+ar:'مشروع إداري مخصص مستوحى من أنظمة تخطيط موارد المؤسسات، يركز على تنظيم المعلومات ودعم سير العمل الإداري وفق احتياجات المؤسسة.'
+},
+
+sudad:{
+title:'Sudad Cashier',
+tech:'POS · BUSINESS SOFTWARE',
+en:'A cashier and sales-management solution focused on making everyday transactions more organized, accessible and efficient for business users.',
+ar:'حل لإدارة نقاط البيع والمبيعات يركز على جعل المعاملات اليومية أكثر تنظيماً وسهولة وكفاءة لمستخدمي الأعمال.'
+}
 };
 
-const modal=$('#projectModal');
-function openProject(key){
- const data=projectData[key];
- if(!data)return;
- $('#modalCategory').textContent=data.category;
- $('#modalTitle').textContent=data.title;
- $('#modalDescription').textContent=data.description;
- $('#modalTags').innerHTML=data.tags.map(tag=>'<span>'+tag+'</span>').join('');
- modal.classList.add('open');
- modal.setAttribute('aria-hidden','false');
- document.body.style.overflow='hidden';
- $('#modalClose').focus();
-}
-function closeProject(){
- modal.classList.remove('open');
- modal.setAttribute('aria-hidden','true');
- document.body.style.overflow='';
-}
-$$('.project-row').forEach(row=>{
- row.addEventListener('click',()=>openProject(row.dataset.project));
- row.addEventListener('keydown',e=>{
-  if(e.key==='Enter'||e.key===' '){
-   e.preventDefault();
-   openProject(row.dataset.project);
-  }
- });
+$$('.project').forEach(el => {
+  el.addEventListener('click',() => {
+    const p = projects[el.dataset.project];
+
+    $('#modalTitle').textContent = p.title;
+    $('#modalTech').textContent = p.tech;
+    $('#modalText').textContent = p[language];
+
+    $('#projectModal').classList.add('open');
+  });
 });
-$('#modalClose').addEventListener('click',closeProject);
-modal.addEventListener('click',e=>{if(e.target===modal)closeProject()});
-addEventListener('keydown',e=>{if(e.key==='Escape')closeProject()});
+
+function closeModal() {
+  $('#projectModal').classList.remove('open');
+}
+
+$('#modalClose').addEventListener('click',closeModal);
+
+$('#projectModal').addEventListener('click',e => {
+  if(e.target.id === 'projectModal') closeModal();
+});
+
+document.addEventListener('keydown',e => {
+  if(e.key === 'Escape') closeModal();
+});
+
+/* SCROLL REVEAL */
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+},{threshold:.12});
+
+$$('.reveal').forEach(el => observer.observe(el));
+
+/* INITIALIZE */
+
+$('#year').textContent = new Date().getFullYear();
+setLanguage(language);
 </script>
+
 </body>
 </html>
