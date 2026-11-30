@@ -1600,8 +1600,8 @@ body.rtl .footer-brand span {
 /* PRISOFT LOGO SIZE FIX */
 
 .brand-logo {
-    width: 55px !important;
-    height: 55px !important;
+    width: 120px !important;
+    height: 60px !important;
     object-fit: contain;
 }
 .brand {
@@ -1611,7 +1611,7 @@ body.rtl .footer-brand span {
 
 .loader img {
     width: 120px !important;
-    height: 120px !important;
+    height: 60px !important;
 }
 
 .workspace-logo {
@@ -1621,14 +1621,14 @@ body.rtl .footer-brand span {
 }
 
 .contact-logo {
-    width: 38px !important;
-    height: 38px !important;
+    width: 120px !important;
+    height: 60px !important;
     object-fit: contain;
 }
 
 .footer-logo {
-    width: 30px !important;
-    height: 30px !important;
+    width: 120px !important;
+    height: 60px !important;
     object-fit: contain;
 }
 
